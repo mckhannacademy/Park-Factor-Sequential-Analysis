@@ -1,0 +1,33 @@
+{
+  "source": "data_2021_present/open_air_team_games.csv",
+  "reference_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "holdout_seasons": [
+    2024,
+    2025,
+    2026
+  ],
+  "holdout_last_game_date": "2026-09-27",
+  "historical_factor": "100 times pooled venue home runs per game divided by pooled club road runs per game, using both teams' runs and only eligible open-air games.",
+  "historical_alternative": "Single fixed alternative in the historical direction. For reference factor F, use q = F/(100+F).",
+  "conditional_null": "Home runs given total runs in the pair and previous completed pairs follow Binomial(total, 0.5).",
+  "pairing": "Pair games within each club, venue and season. Carry cumulative evidence across holdout seasons for the same club and venue.",
+  "relocations": "A venue without three training seasons for the same club has no test. Its scores can still enter other eligible clubs' road records.",
+  "excluded_regularly_roofed_clubs": [
+    "ARI",
+    "HOU",
+    "MIA",
+    "MIL",
+    "SEA",
+    "TBR",
+    "TEX",
+    "TOR"
+  ],
+  "bonferroni_family_size": 22,
+  "family_alpha": 0.05,
+  "bonferroni_e_boundary": 440.0,
+  "eligible_game_counts": "Count qualifying club games in active seasons, including games awaiting a match at the crossing date."
+}

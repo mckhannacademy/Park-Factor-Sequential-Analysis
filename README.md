@@ -84,6 +84,34 @@ print(state.run_park_factor)  # 200.0 in this invented two-game example
 
 Run `python analysis_open_air.py` with `data_2021_present/open_air_team_games.csv` to replay the primary paired test for the 22 regularly open-air clubs. The analysis uses games at open-air venues and starts a fresh test for each club-season. Its e-value boundaries are 440 for 22 clubs in one season and 2,640 for all 132 club-season tests as one family. The results and reference settings go to `output_open_air_2021_2026/`.
 
+## Historical alternatives for 2024–2026
+
+Run `python analysis_historical_park_targets.py` to calculate the ordinary park factor from pooled 2021–2023 open-air home and road scoring rates for each club and venue. The paired Poisson test uses that factor as its fixed directional alternative against 100. Pairing starts fresh each season, and the e-value continues across seasons for the same venue. The 5% Bonferroni family contains the 22 historical tests, giving a boundary of 440. A park with no reference for the same club and venue has no test. The reference factors, annual summaries, first crossings, and pair paths go to `output_historical_park_targets_2024_2026/`.
+
+Use `python analysis_historical_park_targets.py --top-parks 5` to select the five references farthest from 100 before the replay. The 5% Bonferroni boundary is 100, and results go to `output_historical_park_targets_2024_2026_top_5/`.
+
+Add `--opponent-runs-only` to use runs scored by the focal club's opponents for the reference factors, the selection, and every holdout update. With both flags, results go to `output_historical_park_targets_2024_2026_top_5_opponent_runs/`. The resulting factor is the ratio of runs allowed per home game to runs allowed per road game, scaled by 100.
+
+Run `python analysis_fixed_park_targets.py` to test those same five opponent-run references once at the end of the 2024–2026 holdout. It uses all eligible games, a separate baseline for each season, and series-clustered uncertainty. The results include a conditional Poisson sensitivity check and Bonferroni-adjusted p-values for both calculations.
+
+## Player-adjusted Statcast replay
+
+Run `python collect_statcast_turns.py` to cache verified 2021–2026 open-air batting turns, then `python collect_statcast_turns.py --repair` to check missing scoring events against the full-pitch downloads. The cached data live in `.venv/statcast_cache/`. The collector compares both teams' run totals with the verified schedule and records any games that cannot be reconciled.
+
+Run `python analysis_statcast_park_targets.py` to fit the 2021–2023 batter and pitcher baseline, select the five most extreme adjusted references, and test those directions on opponent scoring from 2024–2026. The model adjusts for the batter, pitcher, handedness matchup, and home batting. It uses the recorded batting opportunities as exposures, with population effects for players absent from the reference period. The factor compares matchup-adjusted scoring at the focal club's home venue with its open-air road games. This is a Statcast-style estimate conditional on the observed matchups and opportunities.
+
+The replay uses one-sided series-clustered tests on nine scheduled dates and adjusts across five parks and nine looks. The endpoint column gives the separate five-park fixed correction. Run `python simulation_statcast_park_targets.py` to check the error rate and power on the historical game schedules with simulated overdispersed, within-series-correlated scores. Results go to `output_statcast_park_targets_2024_2026/`.
+
+Use `python analysis_statcast_park_targets.py --metric home_runs` to fit the player baseline and select the five reference parks using opponent home runs. One recorded `home_run` event counts as one, independent of the number of runs it drives in. Results go to `output_statcast_home_run_targets_2024_2026/`. Point the calibration script at that folder with `--output-dir output_statcast_home_run_targets_2024_2026` to evaluate the home-run design.
+
+## Adjusted open-air park factors, 2025
+
+Run `python adjusted_park_factors.py` on `data_2021_present/open_air_games.csv`. The model fits both teams' runs with venue, batting club, fielding club, home batting status, and month terms. The factor scales the fitted venue multiplier to 100 at the geometric mean of the 22 tested parks. Standard errors account for overdispersion and dependence within each series. The resulting intervals are model-based and approximate.
+
+The season-end analysis adjusts across 22 parks. A separate monitoring analysis divides the 5% family error budget across five scheduled looks from May 31 through September 28, with half reserved for the final look. An interval wholly inside 97–103 supports practical neutrality. An interval wholly above 103 or below 97 supports a practically meaningful difference. `detection_timing.csv` records the first scheduled look for each conclusion, plus the first exclusion of 100. The CSVs and season-end plot go to `output_adjusted_open_air_2025/`.
+
+Run `python simulation_adjusted_parks.py` to assess both designs on the 2024 schedule with the model refit at each look. The simulation uses fitted opponent and time effects and estimates scoring variability at the series, game, and score levels from 2024 data. Use `--shared-shock-stress` to check the sensitivity to positive dependence within games and series. The operating-characteristics tables include Monte Carlo intervals.
+
 ## Critical inferential caveat
 
 The separate `paired_poisson_eprocess()` is a **conditional Poisson null-model diagnostic**. It matches the kth home-game total with the kth away-game total and releases a pair only when both games are observed. Under a *strong* model of independent Poisson counts with equal pre-pair rates, a fixed alternative share `q` creates a likelihood-ratio martingale. The default two-sided 50/50 mixture targets park factors 105 and approximately 95.24. The test compares the e-value with `1/alpha`, and the running maximum yields an anytime p-value.

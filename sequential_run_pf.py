@@ -138,8 +138,10 @@ def _logsumexp2(a: float, b: float) -> float:
 
 
 def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
-                             q_high: float = DEFAULT_Q_HIGH) -> pd.DataFrame:
-    """Two-sided, matched-game Poisson likelihood-ratio mixture (diagnostic).
+                             q_high: float = DEFAULT_Q_HIGH,
+                             q_alternative: float | None = None,
+                             opponent_runs_only: bool = False) -> pd.DataFrame:
+    """Matched-game Poisson likelihood-ratio e-process (diagnostic).
 
     Pair kth eligible home game with kth eligible away game in each team's
     chronological HOME and AWAY lists. A pair is released only on completion.
@@ -149,6 +151,8 @@ def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
 
     Fixed q_high > 0.5 and q_low=1-q_high define the mixture alternatives.
     The default targets park factors 105 and 100/1.05.
+    An explicit q_alternative uses a single fixed reference in either direction.
+    With opponent_runs_only, each game contributes only the focal club's runs against.
     Under this specific conditional model each component is a martingale;
     their 50/50 mixture is a valid e-process. In real MLB, opponent mix,
     scheduling, innings, temporal variation, etc. may invalidate the model.
@@ -158,10 +162,17 @@ def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
     """
     if not 0 < alpha < 1:
         raise ValueError("alpha must be in (0,1)")
-    if not 0.5 < q_high < 1:
-        raise ValueError("q_high must be in (0.5,1)")
-    q_low = 1.0 - q_high
+    if q_alternative is None:
+        if not 0.5 < q_high < 1:
+            raise ValueError("q_high must be in (0.5,1)")
+        q = q_high
+    else:
+        if not 0 < q_alternative < 1:
+            raise ValueError("q_alternative must be in (0,1)")
+        q = q_alternative
+    log_home, log_away = math.log(2*q), math.log(2*(1-q))
     d = _prepared_games(games)
+    d["scoring_runs"] = d.runs_against if opponent_runs_only else d.runs_for + d.runs_against
     output = []
     for team, group in d.groupby("team", sort=True):
         home = group.loc[group.home_away == "Home"].reset_index(drop=True)
@@ -179,13 +190,15 @@ def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
         # Monotone completion times: pair k cannot complete before pair k-1.
         pairs.sort(key=lambda p: (p[0][0], p[0][1], p[1]))
         for completed, pair_no, h, a in pairs:
-            H = int(h.runs_for + h.runs_against)
-            A = int(a.runs_for + a.runs_against)
+            H = int(h.scoring_runs)
+            A = int(a.scoring_runs)
             cumulative_h += H
             cumulative_a += A
-            log_high += H * math.log(2*q_high) + A * math.log(2*(1-q_high))
-            log_low += H * math.log(2*q_low) + A * math.log(2*(1-q_low))
-            log_e = _logsumexp2(log_high, log_low) - math.log(2)
+            log_high += H * log_home + A * log_away
+            log_e = log_high
+            if q_alternative is None:
+                log_low += H * log_away + A * log_home
+                log_e = _logsumexp2(log_high, log_low) - math.log(2)
             maximum_log_e = max(maximum_log_e, log_e)
             rejected = maximum_log_e >= math.log(1/alpha)
             if rejected and first_rejection_pair is None:
@@ -207,9 +220,11 @@ def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
                 "ever_rejected": rejected,
                 "first_rejection_pair": first_rejection_pair,
                 "alpha": alpha,
-                "q_high": q_high,
             })
-    return pd.DataFrame(output)
+    result = pd.DataFrame(output)
+    if result.empty:
+        return result
+    return result.assign(q_high=q) if q_alternative is None else result.assign(q_alternative=q)
 
 
 def add_pair_game_numbers(game_path: pd.DataFrame, pair_path: pd.DataFrame) -> pd.DataFrame:

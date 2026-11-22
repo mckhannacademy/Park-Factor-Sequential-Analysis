@@ -1,0 +1,4 @@
+mlb_game_pk,season,date,venue_id,venue,home_score,away_score,home_turns,away_turns,statcast_home_score,statcast_away_score,status
+663053,2022,2022-07-08,2602,Great American Ball Park,2,1,35,38,1.0,1.0,score mismatch
+717170,2023,2023-08-01,7,Kauffman Stadium,7,6,43,42,6.0,6.0,score mismatch
+716704,2023,2023-09-05,7,Kauffman Stadium,7,6,40,40,6.0,6.0,score mismatch

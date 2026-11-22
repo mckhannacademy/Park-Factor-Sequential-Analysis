@@ -1,0 +1,57 @@
+{
+  "source": "data_2021_present/open_air_team_games.csv",
+  "test": "Equal mixture of two fixed paired Poisson likelihood ratios. Update when each pair completes and reset every club-season.",
+  "conditional_null": "Home runs given the combined total and earlier pairs follow Binomial(total, 0.5).",
+  "q_alternatives": [
+    0.5121951219512195,
+    0.4878048780487805
+  ],
+  "reference_park_factors": [
+    105.0,
+    95.23809523809524
+  ],
+  "family_alpha": 0.05,
+  "seasons": [
+    2025
+  ],
+  "tested_clubs": [
+    "ATH",
+    "ATL",
+    "BAL",
+    "BOS",
+    "CHC",
+    "CHW",
+    "CIN",
+    "CLE",
+    "COL",
+    "DET",
+    "KCR",
+    "LAA",
+    "LAD",
+    "MIN",
+    "NYM",
+    "NYY",
+    "PHI",
+    "PIT",
+    "SDP",
+    "SFG",
+    "STL",
+    "WSN"
+  ],
+  "excluded_regularly_roofed_clubs": [
+    "ARI",
+    "HOU",
+    "MIA",
+    "MIL",
+    "SEA",
+    "TBR",
+    "TEX",
+    "TOR"
+  ],
+  "eligibility": "Open-air games only. A regularly roofed club may visit an eligible club without joining the test family.",
+  "per_season_hypotheses": 22,
+  "per_season_club_alpha": 0.002272727272727273,
+  "per_season_e_boundary": 440.0,
+  "direction": "Paired home/road direction at each crossing is descriptive.",
+  "completion_game_number": "Number of eligible club games observed when the pair became complete."
+}

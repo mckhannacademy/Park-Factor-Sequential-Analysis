@@ -14,6 +14,7 @@ from sequential_run_pf import DEFAULT_Q_HIGH, add_pair_game_numbers, paired_pois
 
 ROOF_CLUBS = {"ARI", "HOU", "MIA", "MIL", "SEA", "TBR", "TEX", "TOR"}
 FAMILY_ALPHA = .05
+SUPPORTED_SEASONS = tuple(range(2021, 2027))
 
 
 def summarize_crossings(summary, pairs, scope, family_size):
@@ -37,15 +38,18 @@ def summarize_crossings(summary, pairs, scope, family_size):
     return summary.join(first)
 
 
-def run_analysis(source, output):
+def run_analysis(source, output, season_filter=None):
     raw = pd.read_csv(source, parse_dates=["date"])
-    seasons = sorted(raw.season.unique().tolist())
+    if season_filter is not None:
+        raw = raw.loc[raw.season.eq(season_filter)]
+    seasons = tuple(sorted(raw.season.unique().tolist()))
+    expected_seasons = SUPPORTED_SEASONS if season_filter is None else (season_filter,)
     known_clubs = set(MLB_CODES.values())
     clubs = known_clubs - ROOF_CLUBS
     if not raw.roof_type.eq("Open").all() or raw.is_neutral_site.any():
         raise ValueError("The source must contain only eligible open-air games")
-    if not set(raw.team).issubset(known_clubs) or seasons != list(range(2021, 2027)):
-        raise ValueError("Expected recognized MLB clubs and regular seasons 2021–2026 in the source")
+    if not set(raw.team).issubset(known_clubs) or seasons != expected_seasons:
+        raise ValueError(f"Expected recognized MLB clubs and these regular seasons: {expected_seasons}")
 
     family_size = len(clubs)
     joint_size = family_size * len(seasons)
@@ -67,7 +71,8 @@ def run_analysis(source, output):
         evidence["max_e_value"] = evidence.max_e_value.clip(lower=1)
         summary = summary.join(evidence)
         summary = summarize_crossings(summary, pair_path, "season", family_size)
-        summary = summarize_crossings(summary, pair_path, "six_season", joint_size)
+        if len(seasons) > 1:
+            summary = summarize_crossings(summary, pair_path, "six_season", joint_size)
         summaries.append(summary.reset_index().assign(season=season))
         pair_paths.append(pair_path.assign(season=season))
 
@@ -92,11 +97,11 @@ def run_analysis(source, output):
         "per_season_hypotheses": family_size,
         "per_season_club_alpha": alpha_club,
         "per_season_e_boundary": family_size / FAMILY_ALPHA,
-        "six_season_hypotheses": joint_size,
-        "six_season_e_boundary": joint_size / FAMILY_ALPHA,
         "direction": "Paired home/road direction at each crossing is descriptive.",
         "completion_game_number": "Number of eligible club games observed when the pair became complete.",
     }
+    if len(seasons) > 1:
+        metadata.update(six_season_hypotheses=joint_size, six_season_e_boundary=joint_size / FAMILY_ALPHA)
     output.mkdir(parents=True, exist_ok=True)
     combined.to_csv(output / "club_season_results.csv", index=False)
     paths.to_csv(output / "pair_paths.csv", index=False)
@@ -107,7 +112,11 @@ def run_analysis(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("data_2021_present/open_air_team_games.csv"))
-    parser.add_argument("--output-dir", type=Path, default=Path("output_open_air_2021_2026"))
+    parser.add_argument("--season", type=int, choices=SUPPORTED_SEASONS, help="Analyze only this season.")
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    results = run_analysis(args.source, args.output_dir)
-    print(results.groupby("season")[["season_bonferroni_reject", "six_season_bonferroni_reject"]].sum().to_string())
+    output_suffix = args.season if args.season is not None else "2021_2026"
+    output = args.output_dir or Path(f"output_open_air_{output_suffix}")
+    results = run_analysis(args.source, output, args.season)
+    rejection_columns = [column for column in results if column.endswith("_bonferroni_reject")]
+    print(results.groupby("season")[rejection_columns].sum().to_string())

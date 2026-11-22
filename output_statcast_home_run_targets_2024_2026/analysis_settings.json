@@ -1,0 +1,100 @@
+{
+  "reference_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "holdout_seasons": [
+    2024,
+    2025,
+    2026
+  ],
+  "fit": {
+    "turns": 403412,
+    "home_runs": 12556,
+    "iterations": 83,
+    "max_scaled_gradient": 2.6630161800286413e-05,
+    "player_counts": {
+      "batter": 1302,
+      "pitcher": 1327
+    }
+  },
+  "metric": "home_runs",
+  "data_source": "Baseball Savant Statcast Search CSV joined to the verified MLB schedule by game_pk.",
+  "ridge_penalties": {
+    "batter": 25.0,
+    "pitcher": 25.0,
+    "hand_matchup": 1.0,
+    "venue_id": 1.0,
+    "season": 1.0
+  },
+  "holdout_look_dates": {
+    "2024": [
+      "2024-06-30",
+      "2024-08-31",
+      "2024-09-30"
+    ],
+    "2025": [
+      "2025-06-30",
+      "2025-08-31",
+      "2025-09-28"
+    ],
+    "2026": [
+      "2026-06-30",
+      "2026-08-31",
+      "2026-09-27"
+    ]
+  },
+  "family_alpha": 0.05,
+  "selected_parks": [
+    "Great American Ball Park",
+    "Dodger Stadium",
+    "Oracle Park",
+    "Guaranteed Rate Field",
+    "Kauffman Stadium"
+  ],
+  "scoring_response": "Only home runs by opponents of each focal club enter its park comparison.",
+  "expectation": "Training model includes batter, pitcher, handedness matchup, home batting, venue and season. Freeze the training fit. Sum neutral-venue expected home runs over the observed opponent batting turns in each game. Unseen players receive the population baseline for their role.",
+  "park_factor": "100 times the fitted common home-game multiplier for observed opponent scoring relative to the road-game rate, after offsetting the matchup expectations and allowing a season-specific baseline.",
+  "monitoring": "One-sided series-clustered t tests in the historical direction, with Bonferroni adjustment across five parks and nine scheduled dates. The separately reported fixed endpoint adjusts across five parks.",
+  "inference_scope": "Model-based, approximate inference conditional on the observed batting opportunities and the frozen player model. The scoring exposure uses realized matchups and game lengths.",
+  "statcast_excluded_games": 3,
+  "turns_by_season": [
+    {
+      "season": 2021,
+      "opponent_turns": 134936,
+      "unseen_batter_turns": 0,
+      "unseen_pitcher_turns": 0
+    },
+    {
+      "season": 2022,
+      "opponent_turns": 133668,
+      "unseen_batter_turns": 0,
+      "unseen_pitcher_turns": 0
+    },
+    {
+      "season": 2023,
+      "opponent_turns": 134808,
+      "unseen_batter_turns": 0,
+      "unseen_pitcher_turns": 0
+    },
+    {
+      "season": 2024,
+      "opponent_turns": 133153,
+      "unseen_batter_turns": 8702,
+      "unseen_pitcher_turns": 17129
+    },
+    {
+      "season": 2025,
+      "opponent_turns": 138528,
+      "unseen_batter_turns": 25492,
+      "unseen_pitcher_turns": 33712
+    },
+    {
+      "season": 2026,
+      "opponent_turns": 135344,
+      "unseen_batter_turns": 42984,
+      "unseen_pitcher_turns": 49686
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "calendar": 2024,
+  "games": 1773,
+  "series": 576,
+  "seed": 9032024,
+  "replicates_per_scenario": 1000,
+  "source": "data_2021_present/open_air_games.csv",
+  "simulated_park": "Angel Stadium",
+  "park_selection": "Median-ranked 2024 season-end series-clustered log standard error.",
+  "generator": "2024 fitted Poisson means with park terms removed. Simulate Poisson scores with shared series and game Gamma multipliers and independent score Gamma multipliers. Refit the full mean model at every look.",
+  "gamma_multiplier_variances": {
+    "series": 0.02,
+    "game": 0.04,
+    "score": 0.17378084549376815
+  },
+  "scope": "The global-null family noncoverage rate equals the rate of any false difference from 100. Monte Carlo intervals quantify sampling error under this fitted generator.",
+  "shared_shock_stress": true
+}

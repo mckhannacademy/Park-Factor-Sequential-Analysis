@@ -1,0 +1,25 @@
+{
+  "source": "data_2021_present/open_air_games.csv",
+  "season": 2025,
+  "parks_tested": 22,
+  "model_games": 1837,
+  "inference": "Poisson log-mean fit with series-clustered sandwich variance (CR1). Student t critical values with home series minus one degrees of freedom give approximate marginal intervals.",
+  "predictors": "Venue, batting club, fielding club, home batting indicator, and original game month. Each game contributes both scores.",
+  "estimand": "Multiplier of expected runs per game compared with the equal-weight geometric mean of the 22 tested park multipliers, for the same teams, batting status and month.",
+  "eligibility": "Open-air regular-season games involving at least one of the 22 tested clubs. Scores in suspended games enter on completion.",
+  "clustering": "Games at the same venue within consecutive matchups between the same clubs, allowing a gap of at most two calendar days. Both score lines share the series cluster.",
+  "neutral_zone": [
+    97,
+    103
+  ],
+  "family_alpha": 0.05,
+  "season_end": "One separately interpreted fixed season-end analysis with Bonferroni intervals across 22 parks.",
+  "monitoring": "Five calendar looks. Each look divides its family alpha by 22. The family alpha weights sum to one across looks. First detection is reported at a scheduled look.",
+  "look_alpha_weights": {
+    "2025-05-31": 0.05,
+    "2025-06-30": 0.1,
+    "2025-07-31": 0.15,
+    "2025-08-31": 0.2,
+    "2025-09-28": 0.5
+  }
+}

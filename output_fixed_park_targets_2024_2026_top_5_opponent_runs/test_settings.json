@@ -1,0 +1,32 @@
+{
+  "reference_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "holdout_seasons": [
+    2024,
+    2025,
+    2026
+  ],
+  "holdout_last_game_date": "2026-09-27",
+  "frozen_reference_dir": "output_historical_park_targets_2024_2026_top_5_opponent_runs",
+  "team_game_source": "data_2021_present/open_air_team_games.csv",
+  "game_source": "data_2021_present/open_air_games.csv",
+  "score_column": "runs_against",
+  "excluded_regularly_roofed_clubs": [
+    "ARI",
+    "HOU",
+    "MIA",
+    "MIL",
+    "SEA",
+    "TBR",
+    "TEX",
+    "TOR"
+  ],
+  "family_alpha": 0.05,
+  "family_size": 5,
+  "test": "Test once after the holdout. One-sided direction fixed by the historical factor. Null park factor 100.",
+  "primary": "Poisson log-mean with a common home effect and separate season intercepts. Series-clustered sandwich standard errors with CR1 correction and t degrees of freedom of min(home series, road series) minus one. Bonferroni across the selected parks.",
+  "sensitivity": "Exact tail of summed season-specific binomials under independent Poisson scores. Condition on each season's combined runs, with null home share equal to the home fraction of games."
+}
