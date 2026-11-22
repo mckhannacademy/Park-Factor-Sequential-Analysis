@@ -1,2 +1,95 @@
-# Park-Factor-Sequential-Analysis
-Sequential Analysis project evaluating the efficacy of the park factor metric during and across seasons
+# Sequential MLB run park factor — 2025 exploratory starter
+
+This starter package downloads 2025 MLB regular-season **game scores** with `pybaseball`, computes a **simple game-level run park factor** as each team-game completes, and provides a model-dependent example of an anytime-valid Poisson likelihood-ratio mixture. It is not a reconstruction of the official Statcast park factor.
+
+## Installation
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+## Collect and replay 2025
+
+```bash
+# Start with the Rockies to verify pybaseball connectivity and output:
+python collect_2025_games.py --teams COL
+
+# Compare a few parks:
+python collect_2025_games.py --teams COL,CIN,NYY --pause 5
+
+# Full season: fetch team schedules for all 30 clubs (caches each response):
+python collect_2025_games.py --teams ALL --pause 5
+
+# Freeze the replay at June 30, 2025:
+python collect_2025_games.py --teams ALL --as-of 2025-06-30 --pause 5
+```
+
+`pybaseball.schedule_and_record(2025, team)` scrapes Baseball-Reference schedules, and the service may rate-limit or block requests. Downloaded schedules are cached in `output_2025/raw_cache`, so a retry does not refetch successful teams. `--refresh` forces requests. The script stops on errors rather than silently giving an incomplete 30-team analysis; `--allow-partial` allows an explicitly partial dataset. Only completed games are used, not future listed fixtures.
+
+### Verified exploratory replay
+
+The original collector was run for all 30 clubs. The installed `pybaseball` 2.2.7 parser skips the last body row and returned 161 games per club. Its 4,830 rows all matched the official records, and all 30 omitted rows were September 28 team-games. The collector now checks for 81 designated home and 81 designated road games per club before publishing a season-end export. `output_2025_pybaseball_incomplete/` preserves the original run for audit. `requirements.txt` keeps pandas below 3 because the upstream parser uses a chained in-place update on attendance values.
+
+The verified replay uses cached MLB schedule data and the local Retrosheet `2025box.zip`. An independent comparison matched scores, opponents and official dates for all 2,430 games. Venue IDs agree on the four neutral games. The remaining 2,426 games give 4,852 team-game records. The replay assigns a suspended final to its MLB resumption date, so it enters a cutoff only after that date. Within a club-day, games are ordered by scheduled start or resumption time. [MLB 2025 schedule API](https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2025&gameType=R&hydrate=venue) · [Retrosheet 2025 release](https://www.retrosheet.org/fall2025release.html)
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe analysis_exploratory.py
+.venv/Scripts/python.exe analysis_exploratory.py --as-of 2025-06-30
+.venv/Scripts/python.exe simulation_exploratory.py
+```
+
+The season-end and June 30 results are in `output_2025_exploratory/` and `output_2025_exploratory_2025-06-30/`. Each folder has game and pair paths, club summaries, figures and the data QA record. The season-end folder also has the Statcast comparison and simulations. `data_qa.json` describes the unit and assumptions of each table. Simulation designs, null classifications, fixed seed, Wilson Monte Carlo intervals and censored counts are in `simulation_operating_characteristics.csv`. Dates in the simulation refer to an illustrative balanced 160-game calendar. `statcast_runs_comparison.csv` joins the one-year 2025 `R` column by venue ID. Statcast compares batter and pitcher performance across parks and controls for handedness. [2025 Statcast Runs leaderboard](https://baseballsavant.mlb.com/leaderboard/statcast-park-factors?type=year&year=2025&rolling=1&condition=All&parks=all&stat=index_runs)
+
+The code audits three different hypotheses. The paired e-process assumes a binomial half-split conditional on earlier pairs and the current total. The clipped sensitivity replaces it with conditional mean zero for the difference of game totals capped at 20. The season-end comparator assumes the two aggregate counts are independent Poisson and uses the home exposure share as its conditional binomial probability under equal rates. The pair test can react to local shifts despite equal season-average expected rates. Its two-sided crossing leaves direction descriptive, and the 30-club Bonferroni threshold of 600 uses the union bound under valid individual tests. Overlapping games make the club results dependent.
+
+For independent study, write down which games, partial scores and schedule information your filtration reveals before a test update. Check whether the binomial split still holds after one score in the pair is known. Verify the conditional expectation of each likelihood-ratio factor before considering the mixture and the crossing rule. Decide whether your question concerns equality in each pair, season-average scoring, or a venue effect adjusted for the schedule. The reference files are exploratory material under the course AI policy.
+
+### Outputs in `output_2025/`
+
+| File | Description |
+|---|---|
+| `raw_cache/schedule_2025_{TEAM}.csv` | Cached unnormalized pybaseball schedule responses |
+| `team_games_2025_all_venues.csv` | One record per completed team-game, with a neutral-site flag |
+| `team_games_2025_eligible.csv` | Same, excluding known neutral-site games unless `--include-neutral` |
+| `sequential_run_park_factors_2025.csv` | One row per eligible team-game, with running totals, exposure counts and descriptive PF |
+| `paired_poisson_eprocess_diagnostic_2025.csv` | One row per completed home/away pair: illustrative model-based e-value and anytime p-value |
+| `metadata.json` | Coverage, missing clubs, date cutoff, source, warnings and venue filtering |
+
+MLB games occur in two club logs when all 30 teams are included; *do not* interpret these as unique MLB game IDs. Same-day doubleheaders use the team schedule's original row order. No score data from past 2025 season-end dates is used in earlier snapshots; avoid using the full-season endpoints to select modeling parameters.
+
+## Formula and updates
+
+For one franchise, let `R_game = runs_for + runs_against` in each game. After game `t`:
+
+```text
+Run PF_t = 100 * (sum_home R_game / n_home) / (sum_away R_game / n_away)
+```
+
+This uses both teams' runs to reduce dependence on a franchise's lineup alone. Unequal home/away game counts are handled by dividing by the number of games in each group. When either game count is zero or no runs have yet been scored in the away sample, the ratio is undefined (NaN).
+
+Example for a new game:
+
+```python
+from sequential_run_pf import ParkFactorState, update_park_factor
+
+state = ParkFactorState()
+state = update_park_factor(state, is_home=True, runs_for=6, runs_against=4)
+state = update_park_factor(state, is_home=False, runs_for=2, runs_against=3)
+print(state.run_park_factor)  # 200.0 in this invented two-game example
+```
+
+## Critical inferential caveat
+
+The separate `paired_poisson_eprocess()` is a **conditional Poisson null-model diagnostic**. It matches the kth home-game total with the kth away-game total and releases a pair only when both games are observed. Under a *strong* model of independent Poisson counts with equal pre-pair rates, a fixed alternative share `q` creates a likelihood-ratio martingale. A fixed two-sided 50/50 mixture is compared against `1/alpha = 20` and the running maximum yields an anytime p-value.
+
+Real games can have overdispersion, varying opponents and pitching, home batting advantage, schedule imbalance, different inning lengths, and venue changes. Under those violations, calling the e-process 'anytime valid' without qualification would be incorrect. Neither the estimate nor its diagnostic is an actual causal test of stadium effects. Consult `CODEX_INSTRUCTIONS.md` for auditing, simulation calibration, and sensitivity tasks.
+
+## 2025 venue details
+
+Known neutral venues are excluded for **both** teams: Tokyo Series (Cubs vs Dodgers, March 18-19), Speedway Classic (Reds vs Braves, August 2-3 window), and Little League Classic (Mets vs Mariners, August 17). Review whether other park changes occurred. The 2025 Rays home venue was **George M. Steinbrenner Field**, not Tropicana Field, and 2025 Athletics played at **Sutter Health Park**. The Athletics Baseball-Reference code is `ATH`.
+
+## Course and provenance
+
+The uploaded course syllabus permits AI brainstorming but says submitted work must be student-authored. Use this package for independent study, validation and experimentation; independently implement, check and write whatever is ultimately submitted. Primary sources and links are documented in `CODEX_INSTRUCTIONS.md`.
