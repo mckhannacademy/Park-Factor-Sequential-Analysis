@@ -17,7 +17,7 @@ from scipy.stats import binomtest, spearmanr
 
 from collect_2025_games import REGULAR_END, REGULAR_START, validate_cross_team_consistency
 from data_2025_exploratory import reconcile_season, team_game_view
-from sequential_run_pf import paired_poisson_eprocess, sequential_run_park_factors
+from sequential_run_pf import add_pair_game_numbers, paired_poisson_eprocess, sequential_run_park_factors
 from simulation_exploratory import ALPHA, CLIP, LAMBDAS, Q_HIGH, bounded_log_e, poisson_log_e
 
 
@@ -76,13 +76,7 @@ def compare_pybaseball(path, team_games):
 def pair_completion_table(game_path, pair_path):
     if pair_path.empty:
         return pd.DataFrame(columns=["team", "date", "pair_number", "e_value", "anytime_p_value", "ever_rejected"])
-    games = game_path.assign(pair_number=game_path.groupby(["team", "home_away"]).cumcount() + 1)
-    keys = ["team", "pair_number"]
-    for side in ("home", "away"):
-        lookup = games[games.home_away.eq(side.capitalize())][keys + ["game_number"]]
-        pair_path = pair_path.merge(lookup.rename(columns={"game_number": f"{side}_game_number"}),
-                                    on=keys, validate="one_to_one")
-    pair_path["completion_game_number"] = pair_path[["home_game_number", "away_game_number"]].max(axis=1)
+    pair_path = add_pair_game_numbers(game_path, pair_path)
     pair_path["calendar_gap_days"] = (pair_path.home_date - pair_path.away_date).abs().dt.days
     pair_path = pair_path.merge(game_path[["team", "game_number", "date", "run_park_factor", "home_games", "away_games"]],
                                 left_on=["team", "completion_game_number", "date"],

@@ -1,0 +1,205 @@
+season,venue_id,venue_current_name,roof_type,disposition,games
+2021,1,Angel Stadium,Open,included,81
+2021,1,Angel Stadium,Open,relocated_makeup,1
+2021,2,Oriole Park at Camden Yards,Open,included,81
+2021,3,Fenway Park,Open,included,81
+2021,4,Rate Field,Open,included,80
+2021,5,Progressive Field,Open,included,80
+2021,7,Kauffman Stadium,Open,included,81
+2021,10,Oakland Coliseum,Open,included,81
+2021,12,Tropicana Field,Dome,roofed_venue,81
+2021,14,Rogers Centre,Retractable,roofed_venue,36
+2021,15,Chase Field,Retractable,roofed_venue,81
+2021,17,Wrigley Field,Open,included,81
+2021,19,Coors Field,Open,included,81
+2021,22,UNIQLO Field at Dodger Stadium,Open,included,81
+2021,31,PNC Park,Open,included,81
+2021,32,American Family Field,Retractable,roofed_venue,81
+2021,680,T-Mobile Park,Retractable,roofed_venue,81
+2021,2392,Daikin Park,Retractable,roofed_venue,81
+2021,2394,Comerica Park,Open,included,81
+2021,2395,Oracle Park,Open,included,81
+2021,2536,TD Ballpark,Open,included,21
+2021,2602,Great American Ball Park,Open,included,81
+2021,2680,Petco Park,Open,included,81
+2021,2681,Citizens Bank Park,Open,included,81
+2021,2735,Journey Bank Ballpark,Open,neutral_site,1
+2021,2756,Sahlen Field,Open,included,23
+2021,2889,Busch Stadium,Open,included,81
+2021,3289,Citi Field,Open,included,81
+2021,3309,Nationals Park,Open,included,81
+2021,3312,Target Field,Open,included,81
+2021,3313,Yankee Stadium,Open,included,81
+2021,4169,loanDepot park,Retractable,roofed_venue,81
+2021,4705,Truist Park,Open,included,79
+2021,4705,Truist Park,Open,multiple_venues,1
+2021,5325,Globe Life Field,Retractable,roofed_venue,81
+2021,5445,Field of Dreams,Open,neutral_site,1
+2022,1,Angel Stadium,Open,included,81
+2022,2,Oriole Park at Camden Yards,Open,included,80
+2022,3,Fenway Park,Open,included,81
+2022,4,Rate Field,Open,included,81
+2022,5,Progressive Field,Open,included,81
+2022,7,Kauffman Stadium,Open,included,81
+2022,10,Oakland Coliseum,Open,included,80
+2022,12,Tropicana Field,Dome,roofed_venue,81
+2022,14,Rogers Centre,Retractable,roofed_venue,81
+2022,15,Chase Field,Retractable,roofed_venue,81
+2022,17,Wrigley Field,Open,included,81
+2022,19,Coors Field,Open,included,81
+2022,22,UNIQLO Field at Dodger Stadium,Open,included,81
+2022,31,PNC Park,Open,included,81
+2022,32,American Family Field,Retractable,roofed_venue,81
+2022,680,T-Mobile Park,Retractable,roofed_venue,81
+2022,2392,Daikin Park,Retractable,roofed_venue,81
+2022,2394,Comerica Park,Open,included,81
+2022,2394,Comerica Park,Open,relocated_makeup,1
+2022,2395,Oracle Park,Open,included,81
+2022,2602,Great American Ball Park,Open,included,80
+2022,2680,Petco Park,Open,included,81
+2022,2681,Citizens Bank Park,Open,included,81
+2022,2735,Journey Bank Ballpark,Open,neutral_site,1
+2022,2889,Busch Stadium,Open,included,81
+2022,3289,Citi Field,Open,included,81
+2022,3309,Nationals Park,Open,included,81
+2022,3312,Target Field,Open,included,81
+2022,3313,Yankee Stadium,Open,included,81
+2022,4169,loanDepot park,Retractable,roofed_venue,81
+2022,4705,Truist Park,Open,included,81
+2022,5325,Globe Life Field,Retractable,roofed_venue,81
+2022,5445,Field of Dreams,Open,neutral_site,1
+2023,1,Angel Stadium,Open,included,81
+2023,2,Oriole Park at Camden Yards,Open,included,81
+2023,3,Fenway Park,Open,included,81
+2023,4,Rate Field,Open,included,81
+2023,5,Progressive Field,Open,included,81
+2023,7,Kauffman Stadium,Open,included,81
+2023,10,Oakland Coliseum,Open,included,81
+2023,12,Tropicana Field,Dome,roofed_venue,81
+2023,14,Rogers Centre,Retractable,roofed_venue,81
+2023,15,Chase Field,Retractable,roofed_venue,81
+2023,17,Wrigley Field,Open,included,81
+2023,19,Coors Field,Open,included,81
+2023,22,UNIQLO Field at Dodger Stadium,Open,included,81
+2023,31,PNC Park,Open,included,81
+2023,32,American Family Field,Retractable,roofed_venue,81
+2023,680,T-Mobile Park,Retractable,roofed_venue,81
+2023,2392,Daikin Park,Retractable,roofed_venue,81
+2023,2394,Comerica Park,Open,included,81
+2023,2395,Oracle Park,Open,included,81
+2023,2602,Great American Ball Park,Open,included,81
+2023,2680,Petco Park,Open,included,79
+2023,2681,Citizens Bank Park,Open,included,81
+2023,2735,Journey Bank Ballpark,Open,neutral_site,1
+2023,2889,Busch Stadium,Open,included,79
+2023,3289,Citi Field,Open,included,81
+2023,3309,Nationals Park,Open,included,80
+2023,3312,Target Field,Open,included,81
+2023,3313,Yankee Stadium,Open,included,81
+2023,4169,loanDepot park,Retractable,roofed_venue,81
+2023,4705,Truist Park,Open,included,81
+2023,5325,Globe Life Field,Retractable,roofed_venue,81
+2023,5340,Estadio Alfredo Harp Helu,Open,neutral_site,2
+2023,5381,London Stadium,Open,neutral_site,2
+2024,1,Angel Stadium,Open,included,81
+2024,2,Oriole Park at Camden Yards,Open,included,81
+2024,3,Fenway Park,Open,included,81
+2024,4,Rate Field,Open,included,81
+2024,5,Progressive Field,Open,included,80
+2024,7,Kauffman Stadium,Open,included,81
+2024,10,Oakland Coliseum,Open,included,81
+2024,12,Tropicana Field,Dome,roofed_venue,81
+2024,14,Rogers Centre,Retractable,roofed_venue,81
+2024,15,Chase Field,Retractable,roofed_venue,81
+2024,17,Wrigley Field,Open,included,81
+2024,19,Coors Field,Open,included,79
+2024,22,UNIQLO Field at Dodger Stadium,Open,included,80
+2024,31,PNC Park,Open,included,81
+2024,32,American Family Field,Retractable,roofed_venue,81
+2024,680,T-Mobile Park,Retractable,roofed_venue,81
+2024,2392,Daikin Park,Retractable,roofed_venue,81
+2024,2394,Comerica Park,Open,included,80
+2024,2395,Oracle Park,Open,included,81
+2024,2602,Great American Ball Park,Open,included,81
+2024,2680,Petco Park,Open,included,80
+2024,2681,Citizens Bank Park,Open,included,80
+2024,2735,Journey Bank Ballpark,Open,neutral_site,1
+2024,2889,Busch Stadium,Open,included,80
+2024,3289,Citi Field,Open,included,80
+2024,3309,Nationals Park,Open,included,81
+2024,3312,Target Field,Open,included,81
+2024,3313,Yankee Stadium,Open,included,81
+2024,3949,Rickwood Field,Open,neutral_site,1
+2024,4169,loanDepot park,Retractable,roofed_venue,81
+2024,4705,Truist Park,Open,included,81
+2024,5150,Gocheok Sky Dome,Dome,roofed_venue,2
+2024,5325,Globe Life Field,Retractable,roofed_venue,81
+2024,5340,Estadio Alfredo Harp Helu,Open,neutral_site,2
+2024,5381,London Stadium,Open,neutral_site,2
+2025,1,Angel Stadium,Open,included,81
+2025,2,Oriole Park at Camden Yards,Open,included,81
+2025,3,Fenway Park,Open,included,81
+2025,4,Rate Field,Open,included,81
+2025,5,Progressive Field,Open,included,81
+2025,7,Kauffman Stadium,Open,included,81
+2025,14,Rogers Centre,Retractable,roofed_venue,81
+2025,15,Chase Field,Retractable,roofed_venue,81
+2025,17,Wrigley Field,Open,included,79
+2025,19,Coors Field,Open,included,81
+2025,22,UNIQLO Field at Dodger Stadium,Open,included,81
+2025,31,PNC Park,Open,included,81
+2025,32,American Family Field,Retractable,roofed_venue,81
+2025,680,T-Mobile Park,Retractable,roofed_venue,81
+2025,2392,Daikin Park,Retractable,roofed_venue,81
+2025,2394,Comerica Park,Open,included,81
+2025,2395,Oracle Park,Open,included,81
+2025,2397,Tokyo Dome,Dome,roofed_venue,2
+2025,2523,George M. Steinbrenner Field,Open,included,81
+2025,2529,Sutter Health Park,Open,included,81
+2025,2602,Great American Ball Park,Open,included,80
+2025,2680,Petco Park,Open,included,81
+2025,2681,Citizens Bank Park,Open,included,81
+2025,2735,Journey Bank Ballpark,Open,neutral_site,1
+2025,2889,Busch Stadium,Open,included,81
+2025,3289,Citi Field,Open,included,80
+2025,3309,Nationals Park,Open,included,81
+2025,3312,Target Field,Open,included,81
+2025,3313,Yankee Stadium,Open,included,81
+2025,4169,loanDepot park,Retractable,roofed_venue,81
+2025,4705,Truist Park,Open,included,81
+2025,5325,Globe Life Field,Retractable,roofed_venue,81
+2025,6130,Bristol Motor Speedway,Open,neutral_site,1
+2026,1,Angel Stadium,Open,included,81
+2026,2,Oriole Park at Camden Yards,Open,included,81
+2026,3,Fenway Park,Open,included,80
+2026,4,Rate Field,Open,included,81
+2026,5,Progressive Field,Open,included,81
+2026,7,Kauffman Stadium,Open,included,81
+2026,12,Tropicana Field,Dome,roofed_venue,82
+2026,14,Rogers Centre,Retractable,roofed_venue,81
+2026,15,Chase Field,Retractable,roofed_venue,79
+2026,17,Wrigley Field,Open,included,81
+2026,19,Coors Field,Open,included,81
+2026,22,UNIQLO Field at Dodger Stadium,Open,included,81
+2026,31,PNC Park,Open,included,81
+2026,32,American Family Field,Retractable,roofed_venue,80
+2026,680,T-Mobile Park,Retractable,roofed_venue,81
+2026,2392,Daikin Park,Retractable,roofed_venue,81
+2026,2394,Comerica Park,Open,included,81
+2026,2395,Oracle Park,Open,included,81
+2026,2529,Sutter Health Park,Open,included,75
+2026,2602,Great American Ball Park,Open,included,81
+2026,2680,Petco Park,Open,included,81
+2026,2681,Citizens Bank Park,Open,included,81
+2026,2735,Journey Bank Ballpark,Open,neutral_site,1
+2026,2889,Busch Stadium,Open,included,81
+2026,3289,Citi Field,Open,included,81
+2026,3309,Nationals Park,Open,included,81
+2026,3312,Target Field,Open,included,80
+2026,3313,Yankee Stadium,Open,included,80
+2026,4169,loanDepot park,Retractable,roofed_venue,81
+2026,4705,Truist Park,Open,included,81
+2026,5325,Globe Life Field,Retractable,roofed_venue,81
+2026,5340,Estadio Alfredo Harp Helu,Open,neutral_site,2
+2026,5355,Las Vegas Ballpark,Open,included,6
+2026,5445,Field of Dreams,Open,neutral_site,1

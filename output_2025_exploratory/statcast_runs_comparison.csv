@@ -1,0 +1,31 @@
+team,home_road_factor,venue_id,venue,statcast_venue,statcast_R,home_road_rank,statcast_R_rank_ties_averaged,sign_agrees
+COL,141.85351270553062,19,Coors Field,Coors Field,132,1.0,1.0,True
+PHI,115.40785498489424,2681,Citizens Bank Park,Citizens Bank Park,104,2.0,9.0,True
+MIN,112.44509516837482,3312,Target Field,Target Field,102,3.0,12.5,True
+LAD,112.42750916141885,22,Dodger Stadium,UNIQLO Field at Dodger Stadium,108,4.0,4.0,True
+ATH,110.31207598371776,2529,Sutter Health Park,Sutter Health Park,117,5.0,2.0,True
+DET,107.89096126255382,2394,Comerica Park,Comerica Park,110,6.0,3.0,True
+BAL,105.75842696629213,2,Oriole Park at Camden Yards,Oriole Park at Camden Yards,106,7.0,6.0,True
+TBR,103.34788937409026,2523,George M. Steinbrenner Field,George M. Steinbrenner Field,104,8.0,9.0,True
+LAA,102.95698924731182,1,Angel Stadium,Angel Stadium,102,9.0,12.5,True
+TOR,102.26364846870838,14,Rogers Centre,Rogers Centre,106,10.0,6.0,True
+CIN,101.10452586206895,2602,Great American Ball Park,Great American Ball Park,98,11.0,16.5,False
+ARI,101.0204081632653,15,Chase Field,Chase Field,104,12.0,9.0,True
+NYM,100.01858108108107,3289,Citi Field,Citi Field,98,13.0,16.5,False
+CLE,100.0,5,Progressive Field,Progressive Field,90,14.0,27.5,False
+WSN,99.49685534591195,3309,Nationals Park,Nationals Park,102,15.0,12.5,False
+PIT,99.35064935064935,31,PNC Park,PNC Park,92,16.0,26.0,True
+BOS,99.18256130790192,3,Fenway Park,Fenway Park,106,17.0,6.0,False
+CHC,98.86476415997771,17,Wrigley Field,Wrigley Field,96,18.0,20.0,True
+CHW,98.14550641940086,4,Rate Field,Rate Field,96,19.0,20.0,True
+ATL,97.95254788396078,4705,Truist Park,Truist Park,102,20.0,12.5,False
+HOU,97.22627737226277,2392,Daikin Park,Daikin Park,94,21.0,23.5,True
+SFG,97.02127659574468,2395,Oracle Park,Oracle Park,98,22.0,16.5,True
+SDP,93.42105263157895,2680,Petco Park,Petco Park,90,23.0,27.5,True
+NYY,91.51061173533084,3313,Yankee Stadium,Yankee Stadium,98,24.0,16.5,True
+MIL,91.23505976095616,32,American Family Field,American Family Field,96,25.0,20.0,True
+STL,91.12582781456955,2889,Busch Stadium,Busch Stadium,94,26.0,23.5,True
+KCR,89.69072164948453,7,Kauffman Stadium,Kauffman Stadium,94,27.0,23.5,True
+MIA,85.3628536285363,4169,loanDepot park,loanDepot park,94,28.0,23.5,True
+SEA,81.82709822054085,680,T-Mobile Park,T-Mobile Park,83,29.0,29.5,True
+TEX,81.03932584269663,5325,Globe Life Field,Globe Life Field,83,30.0,29.5,True

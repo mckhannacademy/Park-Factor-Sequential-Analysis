@@ -27,10 +27,10 @@ RETRO_CODES = {
 NEUTRAL_VENUES = {2397, 6130, 2735}  # Tokyo Dome, Bristol, and Bowman Field.
 
 
-def retrosheet_games(path: Path) -> list[dict]:
+def retrosheet_games(path: Path, season: int = 2025) -> list[dict]:
     records = []
     with ZipFile(path) as archive:
-        for name in ("2025.EBA", "2025.EBN"):
+        for name in (f"{season}.EBA", f"{season}.EBN"):
             game = {}
             with archive.open(name) as data:
                 for row in csv.reader(io.TextIOWrapper(data, encoding="latin-1")):

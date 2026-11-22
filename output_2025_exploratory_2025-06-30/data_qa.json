@@ -1,0 +1,42 @@
+{
+  "season": 2025,
+  "as_of_completion_date": "2025-06-30",
+  "clubs": 30,
+  "all_team_games": 2532,
+  "eligible_team_games": 2528,
+  "unique_eligible_games": 1264,
+  "excluded_unique_neutral_games": 2,
+  "retrosheet_schedule_comparison": "Full-season 2,430 MLB game date/matchup/score records matched Retrosheet, and both Retrosheet score representations matched.",
+  "doubleheader_games_by_mlb_flag_through_cutoff": 35,
+  "neutral_game_ids": [
+    778563,
+    778564
+  ],
+  "resumed_game_ids": [
+    777861,
+    777623
+  ],
+  "completed_early_unique_games": 4,
+  "ordering": "Official baseball date or MLB resumption date, then scheduled start or resumption time within a club-day.",
+  "eligible_games_with_home_batting_under_nine_innings": 571,
+  "eligible_games_with_extra_innings": 117,
+  "q_high": 0.525,
+  "single_club_alpha": 0.05,
+  "bonferroni_e_boundary": 600.0,
+  "bounded_clip": 20,
+  "bounded_lambda_grid": [
+    0.0025,
+    0.005,
+    0.01,
+    0.02,
+    0.04
+  ],
+  "table_notes": {
+    "verified_team_games_all_venues.csv": "Descriptive team-game scores. No statistical null or conditioning.",
+    "verified_team_games_eligible.csv": "Descriptive team-game scores after venue exclusions. No statistical null or conditioning.",
+    "game_paths.csv": "Descriptive home/road factor using combined runs per game and observed venue counts. One row per eligible team-game. Factor 100 is equal observed rates.",
+    "pair_paths.csv": "Model-based evidence per completed home/away pair, with a binomial half-split given earlier pairs and the current total. Clipped evidence instead assumes mean-zero clipped difference given earlier pairs.",
+    "club_summary.csv": "One row per club. Descriptive game-level ratio and model-based pair process. At season end only, fixed tests condition independent Poisson totals on their sum with equal rates and observed exposures.",
+    "statcast_runs_comparison.csv": "Descriptive 2025 club-venue comparisons with one-year MLB Statcast R. Rank ties averaged, signs compared to 100. No inferential null."
+  }
+}

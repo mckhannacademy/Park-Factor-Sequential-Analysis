@@ -12,10 +12,11 @@ import pandas as pd
 from scipy.special import logsumexp
 from scipy.stats import binom, binomtest
 
+from sequential_run_pf import DEFAULT_Q_HIGH as Q_HIGH
+
 
 SEED = 2232025
 N_PAIRS = 80
-Q_HIGH = .525
 ALPHA = .05
 CLIP = 20
 LAMBDAS = np.array([.0025, .005, .01, .02, .04])

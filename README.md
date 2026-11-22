@@ -80,9 +80,13 @@ state = update_park_factor(state, is_home=False, runs_for=2, runs_against=3)
 print(state.run_park_factor)  # 200.0 in this invented two-game example
 ```
 
+## Open-air club replay, 2021–2026
+
+Run `python analysis_open_air.py` with `data_2021_present/open_air_team_games.csv` to replay the primary paired test for the 22 regularly open-air clubs. The analysis uses games at open-air venues and starts a fresh test for each club-season. Its e-value boundaries are 440 for 22 clubs in one season and 2,640 for all 132 club-season tests as one family. The results and reference settings go to `output_open_air_2021_2026/`.
+
 ## Critical inferential caveat
 
-The separate `paired_poisson_eprocess()` is a **conditional Poisson null-model diagnostic**. It matches the kth home-game total with the kth away-game total and releases a pair only when both games are observed. Under a *strong* model of independent Poisson counts with equal pre-pair rates, a fixed alternative share `q` creates a likelihood-ratio martingale. A fixed two-sided 50/50 mixture is compared against `1/alpha = 20` and the running maximum yields an anytime p-value.
+The separate `paired_poisson_eprocess()` is a **conditional Poisson null-model diagnostic**. It matches the kth home-game total with the kth away-game total and releases a pair only when both games are observed. Under a *strong* model of independent Poisson counts with equal pre-pair rates, a fixed alternative share `q` creates a likelihood-ratio martingale. The default two-sided 50/50 mixture targets park factors 105 and approximately 95.24. The test compares the e-value with `1/alpha`, and the running maximum yields an anytime p-value.
 
 Real games can have overdispersion, varying opponents and pitching, home batting advantage, schedule imbalance, different inning lengths, and venue changes. Under those violations, calling the e-process 'anytime valid' without qualification would be incorrect. Neither the estimate nor its diagnostic is an actual causal test of stadium effects. Consult `CODEX_INSTRUCTIONS.md` for auditing, simulation calibration, and sensitivity tasks.
 

@@ -1,0 +1,54 @@
+{
+  "season": 2025,
+  "as_of_completion_date": "2025-09-28",
+  "clubs": 30,
+  "all_team_games": 4860,
+  "eligible_team_games": 4852,
+  "unique_eligible_games": 2426,
+  "excluded_unique_neutral_games": 4,
+  "retrosheet_schedule_comparison": "Full-season 2,430 MLB game date/matchup/score records matched Retrosheet, and both Retrosheet score representations matched.",
+  "doubleheader_games_by_mlb_flag_through_cutoff": 58,
+  "neutral_game_ids": [
+    778563,
+    778564,
+    776907,
+    776707
+  ],
+  "resumed_game_ids": [
+    777861,
+    777623,
+    777294,
+    776907
+  ],
+  "completed_early_unique_games": 5,
+  "ordering": "Official baseball date or MLB resumption date, then scheduled start or resumption time within a club-day.",
+  "eligible_games_with_home_batting_under_nine_innings": 1099,
+  "eligible_games_with_extra_innings": 209,
+  "q_high": 0.525,
+  "single_club_alpha": 0.05,
+  "bonferroni_e_boundary": 600.0,
+  "bounded_clip": 20,
+  "bounded_lambda_grid": [
+    0.0025,
+    0.005,
+    0.01,
+    0.02,
+    0.04
+  ],
+  "table_notes": {
+    "verified_team_games_all_venues.csv": "Descriptive team-game scores. No statistical null or conditioning.",
+    "verified_team_games_eligible.csv": "Descriptive team-game scores after venue exclusions. No statistical null or conditioning.",
+    "game_paths.csv": "Descriptive home/road factor using combined runs per game and observed venue counts. One row per eligible team-game. Factor 100 is equal observed rates.",
+    "pair_paths.csv": "Model-based evidence per completed home/away pair, with a binomial half-split given earlier pairs and the current total. Clipped evidence instead assumes mean-zero clipped difference given earlier pairs.",
+    "club_summary.csv": "One row per club. Descriptive game-level ratio and model-based pair process. At season end only, fixed tests condition independent Poisson totals on their sum with equal rates and observed exposures.",
+    "statcast_runs_comparison.csv": "Descriptive 2025 club-venue comparisons with one-year MLB Statcast R. Rank ties averaged, signs compared to 100. No inferential null."
+  },
+  "pybaseball_cross_check": {
+    "comparison": "Unavailable. No complete collector export was supplied."
+  },
+  "statcast_benchmark": {
+    "venue_matches": 30,
+    "sign_agreements": 24,
+    "rank_spearman_rho": 0.8017087803767331
+  }
+}

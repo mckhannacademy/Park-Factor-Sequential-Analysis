@@ -15,6 +15,9 @@ import numpy as np
 import pandas as pd
 
 
+DEFAULT_Q_HIGH = 105 / (100 + 105)
+
+
 @dataclass(frozen=True)
 class ParkFactorState:
     home_games: int = 0
@@ -135,7 +138,7 @@ def _logsumexp2(a: float, b: float) -> float:
 
 
 def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
-                             q_high: float = 0.525) -> pd.DataFrame:
+                             q_high: float = DEFAULT_Q_HIGH) -> pd.DataFrame:
     """Two-sided, matched-game Poisson likelihood-ratio mixture (diagnostic).
 
     Pair kth eligible home game with kth eligible away game in each team's
@@ -144,7 +147,8 @@ def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
     total-run counts are independent Poisson with the same (possibly changing)
     mean under H0. Conditional on their sum, H ~ Binomial(H+A, 1/2).
 
-    Fixed q_high > 0.5 and q_low=1-q_high define alternative mixtures.
+    Fixed q_high > 0.5 and q_low=1-q_high define the mixture alternatives.
+    The default targets park factors 105 and 100/1.05.
     Under this specific conditional model each component is a martingale;
     their 50/50 mixture is a valid e-process. In real MLB, opponent mix,
     scheduling, innings, temporal variation, etc. may invalidate the model.
@@ -206,3 +210,14 @@ def paired_poisson_eprocess(games: pd.DataFrame, *, alpha: float = 0.05,
                 "q_high": q_high,
             })
     return pd.DataFrame(output)
+
+
+def add_pair_game_numbers(game_path: pd.DataFrame, pair_path: pd.DataFrame) -> pd.DataFrame:
+    """Attach the eligible game number for each side and for pair completion."""
+    games = game_path.assign(pair_number=game_path.groupby(["team", "home_away"]).cumcount() + 1)
+    keys = ["team", "pair_number"]
+    for side in ("home", "away"):
+        lookup = games.loc[games.home_away.eq(side.capitalize()), keys + ["game_number"]]
+        pair_path = pair_path.merge(lookup.rename(columns={"game_number": f"{side}_game_number"}),
+                                    on=keys, validate="one_to_one")
+    return pair_path.assign(completion_game_number=pair_path[["home_game_number", "away_game_number"]].max(axis=1))
