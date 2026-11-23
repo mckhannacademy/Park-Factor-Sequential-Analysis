@@ -92,6 +92,8 @@ Use `python analysis_historical_park_targets.py --top-parks 5` to select the fiv
 
 Add `--opponent-runs-only` to use runs scored by the focal club's opponents for the reference factors, the selection, and every holdout update. With both flags, results go to `output_historical_park_targets_2024_2026_top_5_opponent_runs/`. The resulting factor is the ratio of runs allowed per home game to runs allowed per road game, scaled by 100.
 
+For the 15-season replay, build the expanded dataset with `python collect_open_air_games.py --first-season 2012`. Then run `python analysis_historical_park_targets.py --source data_2012_2026/open_air_team_games.csv --reference-years 5 --top-parks 5 --rank-by highest --opponent-runs-only`. The 2012–2016 factors set the alternatives and shortlist for 2017–2026. The five-park e-value boundary is 100. Results go to `output_historical_park_targets_2017_2026_top_5_highest_opponent_runs/`.
+
 Run `python analysis_fixed_park_targets.py` to test those same five opponent-run references once at the end of the 2024–2026 holdout. It uses all eligible games, a separate baseline for each season, and series-clustered uncertainty. The results include a conditional Poisson sensitivity check and Bonferroni-adjusted p-values for both calculations.
 
 ## Player-adjusted Statcast replay
@@ -103,6 +105,8 @@ Run `python analysis_statcast_park_targets.py` to fit the 2021–2023 batter and
 The replay uses one-sided series-clustered tests on nine scheduled dates and adjusts across five parks and nine looks. The endpoint column gives the separate five-park fixed correction. Run `python simulation_statcast_park_targets.py` to check the error rate and power on the historical game schedules with simulated overdispersed, within-series-correlated scores. Results go to `output_statcast_park_targets_2024_2026/`.
 
 Use `python analysis_statcast_park_targets.py --metric home_runs` to fit the player baseline and select the five reference parks using opponent home runs. One recorded `home_run` event counts as one, independent of the number of runs it drives in. Results go to `output_statcast_home_run_targets_2024_2026/`. Point the calibration script at that folder with `--output-dir output_statcast_home_run_targets_2024_2026` to evaluate the home-run design.
+
+Add `--multiplicity bh` to apply Benjamini–Hochberg across the five parks. For monitoring, first multiply each park's smallest p-value so far by the nine planned looks and cap it at one. For the fixed endpoint, apply BH directly to the five endpoint p-values. This targets false discovery rate under suitable dependence assumptions. Home-run results using BH go to `output_statcast_home_run_targets_2024_2026_bh/`.
 
 ## Adjusted open-air park factors, 2025
 

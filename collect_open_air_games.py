@@ -1,4 +1,4 @@
-"""Build the 2021–2026 open-air MLB regular-season dataset from cached sources."""
+"""Build an open-air MLB regular-season dataset from cached sources."""
 
 import argparse
 from collections import Counter, defaultdict, deque
@@ -11,10 +11,9 @@ from collect_2025_games import validate_cross_team_consistency
 from data_2025_exploratory import MLB_CODES, RETRO_CODES, retrosheet_games, team_game_view
 
 
-SEASON_COUNTS = {2021: 2429, 2022: 2430, 2023: 2430, 2024: 2429, 2025: 2430, 2026: 2429}
-NEUTRAL_VENUES = {2397, 2735, 3949, 5150, 5340, 5381, 5445, 6130}
-# The designated home club played at its opponent's home park in these makeups.
-RELOCATED_MAKEUPS = {632208, 662412, 824705}
+SEASON_COUNTS = {2012: 2430, 2013: 2431, 2014: 2430, 2015: 2429, 2016: 2428, 2017: 2430, 2018: 2431,
+                 2019: 2429, 2020: 898, 2021: 2429, 2022: 2430, 2023: 2430, 2024: 2429, 2025: 2430, 2026: 2429}
+NEUTRAL_VENUES = {2397, 2535, 2701, 2735, 3949, 4589, 5010, 5150, 5340, 5365, 5381, 5445, 6130}
 RETRO_TEAM_CODES = {**RETRO_CODES, "OAK": "ATH"}
 SCHEDULE_URL = "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season={season}&gameType=R&hydrate=venue"
 VENUE_URL = "https://statsapi.mlb.com/api/v1/venues?venueIds={ids}&hydrate=fieldInfo,location"
@@ -38,7 +37,7 @@ def schedule_records(season, feed):
         raise ValueError(f"Incomplete MLB feed for {season}")
     resumes = {g["gamePk"]: g for g in raw if "resumedFrom" in g}
     cancelled = []
-    records = []
+    records, seen_finals = [], {}
     for game in raw:
         status = game["status"]["detailedState"]
         if game["gameType"] != "R" or game["season"] != str(season):
@@ -49,10 +48,16 @@ def schedule_records(season, feed):
             continue
         pk = game["gamePk"]
         home, away = game["teams"]["home"], game["teams"]["away"]
-        if (status not in {"Final", "Completed Early"} or game.get("isTie") or
+        if (status not in {"Final", "Completed Early"} or
                 any(type(side.get("score")) is not int or side["score"] < 0 for side in (home, away)) or
-                home["score"] == away["score"]):
+                bool(game.get("isTie")) != (home["score"] == away["score"])):
             raise ValueError(f"Unexpected final score or game status for {pk}")
+        canonical = {key: value for key, value in game.items() if key != "calendarEventID"}
+        if pk in seen_finals:
+            if canonical != seen_finals[pk]:
+                raise ValueError(f"Conflicting final records for MLB game {pk}")
+            continue
+        seen_finals[pk] = canonical
         venue = game["venue"]
         resume_venue = venue["id"]
         completion = game.get("resumeGameDate", game["officialDate"])
@@ -77,6 +82,13 @@ def schedule_records(season, feed):
         })
     if len(records) != SEASON_COUNTS[season] or len({g["mlb_game_pk"] for g in records}) != len(records):
         raise ValueError(f"Completed game count or MLB IDs failed validation for {season}")
+    designated = defaultdict(Counter)
+    for record in records:
+        designated[record["venue_id"]][record["home_team"]] += 1
+    primary = {venue: home.most_common(1)[0][0] for venue, home in designated.items() if venue not in NEUTRAL_VENUES}
+    for record in records:
+        host = primary.get(record["venue_id"])
+        record["relocated_makeup"] = host is not None and host != record["home_team"]
     return records, cancelled
 
 
@@ -91,9 +103,11 @@ def attach_retrosheet(records, path, season):
     for g in sorted(records, key=lambda game: game["game_number_in_day"]):
         home, away = g["home_team"], g["away_team"]
         hs, aws = g["home_score"], g["away_score"]
-        swapped = g["mlb_game_pk"] in RELOCATED_MAKEUPS
-        matchup = (away, home, aws, hs) if swapped else (home, away, hs, aws)
-        matches = by_game[(g["original_game_date"], *matchup)]
+        day = g["original_game_date"]
+        matches = by_game[(day, home, away, hs, aws)]
+        swapped = not matches and g["relocated_makeup"]
+        if swapped:
+            matches = by_game[(day, away, home, aws, hs)]
         if not matches:
             raise ValueError(f"Retrosheet match missing for MLB game {g['mlb_game_pk']}")
         match = matches.popleft()
@@ -122,15 +136,16 @@ def venue_metadata(feed, games):
         for v in feed["venues"]
     ])
     required = set(games.venue_id) | set(games.resume_venue_id)
-    if (not venues.venue_id.is_unique or required != set(venues.venue_id) or
+    if (not venues.venue_id.is_unique or not required.issubset(venues.venue_id) or
             not venues.roof_type.isin({"Open", "Retractable", "Dome", "Indoor"}).all()):
         raise ValueError("Review missing, duplicate, or unrecognized MLB venue roof data")
-    return venues
+    return venues.loc[venues.venue_id.isin(required)]
 
 
-def build_dataset(source, output):
+def build_dataset(source, output, first_season=2021):
+    seasons = [season for season in SEASON_COUNTS if season >= first_season]
     records, cancelled = [], {}
-    for season in SEASON_COUNTS:
+    for season in seasons:
         games, cancelled[season] = schedule_records(season, read_json(source / f"mlb_schedule_{season}.json"))
         if season < 2026:
             attach_retrosheet(games, source / f"{season}box.zip", season)
@@ -139,16 +154,17 @@ def build_dataset(source, output):
         records.extend(games)
 
     games = pd.DataFrame(records)
-    venues = venue_metadata(read_json(source / "mlb_venue_fields.json"), games)
+    venue_file = "mlb_venue_fields_2012_2026.json" if first_season < 2021 else "mlb_venue_fields.json"
+    venues = venue_metadata(read_json(source / venue_file), games)
     games = games.merge(venues, on="venue_id", validate="many_to_one")
     resume_roofs = games.resume_venue_id.map(venues.set_index("venue_id").roof_type)
     games["disposition"] = "included"
-    games.loc[games.mlb_game_pk.isin(RELOCATED_MAKEUPS), "disposition"] = "relocated_makeup"
+    games.loc[games.relocated_makeup, "disposition"] = "relocated_makeup"
     games.loc[games.resume_venue_id.ne(games.venue_id), "disposition"] = "multiple_venues"
     games.loc[games.venue_id.isin(NEUTRAL_VENUES), "disposition"] = "neutral_site"
     games.loc[games.roof_type.ne("Open") | resume_roofs.ne("Open"), "disposition"] = "roofed_venue"
     games = games.sort_values(["season", "date", "order_time_utc", "mlb_game_pk"])
-    included = games.loc[games.disposition.eq("included")].drop(columns=["disposition", "venue_current_name", "resume_venue_id"])
+    included = games.loc[games.disposition.eq("included")].drop(columns=["disposition", "venue_current_name", "resume_venue_id", "relocated_makeup"])
     included = included.assign(
         is_neutral_site=False,
         game_total_runs=included.home_score + included.away_score,
@@ -174,18 +190,18 @@ def build_dataset(source, output):
         "rules": {
             "roof": "Only venues with MLB fieldInfo.roofType Open qualify. Any retractable or fixed field roof excludes the game.",
             "neutral_sites": "Neutral showcases are excluded. Official club home dates at temporary or secondary home venues qualify when open-air.",
-            "venue_moves": "Makeups at the opponent's park and games played in two venues are excluded.",
+            "venue_moves": "Exclude home games assigned to a club other than the venue's principal home club for that season, and games played in two venues.",
             "date": "Date the final score became available. Use the resumption date for suspended games and the decision date for MLB game 716404. Within a date, use scheduled start or resumption time.",
             "team_game_order": "Source game order counts retained games within each club and season.",
-            "retrosheet": "Dates, matchups, and scores matched for every 2021–2025 game; two relocated makeups matched with the listed sides reversed. Batting-innings counts use Retrosheet in 2021–2025 and MLB linescores in 2026.",
+            "retrosheet": f"All {first_season}–2025 dates, matchups and scores match Retrosheet, with batting roles reconciled for relocated games. The 2026 inning totals match MLB linescores.",
             "athletics_code": "ATH identifies the same franchise across seasons; venue_id separates the parks.",
         },
         "excluded_open_air_venue_move_game_ids": games.loc[
             games.disposition.isin({"relocated_makeup", "multiple_venues"}), "mlb_game_pk"].tolist(),
         "sources": {
-            "mlb_schedules": [SCHEDULE_URL.format(season=season) for season in SEASON_COUNTS],
+            "mlb_schedules": [SCHEDULE_URL.format(season=season) for season in seasons],
             "mlb_roof_metadata": VENUE_URL.format(ids=",".join(map(str, sorted(venues.venue_id)))),
-            "retrosheet_box_scores": [RETRO_URL.format(season=season) for season in SEASON_COUNTS if season < 2026],
+            "retrosheet_box_scores": [RETRO_URL.format(season=season) for season in seasons if season < 2026],
             "mlb_2026_linescores": LINESCORE_URL,
             "mlb_neutral_site_history": SPECIAL_SITES_URL,
             "mlb_administrative_final": ADMIN_FINAL_URL,
@@ -202,6 +218,8 @@ def build_dataset(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, default=Path(".venv/park_factor_sources"))
-    parser.add_argument("--output-dir", type=Path, default=Path("data_2021_present"))
+    parser.add_argument("--first-season", type=int, choices=range(2012, 2022), default=2021)
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    print(build_dataset(args.source_dir, args.output_dir).to_string())
+    output = args.output_dir or Path("data_2021_present" if args.first_season == 2021 else f"data_{args.first_season}_2026")
+    print(build_dataset(args.source_dir, output, args.first_season).to_string())

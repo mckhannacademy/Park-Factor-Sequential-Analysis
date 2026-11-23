@@ -1,0 +1,292 @@
+{
+  "season_counts": [
+    {
+      "season": 2012,
+      "included": 1861,
+      "multiple_venues": 0,
+      "neutral_site": 0,
+      "relocated_makeup": 0,
+      "roofed_venue": 569,
+      "completed_regular_season_games": 2430,
+      "included_team_games": 3722,
+      "last_included_game_date": "2012-10-03"
+    },
+    {
+      "season": 2013,
+      "included": 1863,
+      "multiple_venues": 0,
+      "neutral_site": 0,
+      "relocated_makeup": 1,
+      "roofed_venue": 567,
+      "completed_regular_season_games": 2431,
+      "included_team_games": 3726,
+      "last_included_game_date": "2013-09-30"
+    },
+    {
+      "season": 2014,
+      "included": 1862,
+      "multiple_venues": 1,
+      "neutral_site": 2,
+      "relocated_makeup": 0,
+      "roofed_venue": 565,
+      "completed_regular_season_games": 2430,
+      "included_team_games": 3724,
+      "last_included_game_date": "2014-09-28"
+    },
+    {
+      "season": 2015,
+      "included": 1859,
+      "multiple_venues": 0,
+      "neutral_site": 0,
+      "relocated_makeup": 0,
+      "roofed_venue": 570,
+      "completed_regular_season_games": 2429,
+      "included_team_games": 3718,
+      "last_included_game_date": "2015-10-04"
+    },
+    {
+      "season": 2016,
+      "included": 1861,
+      "multiple_venues": 0,
+      "neutral_site": 1,
+      "relocated_makeup": 0,
+      "roofed_venue": 566,
+      "completed_regular_season_games": 2428,
+      "included_team_games": 3722,
+      "last_included_game_date": "2016-10-02"
+    },
+    {
+      "season": 2017,
+      "included": 1862,
+      "multiple_venues": 0,
+      "neutral_site": 1,
+      "relocated_makeup": 3,
+      "roofed_venue": 564,
+      "completed_regular_season_games": 2430,
+      "included_team_games": 3724,
+      "last_included_game_date": "2017-10-01"
+    },
+    {
+      "season": 2018,
+      "included": 1858,
+      "multiple_venues": 0,
+      "neutral_site": 6,
+      "relocated_makeup": 0,
+      "roofed_venue": 567,
+      "completed_regular_season_games": 2431,
+      "included_team_games": 3716,
+      "last_included_game_date": "2018-10-01"
+    },
+    {
+      "season": 2019,
+      "included": 1851,
+      "multiple_venues": 1,
+      "neutral_site": 8,
+      "relocated_makeup": 0,
+      "roofed_venue": 569,
+      "completed_regular_season_games": 2429,
+      "included_team_games": 3702,
+      "last_included_game_date": "2019-09-29"
+    },
+    {
+      "season": 2020,
+      "included": 673,
+      "multiple_venues": 1,
+      "neutral_site": 0,
+      "relocated_makeup": 28,
+      "roofed_venue": 196,
+      "completed_regular_season_games": 898,
+      "included_team_games": 1346,
+      "last_included_game_date": "2020-09-27"
+    },
+    {
+      "season": 2021,
+      "included": 1822,
+      "multiple_venues": 1,
+      "neutral_site": 2,
+      "relocated_makeup": 1,
+      "roofed_venue": 603,
+      "completed_regular_season_games": 2429,
+      "included_team_games": 3644,
+      "last_included_game_date": "2021-10-03"
+    },
+    {
+      "season": 2022,
+      "included": 1779,
+      "multiple_venues": 0,
+      "neutral_site": 2,
+      "relocated_makeup": 1,
+      "roofed_venue": 648,
+      "completed_regular_season_games": 2430,
+      "included_team_games": 3558,
+      "last_included_game_date": "2022-10-05"
+    },
+    {
+      "season": 2023,
+      "included": 1777,
+      "multiple_venues": 0,
+      "neutral_site": 5,
+      "relocated_makeup": 0,
+      "roofed_venue": 648,
+      "completed_regular_season_games": 2430,
+      "included_team_games": 3554,
+      "last_included_game_date": "2023-10-04"
+    },
+    {
+      "season": 2024,
+      "included": 1773,
+      "multiple_venues": 0,
+      "neutral_site": 6,
+      "relocated_makeup": 0,
+      "roofed_venue": 650,
+      "completed_regular_season_games": 2429,
+      "included_team_games": 3546,
+      "last_included_game_date": "2024-09-30"
+    },
+    {
+      "season": 2025,
+      "included": 1859,
+      "multiple_venues": 0,
+      "neutral_site": 2,
+      "relocated_makeup": 0,
+      "roofed_venue": 569,
+      "completed_regular_season_games": 2430,
+      "included_team_games": 3718,
+      "last_included_game_date": "2025-09-28"
+    },
+    {
+      "season": 2026,
+      "included": 1779,
+      "multiple_venues": 0,
+      "neutral_site": 4,
+      "relocated_makeup": 0,
+      "roofed_venue": 646,
+      "completed_regular_season_games": 2429,
+      "included_team_games": 3558,
+      "last_included_game_date": "2026-09-27"
+    }
+  ],
+  "cancelled_mlb_game_ids_by_season": {
+    "2012": [],
+    "2013": [],
+    "2014": [],
+    "2015": [
+      415766
+    ],
+    "2016": [
+      449187,
+      449246
+    ],
+    "2017": [],
+    "2018": [
+      531548
+    ],
+    "2019": [
+      567304
+    ],
+    "2020": [
+      631472,
+      631471
+    ],
+    "2021": [
+      632457
+    ],
+    "2022": [],
+    "2023": [],
+    "2024": [
+      746577
+    ],
+    "2025": [],
+    "2026": [
+      823490
+    ]
+  },
+  "rules": {
+    "roof": "Only venues with MLB fieldInfo.roofType Open qualify. Any retractable or fixed field roof excludes the game.",
+    "neutral_sites": "Neutral showcases are excluded. Official club home dates at temporary or secondary home venues qualify when open-air.",
+    "venue_moves": "Exclude home games assigned to a club other than the venue's principal home club for that season, and games played in two venues.",
+    "date": "Date the final score became available. Use the resumption date for suspended games and the decision date for MLB game 716404. Within a date, use scheduled start or resumption time.",
+    "team_game_order": "Source game order counts retained games within each club and season.",
+    "retrosheet": "All 2012\u20132025 dates, matchups and scores match Retrosheet, with batting roles reconciled for relocated games. The 2026 inning totals match MLB linescores.",
+    "athletics_code": "ATH identifies the same franchise across seasons; venue_id separates the parks."
+  },
+  "excluded_open_air_venue_move_game_ids": [
+    348022,
+    382573,
+    492251,
+    492264,
+    492279,
+    565534,
+    630916,
+    630917,
+    631220,
+    631339,
+    631340,
+    630882,
+    630996,
+    630997,
+    631341,
+    631323,
+    631230,
+    631229,
+    631456,
+    631602,
+    630865,
+    630998,
+    631440,
+    631429,
+    631032,
+    631034,
+    630953,
+    630907,
+    630987,
+    631040,
+    631036,
+    631037,
+    631292,
+    631059,
+    631055,
+    632208,
+    633224,
+    662412
+  ],
+  "sources": {
+    "mlb_schedules": [
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2012&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2013&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2014&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2015&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2016&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2017&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2018&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2019&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2020&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2021&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2022&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2023&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2024&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2025&gameType=R&hydrate=venue",
+      "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2026&gameType=R&hydrate=venue"
+    ],
+    "mlb_roof_metadata": "https://statsapi.mlb.com/api/v1/venues?venueIds=1,2,3,4,5,7,10,12,13,14,15,16,17,19,22,31,32,680,2392,2394,2395,2397,2523,2529,2535,2536,2602,2680,2681,2701,2735,2756,2889,3289,3309,3312,3313,3949,4169,4589,4705,5010,5150,5325,5340,5355,5365,5381,5445,6130&hydrate=fieldInfo,location",
+    "retrosheet_box_scores": [
+      "https://www.retrosheet.org/events/2012box.zip",
+      "https://www.retrosheet.org/events/2013box.zip",
+      "https://www.retrosheet.org/events/2014box.zip",
+      "https://www.retrosheet.org/events/2015box.zip",
+      "https://www.retrosheet.org/events/2016box.zip",
+      "https://www.retrosheet.org/events/2017box.zip",
+      "https://www.retrosheet.org/events/2018box.zip",
+      "https://www.retrosheet.org/events/2019box.zip",
+      "https://www.retrosheet.org/events/2020box.zip",
+      "https://www.retrosheet.org/events/2021box.zip",
+      "https://www.retrosheet.org/events/2022box.zip",
+      "https://www.retrosheet.org/events/2023box.zip",
+      "https://www.retrosheet.org/events/2024box.zip",
+      "https://www.retrosheet.org/events/2025box.zip"
+    ],
+    "mlb_2026_linescores": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2026&gameType=R&hydrate=linescore",
+    "mlb_neutral_site_history": "https://www.mlb.com/news/major-league-games-at-non-mlb-ballparks",
+    "mlb_administrative_final": "https://www.mlb.com/news/marlins-mets-suspended-game-will-not-be-played"
+  }
+}

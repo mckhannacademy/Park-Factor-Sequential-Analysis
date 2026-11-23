@@ -8,12 +8,12 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 from scipy.special import expit
-from scipy.stats import binomtest, t
+from scipy.stats import binomtest, false_discovery_control, t
 
 from analysis_fixed_park_targets import season_rate_model
 from analysis_historical_park_targets import REFERENCE_SEASONS
 from analysis_open_air import FAMILY_ALPHA
-from analysis_statcast_park_targets import PARK_COUNT
+from analysis_statcast_park_targets import PARK_COUNT, bh_monitoring_p_values
 
 
 HISTORICAL_LOOKS = ("2021-06-30", "2021-08-31", "2021-10-03", "2022-06-30", "2022-08-31", "2022-10-05",
@@ -63,6 +63,7 @@ def run_calibration(output, replicates):
     rng = np.random.default_rng(SEED)
     analysis = json.loads((output / "analysis_settings.json").read_text(encoding="utf-8"))
     metric = analysis.get("metric", "runs")
+    multiplicity = analysis.get("multiplicity", "bonferroni")
     count_column, expected_column = f"{metric}_against", f"expected_opponent_{metric}"
     references = pd.read_csv(output / "historical_adjusted_references.csv").head(PARK_COUNT)
     games = pd.read_csv(output / "focal_game_expectations.csv")
@@ -99,13 +100,28 @@ def run_calibration(output, replicates):
                 p.append(grouped_test(through, simulated[mask], ref_sign, expected_column))
             all_p.append(p)
         p = np.array(all_p)
-        monitoring = p <= FAMILY_ALPHA / (len(references) * len(HISTORICAL_LOOKS))
-        final = p[:, -1] <= FAMILY_ALPHA / len(references)
+        if multiplicity == "bh":
+            _, adjusted = bh_monitoring_p_values(p)
+            monitoring = adjusted <= FAMILY_ALPHA
+            final = false_discovery_control(p[:, -1], axis=0, method="bh") <= FAMILY_ALPHA
+        else:
+            monitoring = p <= FAMILY_ALPHA / (len(references) * len(HISTORICAL_LOOKS))
+            final = p[:, -1] <= FAMILY_ALPHA / len(references)
         if scenario == "all five neutral":
             metrics = {"false_alarm_any_park_monitoring": monitoring.any(axis=(0,1)), "false_alarm_any_park_endpoint": final.any(axis=0)}
         else:
             idx = references.team.tolist().index(focal.team)
             metrics = {"detect_focal_park_monitoring": monitoring[idx].any(axis=0), "detect_focal_park_endpoint": final[idx]}
+            if multiplicity == "bh":
+                for suffix, selected in [("monitoring", monitoring[:, -1]), ("endpoint", final)]:
+                    discoveries = selected.sum(axis=0)
+                    fdp = (discoveries - selected[idx]) / np.maximum(1, discoveries)
+                    error = float(fdp.mean())
+                    margin = 1.96 * float(fdp.std(ddof=1)) / np.sqrt(replicates) if replicates > 1 else np.nan
+                    results.append({"scenario": scenario, "metric": f"false_discovery_rate_{suffix}", "events": None,
+                                    "replicates": replicates, "fraction": error,
+                                    "mc_95_low": max(0., error - margin) if np.isfinite(margin) else np.nan,
+                                    "mc_95_high": min(1., error + margin) if np.isfinite(margin) else np.nan})
         for calibration_metric, events in metrics.items():
             k = int(events.sum())
             interval = binomtest(k, replicates).proportion_ci(method="wilson")
@@ -113,7 +129,7 @@ def run_calibration(output, replicates):
                             "fraction": k/replicates, "mc_95_low": interval.low, "mc_95_high": interval.high})
     result = pd.DataFrame(results)
     result.to_csv(output / "monitoring_calibration.csv", index=False)
-    settings = {"calendar_years": REFERENCE_SEASONS, "seed": SEED, "looks": HISTORICAL_LOOKS, "metric": metric,
+    settings = {"calendar_years": REFERENCE_SEASONS, "seed": SEED, "looks": HISTORICAL_LOOKS, "metric": metric, "multiplicity": multiplicity,
                 "focal_venue": focal.venue, "focal_factor_in_power_scenario": true_effect,
                 "series_gamma_variance": SHARED_SERIES_VARIANCE, "individual_gamma_variance": score_variance,
                 "assumptions": "Fixed adjusted exposures and schedules. Simulate overdispersed Poisson scores with a shared series shock. Both monitored and endpoint models are refit in every replicate. Calibration conditional on the fitted neutral game means."}

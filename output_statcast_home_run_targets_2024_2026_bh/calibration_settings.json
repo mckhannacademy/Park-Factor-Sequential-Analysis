@@ -1,0 +1,26 @@
+{
+  "calendar_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "seed": 2212023,
+  "looks": [
+    "2021-06-30",
+    "2021-08-31",
+    "2021-10-03",
+    "2022-06-30",
+    "2022-08-31",
+    "2022-10-05",
+    "2023-06-30",
+    "2023-08-31",
+    "2023-10-04"
+  ],
+  "metric": "home_runs",
+  "multiplicity": "bh",
+  "focal_venue": "Oracle Park",
+  "focal_factor_in_power_scenario": 83.33333333333334,
+  "series_gamma_variance": 0.02,
+  "individual_gamma_variance": 0.0,
+  "assumptions": "Fixed adjusted exposures and schedules. Simulate overdispersed Poisson scores with a shared series shock. Both monitored and endpoint models are refit in every replicate. Calibration conditional on the fitted neutral game means."
+}

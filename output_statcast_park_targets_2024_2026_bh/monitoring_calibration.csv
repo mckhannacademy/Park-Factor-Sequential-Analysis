@@ -1,0 +1,7 @@
+scenario,metric,events,replicates,fraction,mc_95_low,mc_95_high
+all five neutral,false_alarm_any_park_monitoring,39.0,2000,0.0195,0.014297256348690845,0.026545026088593226
+all five neutral,false_alarm_any_park_endpoint,113.0,2000,0.0565,0.04720544161779264,0.06749497932067873
+one nonneutral park,false_discovery_rate_monitoring,,2000,0.01475,0.010386546572620895,0.019113453427379103
+one nonneutral park,false_discovery_rate_endpoint,,2000,0.03916666666666667,0.032588852022773805,0.04574448131055953
+one nonneutral park,detect_focal_park_monitoring,957.0,2000,0.4785,0.456669376996088,0.5004130560370059
+one nonneutral park,detect_focal_park_endpoint,1455.0,2000,0.7275,0.7075643114967046,0.7465634319903255

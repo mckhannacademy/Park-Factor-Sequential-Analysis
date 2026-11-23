@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 from scipy.sparse import csr_matrix
-from scipy.stats import t
+from scipy.stats import false_discovery_control, t
 
 from adjusted_park_factors import load_open_air_season
 from analysis_fixed_park_targets import season_rate_model
@@ -141,7 +141,13 @@ def select_references(historical, metric="runs"):
     return pd.DataFrame(selected).sort_values(["reference_distance_from_100", *PARK_KEYS], ascending=[False, True, True])
 
 
-def monitor(holdout, references, metric="runs"):
+def bh_monitoring_p_values(p_values):
+    """Adjust repeated looks within each park, then apply BH across parks."""
+    within_park = np.minimum(1., p_values.shape[1] * np.minimum.accumulate(p_values, axis=1))
+    return within_park, false_discovery_control(within_park, axis=0, method="bh")
+
+
+def monitor(holdout, references, metric="runs", multiplicity="bonferroni"):
     dates = [date for year in HOLDOUT_SEASONS for date in LOOK_DATES[year]]
     tests = len(references) * len(dates)
     count_column, expected_column = f"{metric}_against", f"expected_opponent_{metric}"
@@ -158,27 +164,43 @@ def monitor(holdout, references, metric="runs"):
             beta, se, groups, df = season_rate_model(through, through[expected_column], count_column)
             home = through.home_away.eq("Home")
             p = t.sf(sign * beta / se, df)
-            bound = 100 * math.exp(beta - sign * t.isf(FAMILY_ALPHA / tests, df) * se)
-            rows.append({"team": ref.team, "venue_id": ref.venue_id, "venue": ref.venue, "look_date": cutoff,
+            row = {"team": ref.team, "venue_id": ref.venue_id, "venue": ref.venue, "look_date": cutoff,
                          "reference_adjusted_factor": ref.reference_adjusted_factor, "alternative_direction": ref.alternative_direction,
                          "adjusted_park_factor": 100 * math.exp(beta), "verified_home_games": int(home.sum()),
                          "verified_road_games": int((~home).sum()), f"home_opponent_{metric}": int(through.loc[home, count_column].sum()),
                          f"road_opponent_{metric}": int(through.loc[~home, count_column].sum()),
                          f"home_expected_opponent_{metric}": float(through.loc[home, expected_column].sum()),
                          f"road_expected_opponent_{metric}": float(through.loc[~home, expected_column].sum()),
-                         "home_series": int(groups[True]), "road_series": int(groups[False]), "clustered_log_se": se,
-                         "one_sided_p": p, "monitoring_bonferroni_p": min(1., tests * p),
-                         "monitoring_directional_bound": bound, "detectable_at_look": p <= FAMILY_ALPHA / tests})
+                   "home_series": int(groups[True]), "road_series": int(groups[False]), "clustered_log_se": se,
+                   "one_sided_p": p}
+            if multiplicity == "bonferroni":
+                bound = 100 * math.exp(beta - sign * t.isf(FAMILY_ALPHA / tests, df) * se)
+                row.update(monitoring_bonferroni_p=min(1., tests * p), monitoring_directional_bound=bound,
+                           detectable_at_look=p <= FAMILY_ALPHA / tests)
+            rows.append(row)
     looks = pd.DataFrame(rows)
+    if multiplicity == "bh":
+        index = pd.MultiIndex.from_tuples([(*key, day) for key in references[PARK_KEYS].itertuples(index=False, name=None)
+                                            for day in dates], names=[*PARK_KEYS, "look_date"])
+        grid = looks.assign(last_fit_date=looks.look_date).set_index([*PARK_KEYS, "look_date"]).reindex(index)
+        p_values = grid.one_sided_p.fillna(1.).to_numpy().reshape(len(references), len(dates))
+        within_park, adjusted = bh_monitoring_p_values(p_values)
+        looks = grid.groupby(level=PARK_KEYS, sort=False).ffill().reset_index()
+        looks["within_park_look_adjusted_p"] = within_park.ravel()
+        looks["monitoring_bh_p"] = adjusted.ravel()
+        looks["detectable_at_look"] = looks.monitoring_bh_p.le(FAMILY_ALPHA)
     first = looks.loc[looks.detectable_at_look].drop_duplicates(PARK_KEYS).set_index(PARK_KEYS)
-    first = first[["look_date", "adjusted_park_factor", "verified_home_games", "verified_road_games", "monitoring_bonferroni_p"]]
+    first = first[["look_date", "adjusted_park_factor", "verified_home_games", "verified_road_games", f"monitoring_{multiplicity}_p"]]
     final = looks.drop_duplicates(PARK_KEYS, keep="last").copy()
-    final["fixed_endpoint_bonferroni_p"] = (len(references) * final.one_sided_p).clip(upper=1)
+    if multiplicity == "bh":
+        final["fixed_endpoint_bh_p"] = false_discovery_control(final.one_sided_p.fillna(1.).to_numpy(), method="bh")
+    else:
+        final["fixed_endpoint_bonferroni_p"] = (len(references) * final.one_sided_p).clip(upper=1)
     final = final.join(first.add_prefix("first_detected_"), on=PARK_KEYS)
     return looks, final
 
 
-def run_analysis(team_source, game_source, cache, output, metric="runs"):
+def run_analysis(team_source, game_source, cache, output, metric="runs", multiplicity="bonferroni"):
     years = REFERENCE_SEASONS + HOLDOUT_SEASONS
     schedules = {year: load_open_air_season(game_source, year) for year in years}
     turns = {year: load_turns(cache, schedules[year], year) for year in years}
@@ -194,7 +216,7 @@ def run_analysis(team_source, game_source, cache, output, metric="runs"):
     if len(references) < PARK_COUNT:
         raise ValueError("Insufficient verified historical parks to select five references")
     selected = references.head(PARK_COUNT)
-    looks, final = monitor(holdout, selected, metric)
+    looks, final = monitor(holdout, selected, metric, multiplicity)
     audits = pd.concat([pd.read_csv(cache / "prepared" / f"game_audit_{year}.csv") for year in years], ignore_index=True)
     excluded = audits.loc[audits.status.ne("verified")]
 
@@ -214,6 +236,7 @@ def run_analysis(team_source, game_source, cache, output, metric="runs"):
     yearly = yearly.groupby("season")[["opponent_turns", "unseen_batter_turns", "unseen_pitcher_turns"]].sum()
     label = metric.replace("_", " ")
     settings = {"reference_seasons": REFERENCE_SEASONS, "holdout_seasons": HOLDOUT_SEASONS, "fit": fit, "metric": metric,
+                "multiplicity": multiplicity,
                 "data_source": "Baseball Savant Statcast Search CSV joined to the verified MLB schedule by game_pk.",
                 "ridge_penalties": RIDGE, "holdout_look_dates": LOOK_DATES, "family_alpha": FAMILY_ALPHA,
                 "selected_parks": selected.venue.tolist(),
@@ -223,6 +246,9 @@ def run_analysis(team_source, game_source, cache, output, metric="runs"):
                 "monitoring": "One-sided series-clustered t tests in the historical direction, with Bonferroni adjustment across five parks and nine scheduled dates. The separately reported fixed endpoint adjusts across five parks.",
                 "inference_scope": "Model-based, approximate inference conditional on the observed batting opportunities and the frozen player model. The scoring exposure uses realized matchups and game lengths.",
                 "statcast_excluded_games": len(excluded), "turns_by_season": yearly.reset_index().to_dict(orient="records")}
+    if multiplicity == "bh":
+        settings["monitoring"] = "One-sided series-clustered t tests in the historical direction. At each scheduled look, multiply each park's smallest p-value so far by all nine planned looks, capped at one. Apply Benjamini–Hochberg across the five park-level p-values. The fixed endpoint applies it directly to five endpoint p-values."
+        settings["bh_assumption"] = "Nominal FDR control requires valid marginal p-values and independence or suitable positive dependence of the park tests. The series-shock simulation checks a specified dependence scenario."
     (output / "analysis_settings.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
     return final
 
@@ -233,9 +259,13 @@ if __name__ == "__main__":
     parser.add_argument("--game-source", type=Path, default=Path("data_2021_present/open_air_games.csv"))
     parser.add_argument("--cache", type=Path, default=Path(".venv/statcast_cache"))
     parser.add_argument("--metric", choices=["runs", "home_runs"], default="runs")
+    parser.add_argument("--multiplicity", choices=["bonferroni", "bh"], default="bonferroni")
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     default_output = "output_statcast_park_targets_2024_2026" if args.metric == "runs" else "output_statcast_home_run_targets_2024_2026"
-    final = run_analysis(args.team_source, args.game_source, args.cache, args.output_dir or Path(default_output), args.metric)
-    columns = ["venue", "reference_adjusted_factor", "adjusted_park_factor", "fixed_endpoint_bonferroni_p", "first_detected_look_date"]
+    if args.multiplicity == "bh":
+        default_output += "_bh"
+    output = args.output_dir or Path(default_output)
+    final = run_analysis(args.team_source, args.game_source, args.cache, output, args.metric, args.multiplicity)
+    columns = ["venue", "reference_adjusted_factor", "adjusted_park_factor", f"fixed_endpoint_{args.multiplicity}_p", "first_detected_look_date"]
     print(final[columns].to_string(index=False))
