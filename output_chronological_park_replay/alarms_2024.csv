@@ -1,0 +1,353 @@
+team,venue,baseline,method,threshold,peak_statistic,first_alarm_date,series_at_alarm,verified_games_at_alarm,monitored_series,metric
+ATH,Oakland Coliseum,frozen,pooled_start,880.0,0.8875962204956414,,,,26,runs
+ATH,Oakland Coliseum,frozen,season_restart,880.0,0.8875962204956414,,,,26,runs
+ATH,Oakland Coliseum,frozen,series_restart,28160.0,47.61231014009682,,,,26,runs
+ATH,Oakland Coliseum,frozen,final_only,28160.0,8.431441093059375,,,,26,runs
+ATH,Oakland Coliseum,prior_league,pooled_start,880.0,1.4785737747487278,,,,26,runs
+ATH,Oakland Coliseum,prior_league,season_restart,880.0,1.4785737747487278,,,,26,runs
+ATH,Oakland Coliseum,prior_league,series_restart,28160.0,310.8198223106025,,,,26,runs
+ATH,Oakland Coliseum,prior_league,final_only,28160.0,8.080122990904647,,,,26,runs
+ATL,Truist Park,frozen,pooled_start,880.0,105.1447469253982,,,,28,runs
+ATL,Truist Park,frozen,season_restart,880.0,105.1447469253982,,,,28,runs
+ATL,Truist Park,frozen,series_restart,28160.0,6789.6625279226,,,,28,runs
+ATL,Truist Park,frozen,final_only,28160.0,5772.154621081965,,,,28,runs
+ATL,Truist Park,prior_league,pooled_start,880.0,41.85709945419246,,,,28,runs
+ATL,Truist Park,prior_league,season_restart,880.0,41.85709945419246,,,,28,runs
+ATL,Truist Park,prior_league,series_restart,28160.0,2345.132612411477,,,,28,runs
+ATL,Truist Park,prior_league,final_only,28160.0,1623.0987974498303,,,,28,runs
+BAL,Oriole Park at Camden Yards,frozen,pooled_start,880.0,1.4695331709422215,,,,26,runs
+BAL,Oriole Park at Camden Yards,frozen,season_restart,880.0,1.4695331709422215,,,,26,runs
+BAL,Oriole Park at Camden Yards,frozen,series_restart,28160.0,8.31313663372892,,,,26,runs
+BAL,Oriole Park at Camden Yards,frozen,final_only,28160.0,7.311338567786266,,,,26,runs
+BAL,Oriole Park at Camden Yards,prior_league,pooled_start,880.0,1.2781344672763806,,,,26,runs
+BAL,Oriole Park at Camden Yards,prior_league,season_restart,880.0,1.2781344672763806,,,,26,runs
+BAL,Oriole Park at Camden Yards,prior_league,series_restart,28160.0,10.17761509594319,,,,26,runs
+BAL,Oriole Park at Camden Yards,prior_league,final_only,28160.0,7.709816936021384,,,,26,runs
+BOS,Fenway Park,frozen,pooled_start,880.0,1.9124080280240277,,,,26,runs
+BOS,Fenway Park,frozen,season_restart,880.0,1.9124080280240277,,,,26,runs
+BOS,Fenway Park,frozen,series_restart,28160.0,20.9048072846419,,,,26,runs
+BOS,Fenway Park,frozen,final_only,28160.0,18.020438878152305,,,,26,runs
+BOS,Fenway Park,prior_league,pooled_start,880.0,1.4207926399952775,,,,26,runs
+BOS,Fenway Park,prior_league,season_restart,880.0,1.4207926399952775,,,,26,runs
+BOS,Fenway Park,prior_league,series_restart,28160.0,13.645864449193148,,,,26,runs
+BOS,Fenway Park,prior_league,final_only,28160.0,11.136224141738861,,,,26,runs
+CHC,Wrigley Field,frozen,pooled_start,880.0,46.17413700774782,,,,26,runs
+CHC,Wrigley Field,frozen,season_restart,880.0,46.17413700774782,,,,26,runs
+CHC,Wrigley Field,frozen,series_restart,28160.0,2916.547398903949,,,,26,runs
+CHC,Wrigley Field,frozen,final_only,28160.0,2916.547398903949,,,,26,runs
+CHC,Wrigley Field,prior_league,pooled_start,880.0,24.50628859189101,,,,26,runs
+CHC,Wrigley Field,prior_league,season_restart,880.0,24.50628859189101,,,,26,runs
+CHC,Wrigley Field,prior_league,series_restart,28160.0,2197.0107954681066,,,,26,runs
+CHC,Wrigley Field,prior_league,final_only,28160.0,2197.0107954681066,,,,26,runs
+CHW,Guaranteed Rate Field,frozen,pooled_start,880.0,30.811040858059016,,,,27,runs
+CHW,Guaranteed Rate Field,frozen,season_restart,880.0,30.811040858059016,,,,27,runs
+CHW,Guaranteed Rate Field,frozen,series_restart,28160.0,469.32083529114357,,,,27,runs
+CHW,Guaranteed Rate Field,frozen,final_only,28160.0,187.37786114424065,,,,27,runs
+CHW,Guaranteed Rate Field,prior_league,pooled_start,880.0,15.211569036487429,,,,27,runs
+CHW,Guaranteed Rate Field,prior_league,season_restart,880.0,15.211569036487429,,,,27,runs
+CHW,Guaranteed Rate Field,prior_league,series_restart,28160.0,195.23458474140284,,,,27,runs
+CHW,Guaranteed Rate Field,prior_league,final_only,28160.0,81.18974266433952,,,,27,runs
+CIN,Great American Ball Park,frozen,pooled_start,880.0,3.3838129301023816,,,,26,runs
+CIN,Great American Ball Park,frozen,season_restart,880.0,3.3838129301023816,,,,26,runs
+CIN,Great American Ball Park,frozen,series_restart,28160.0,110.33555440804957,,,,26,runs
+CIN,Great American Ball Park,frozen,final_only,28160.0,11.735573026052702,,,,26,runs
+CIN,Great American Ball Park,prior_league,pooled_start,880.0,1.8261845959754457,,,,26,runs
+CIN,Great American Ball Park,prior_league,season_restart,880.0,1.8261845959754457,,,,26,runs
+CIN,Great American Ball Park,prior_league,series_restart,28160.0,42.24015769768118,,,,26,runs
+CIN,Great American Ball Park,prior_league,final_only,28160.0,7.899420427612139,,,,26,runs
+CLE,Progressive Field,frozen,pooled_start,880.0,0.7995994691750993,,,,26,runs
+CLE,Progressive Field,frozen,season_restart,880.0,0.7995994691750993,,,,26,runs
+CLE,Progressive Field,frozen,series_restart,28160.0,12.569894765830075,,,,26,runs
+CLE,Progressive Field,frozen,final_only,28160.0,9.272482390717764,,,,26,runs
+CLE,Progressive Field,prior_league,pooled_start,880.0,1.4110906601799609,,,,26,runs
+CLE,Progressive Field,prior_league,season_restart,880.0,1.4110906601799609,,,,26,runs
+CLE,Progressive Field,prior_league,series_restart,28160.0,19.51431037068237,,,,26,runs
+CLE,Progressive Field,prior_league,final_only,28160.0,10.073694477320918,,,,26,runs
+COL,Coors Field,frozen,pooled_start,880.0,5.563304468543103,,,,25,runs
+COL,Coors Field,frozen,season_restart,880.0,5.563304468543103,,,,25,runs
+COL,Coors Field,frozen,series_restart,28160.0,31.04375664394024,,,,25,runs
+COL,Coors Field,frozen,final_only,28160.0,17.52929762542488,,,,25,runs
+COL,Coors Field,prior_league,pooled_start,880.0,6.166526754961108,,,,25,runs
+COL,Coors Field,prior_league,season_restart,880.0,6.166526754961108,,,,25,runs
+COL,Coors Field,prior_league,series_restart,28160.0,27.86719328987849,,,,25,runs
+COL,Coors Field,prior_league,final_only,28160.0,9.350444846583452,,,,25,runs
+DET,Comerica Park,frozen,pooled_start,880.0,0.8256382430449514,,,,26,runs
+DET,Comerica Park,frozen,season_restart,880.0,0.8256382430449514,,,,26,runs
+DET,Comerica Park,frozen,series_restart,28160.0,40.22172885466645,,,,26,runs
+DET,Comerica Park,frozen,final_only,28160.0,37.68313527885996,,,,26,runs
+DET,Comerica Park,prior_league,pooled_start,880.0,0.8812112560321738,,,,26,runs
+DET,Comerica Park,prior_league,season_restart,880.0,0.8812112560321738,,,,26,runs
+DET,Comerica Park,prior_league,series_restart,28160.0,29.400473769567864,,,,26,runs
+DET,Comerica Park,prior_league,final_only,28160.0,22.24435937866673,,,,26,runs
+KCR,Kauffman Stadium,frozen,pooled_start,880.0,1.0704514085407912,,,,26,runs
+KCR,Kauffman Stadium,frozen,season_restart,880.0,1.0704514085407912,,,,26,runs
+KCR,Kauffman Stadium,frozen,series_restart,28160.0,33.29159122325421,,,,26,runs
+KCR,Kauffman Stadium,frozen,final_only,28160.0,33.29159122325421,,,,26,runs
+KCR,Kauffman Stadium,prior_league,pooled_start,880.0,1.368676729215501,,,,26,runs
+KCR,Kauffman Stadium,prior_league,season_restart,880.0,1.368676729215501,,,,26,runs
+KCR,Kauffman Stadium,prior_league,series_restart,28160.0,25.876147997754245,,,,26,runs
+KCR,Kauffman Stadium,prior_league,final_only,28160.0,25.876147997754245,,,,26,runs
+LAA,Angel Stadium,frozen,pooled_start,880.0,0.7478281554207937,,,,26,runs
+LAA,Angel Stadium,frozen,season_restart,880.0,0.7478281554207937,,,,26,runs
+LAA,Angel Stadium,frozen,series_restart,28160.0,9.870682123219504,,,,26,runs
+LAA,Angel Stadium,frozen,final_only,28160.0,8.61521746881459,,,,26,runs
+LAA,Angel Stadium,prior_league,pooled_start,880.0,1.075125720440036,,,,26,runs
+LAA,Angel Stadium,prior_league,season_restart,880.0,1.075125720440036,,,,26,runs
+LAA,Angel Stadium,prior_league,series_restart,28160.0,10.560057894542233,,,,26,runs
+LAA,Angel Stadium,prior_league,final_only,28160.0,7.034465679984979,,,,26,runs
+LAD,Dodger Stadium,frozen,pooled_start,880.0,0.7272270778219033,,,,26,runs
+LAD,Dodger Stadium,frozen,season_restart,880.0,0.7272270778219033,,,,26,runs
+LAD,Dodger Stadium,frozen,series_restart,28160.0,20.081480554619684,,,,26,runs
+LAD,Dodger Stadium,frozen,final_only,28160.0,7.641145408378085,,,,26,runs
+LAD,Dodger Stadium,prior_league,pooled_start,880.0,0.6998137387710663,,,,26,runs
+LAD,Dodger Stadium,prior_league,season_restart,880.0,0.6998137387710663,,,,26,runs
+LAD,Dodger Stadium,prior_league,series_restart,28160.0,10.9246614837067,,,,26,runs
+LAD,Dodger Stadium,prior_league,final_only,28160.0,7.1573744819593434,,,,26,runs
+MIN,Target Field,frozen,pooled_start,880.0,1.2746991785799557,,,,26,runs
+MIN,Target Field,frozen,season_restart,880.0,1.2746991785799557,,,,26,runs
+MIN,Target Field,frozen,series_restart,28160.0,47.88700760635736,,,,26,runs
+MIN,Target Field,frozen,final_only,28160.0,24.307178343769333,,,,26,runs
+MIN,Target Field,prior_league,pooled_start,880.0,1.593124695848723,,,,26,runs
+MIN,Target Field,prior_league,season_restart,880.0,1.593124695848723,,,,26,runs
+MIN,Target Field,prior_league,series_restart,28160.0,212.28649349258018,,,,26,runs
+MIN,Target Field,prior_league,final_only,28160.0,118.83606146064669,,,,26,runs
+NYM,Citi Field,frozen,pooled_start,880.0,0.7545484624756793,,,,27,runs
+NYM,Citi Field,frozen,season_restart,880.0,0.7545484624756793,,,,27,runs
+NYM,Citi Field,frozen,series_restart,28160.0,32.25430621743288,,,,27,runs
+NYM,Citi Field,frozen,final_only,28160.0,12.530945797763458,,,,27,runs
+NYM,Citi Field,prior_league,pooled_start,880.0,0.7420696890406427,,,,27,runs
+NYM,Citi Field,prior_league,season_restart,880.0,0.7420696890406427,,,,27,runs
+NYM,Citi Field,prior_league,series_restart,28160.0,114.65148921973699,,,,27,runs
+NYM,Citi Field,prior_league,final_only,28160.0,31.874930866458524,,,,27,runs
+NYY,Yankee Stadium,frozen,pooled_start,880.0,0.801918213118261,,,,26,runs
+NYY,Yankee Stadium,frozen,season_restart,880.0,0.801918213118261,,,,26,runs
+NYY,Yankee Stadium,frozen,series_restart,28160.0,22.997063663014785,,,,26,runs
+NYY,Yankee Stadium,frozen,final_only,28160.0,17.475777991325252,,,,26,runs
+NYY,Yankee Stadium,prior_league,pooled_start,880.0,1.0477490509532745,,,,26,runs
+NYY,Yankee Stadium,prior_league,season_restart,880.0,1.0477490509532745,,,,26,runs
+NYY,Yankee Stadium,prior_league,series_restart,28160.0,59.08759790559063,,,,26,runs
+NYY,Yankee Stadium,prior_league,final_only,28160.0,59.08759790559063,,,,26,runs
+PHI,Citizens Bank Park,frozen,pooled_start,880.0,0.9494860651116204,,,,26,runs
+PHI,Citizens Bank Park,frozen,season_restart,880.0,0.9494860651116204,,,,26,runs
+PHI,Citizens Bank Park,frozen,series_restart,28160.0,13.581995192244941,,,,26,runs
+PHI,Citizens Bank Park,frozen,final_only,28160.0,9.047390606206417,,,,26,runs
+PHI,Citizens Bank Park,prior_league,pooled_start,880.0,0.9937042155705897,,,,26,runs
+PHI,Citizens Bank Park,prior_league,season_restart,880.0,0.9937042155705897,,,,26,runs
+PHI,Citizens Bank Park,prior_league,series_restart,28160.0,11.15172298360537,,,,26,runs
+PHI,Citizens Bank Park,prior_league,final_only,28160.0,7.361039145990184,,,,26,runs
+PIT,PNC Park,frozen,pooled_start,880.0,1.6117817454774197,,,,26,runs
+PIT,PNC Park,frozen,season_restart,880.0,1.6117817454774197,,,,26,runs
+PIT,PNC Park,frozen,series_restart,28160.0,27.14953285527275,,,,26,runs
+PIT,PNC Park,frozen,final_only,28160.0,9.319767328098381,,,,26,runs
+PIT,PNC Park,prior_league,pooled_start,880.0,1.7937704784010515,,,,26,runs
+PIT,PNC Park,prior_league,season_restart,880.0,1.7937704784010515,,,,26,runs
+PIT,PNC Park,prior_league,series_restart,28160.0,34.3726430118549,,,,26,runs
+PIT,PNC Park,prior_league,final_only,28160.0,10.061986874666665,,,,26,runs
+SDP,Petco Park,frozen,pooled_start,880.0,2.3184405385028524,,,,26,runs
+SDP,Petco Park,frozen,season_restart,880.0,2.3184405385028524,,,,26,runs
+SDP,Petco Park,frozen,series_restart,28160.0,37.35213329862292,,,,26,runs
+SDP,Petco Park,frozen,final_only,28160.0,10.32363219883388,,,,26,runs
+SDP,Petco Park,prior_league,pooled_start,880.0,18.879683670341883,,,,26,runs
+SDP,Petco Park,prior_league,season_restart,880.0,18.879683670341883,,,,26,runs
+SDP,Petco Park,prior_league,series_restart,28160.0,205.79912109508405,,,,26,runs
+SDP,Petco Park,prior_league,final_only,28160.0,18.72482624890834,,,,26,runs
+SFG,Oracle Park,frozen,pooled_start,880.0,1.2962942860470774,,,,26,runs
+SFG,Oracle Park,frozen,season_restart,880.0,1.2962942860470774,,,,26,runs
+SFG,Oracle Park,frozen,series_restart,28160.0,11.761050528144382,,,,26,runs
+SFG,Oracle Park,frozen,final_only,28160.0,8.180705883239694,,,,26,runs
+SFG,Oracle Park,prior_league,pooled_start,880.0,1.607799233080703,,,,26,runs
+SFG,Oracle Park,prior_league,season_restart,880.0,1.607799233080703,,,,26,runs
+SFG,Oracle Park,prior_league,series_restart,28160.0,33.67263219123769,,,,26,runs
+SFG,Oracle Park,prior_league,final_only,28160.0,7.898105428201759,,,,26,runs
+STL,Busch Stadium,frozen,pooled_start,880.0,1.1643894231306684,,,,27,runs
+STL,Busch Stadium,frozen,season_restart,880.0,1.1643894231306684,,,,27,runs
+STL,Busch Stadium,frozen,series_restart,28160.0,52.54726076410322,,,,27,runs
+STL,Busch Stadium,frozen,final_only,28160.0,52.54726076410322,,,,27,runs
+STL,Busch Stadium,prior_league,pooled_start,880.0,0.7452503076014431,,,,27,runs
+STL,Busch Stadium,prior_league,season_restart,880.0,0.7452503076014431,,,,27,runs
+STL,Busch Stadium,prior_league,series_restart,28160.0,37.00943157869922,,,,27,runs
+STL,Busch Stadium,prior_league,final_only,28160.0,37.00943157869922,,,,27,runs
+WSN,Nationals Park,frozen,pooled_start,880.0,1.344838071396004,,,,26,runs
+WSN,Nationals Park,frozen,season_restart,880.0,1.344838071396004,,,,26,runs
+WSN,Nationals Park,frozen,series_restart,28160.0,25.028196907769473,,,,26,runs
+WSN,Nationals Park,frozen,final_only,28160.0,23.02278358851599,,,,26,runs
+WSN,Nationals Park,prior_league,pooled_start,880.0,1.8442026721636122,,,,26,runs
+WSN,Nationals Park,prior_league,season_restart,880.0,1.8442026721636122,,,,26,runs
+WSN,Nationals Park,prior_league,series_restart,28160.0,15.94735152245446,,,,26,runs
+WSN,Nationals Park,prior_league,final_only,28160.0,12.753388514453789,,,,26,runs
+ATH,Oakland Coliseum,frozen,pooled_start,880.0,2.031206745263602,,,,26,home_runs
+ATH,Oakland Coliseum,frozen,season_restart,880.0,2.031206745263602,,,,26,home_runs
+ATH,Oakland Coliseum,frozen,series_restart,28160.0,14.915944642517074,,,,26,home_runs
+ATH,Oakland Coliseum,frozen,final_only,28160.0,14.053853471118689,,,,26,home_runs
+ATH,Oakland Coliseum,prior_league,pooled_start,880.0,3.089639694804541,,,,26,home_runs
+ATH,Oakland Coliseum,prior_league,season_restart,880.0,3.089639694804541,,,,26,home_runs
+ATH,Oakland Coliseum,prior_league,series_restart,28160.0,40.05384861470575,,,,26,home_runs
+ATH,Oakland Coliseum,prior_league,final_only,28160.0,11.872293702010563,,,,26,home_runs
+ATL,Truist Park,frozen,pooled_start,880.0,147.85104832677038,,,,28,home_runs
+ATL,Truist Park,frozen,season_restart,880.0,147.85104832677038,,,,28,home_runs
+ATL,Truist Park,frozen,series_restart,28160.0,1335.594681212591,,,,28,home_runs
+ATL,Truist Park,frozen,final_only,28160.0,1335.594681212591,,,,28,home_runs
+ATL,Truist Park,prior_league,pooled_start,880.0,76.63302439525505,,,,28,home_runs
+ATL,Truist Park,prior_league,season_restart,880.0,76.63302439525505,,,,28,home_runs
+ATL,Truist Park,prior_league,series_restart,28160.0,767.3622823432248,,,,28,home_runs
+ATL,Truist Park,prior_league,final_only,28160.0,767.3622823432248,,,,28,home_runs
+BAL,Oriole Park at Camden Yards,frozen,pooled_start,880.0,4.040493302773075,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,frozen,season_restart,880.0,4.040493302773075,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,frozen,series_restart,28160.0,18.672154150762395,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,frozen,final_only,28160.0,15.439922308747377,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,prior_league,pooled_start,880.0,16.17143202369207,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,prior_league,season_restart,880.0,16.17143202369207,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,prior_league,series_restart,28160.0,99.65190020480178,,,,26,home_runs
+BAL,Oriole Park at Camden Yards,prior_league,final_only,28160.0,41.844762700390135,,,,26,home_runs
+BOS,Fenway Park,frozen,pooled_start,880.0,1.5361033217853122,,,,26,home_runs
+BOS,Fenway Park,frozen,season_restart,880.0,1.5361033217853122,,,,26,home_runs
+BOS,Fenway Park,frozen,series_restart,28160.0,18.70650883211693,,,,26,home_runs
+BOS,Fenway Park,frozen,final_only,28160.0,18.70650883211693,,,,26,home_runs
+BOS,Fenway Park,prior_league,pooled_start,880.0,1.1286357017844373,,,,26,home_runs
+BOS,Fenway Park,prior_league,season_restart,880.0,1.1286357017844373,,,,26,home_runs
+BOS,Fenway Park,prior_league,series_restart,28160.0,12.924344046266183,,,,26,home_runs
+BOS,Fenway Park,prior_league,final_only,28160.0,12.924344046266183,,,,26,home_runs
+CHC,Wrigley Field,frozen,pooled_start,880.0,4.633094543230027,,,,26,home_runs
+CHC,Wrigley Field,frozen,season_restart,880.0,4.633094543230027,,,,26,home_runs
+CHC,Wrigley Field,frozen,series_restart,28160.0,86.89901452177264,,,,26,home_runs
+CHC,Wrigley Field,frozen,final_only,28160.0,86.89901452177264,,,,26,home_runs
+CHC,Wrigley Field,prior_league,pooled_start,880.0,2.2995454700577325,,,,26,home_runs
+CHC,Wrigley Field,prior_league,season_restart,880.0,2.2995454700577325,,,,26,home_runs
+CHC,Wrigley Field,prior_league,series_restart,28160.0,63.95612226125815,,,,26,home_runs
+CHC,Wrigley Field,prior_league,final_only,28160.0,63.95612226125815,,,,26,home_runs
+CHW,Guaranteed Rate Field,frozen,pooled_start,880.0,1.1939341484511594,,,,27,home_runs
+CHW,Guaranteed Rate Field,frozen,season_restart,880.0,1.1939341484511594,,,,27,home_runs
+CHW,Guaranteed Rate Field,frozen,series_restart,28160.0,41.523527770124744,,,,27,home_runs
+CHW,Guaranteed Rate Field,frozen,final_only,28160.0,41.523527770124744,,,,27,home_runs
+CHW,Guaranteed Rate Field,prior_league,pooled_start,880.0,1.1383550758529908,,,,27,home_runs
+CHW,Guaranteed Rate Field,prior_league,season_restart,880.0,1.1383550758529908,,,,27,home_runs
+CHW,Guaranteed Rate Field,prior_league,series_restart,28160.0,27.677305423311374,,,,27,home_runs
+CHW,Guaranteed Rate Field,prior_league,final_only,28160.0,27.677305423311374,,,,27,home_runs
+CIN,Great American Ball Park,frozen,pooled_start,880.0,13.397952658917255,,,,26,home_runs
+CIN,Great American Ball Park,frozen,season_restart,880.0,13.397952658917255,,,,26,home_runs
+CIN,Great American Ball Park,frozen,series_restart,28160.0,108.05024846717032,,,,26,home_runs
+CIN,Great American Ball Park,frozen,final_only,28160.0,14.223966803985569,,,,26,home_runs
+CIN,Great American Ball Park,prior_league,pooled_start,880.0,12.000332246337681,,,,26,home_runs
+CIN,Great American Ball Park,prior_league,season_restart,880.0,12.000332246337681,,,,26,home_runs
+CIN,Great American Ball Park,prior_league,series_restart,28160.0,100.7610453771757,,,,26,home_runs
+CIN,Great American Ball Park,prior_league,final_only,28160.0,10.504594047307746,,,,26,home_runs
+CLE,Progressive Field,frozen,pooled_start,880.0,19.65595055513802,,,,26,home_runs
+CLE,Progressive Field,frozen,season_restart,880.0,19.65595055513802,,,,26,home_runs
+CLE,Progressive Field,frozen,series_restart,28160.0,97.35180965612328,,,,26,home_runs
+CLE,Progressive Field,frozen,final_only,28160.0,39.7776212852225,,,,26,home_runs
+CLE,Progressive Field,prior_league,pooled_start,880.0,533.6912722447275,,,,26,home_runs
+CLE,Progressive Field,prior_league,season_restart,880.0,533.6912722447275,,,,26,home_runs
+CLE,Progressive Field,prior_league,series_restart,28160.0,1456.3200967169425,,,,26,home_runs
+CLE,Progressive Field,prior_league,final_only,28160.0,460.1046288497905,,,,26,home_runs
+COL,Coors Field,frozen,pooled_start,880.0,4.451853241782186,,,,25,home_runs
+COL,Coors Field,frozen,season_restart,880.0,4.451853241782186,,,,25,home_runs
+COL,Coors Field,frozen,series_restart,28160.0,19.501811614358402,,,,25,home_runs
+COL,Coors Field,frozen,final_only,28160.0,10.280254465775613,,,,25,home_runs
+COL,Coors Field,prior_league,pooled_start,880.0,5.247187371826361,,,,25,home_runs
+COL,Coors Field,prior_league,season_restart,880.0,5.247187371826361,,,,25,home_runs
+COL,Coors Field,prior_league,series_restart,28160.0,21.73505268446857,,,,25,home_runs
+COL,Coors Field,prior_league,final_only,28160.0,12.499572990509781,,,,25,home_runs
+DET,Comerica Park,frozen,pooled_start,880.0,0.8924744475094954,,,,26,home_runs
+DET,Comerica Park,frozen,season_restart,880.0,0.8924744475094954,,,,26,home_runs
+DET,Comerica Park,frozen,series_restart,28160.0,11.656325258810632,,,,26,home_runs
+DET,Comerica Park,frozen,final_only,28160.0,11.656325258810632,,,,26,home_runs
+DET,Comerica Park,prior_league,pooled_start,880.0,0.868698902991786,,,,26,home_runs
+DET,Comerica Park,prior_league,season_restart,880.0,0.868698902991786,,,,26,home_runs
+DET,Comerica Park,prior_league,series_restart,28160.0,13.249826560136594,,,,26,home_runs
+DET,Comerica Park,prior_league,final_only,28160.0,12.057277513019608,,,,26,home_runs
+KCR,Kauffman Stadium,frozen,pooled_start,880.0,0.8824333794680654,,,,26,home_runs
+KCR,Kauffman Stadium,frozen,season_restart,880.0,0.8824333794680654,,,,26,home_runs
+KCR,Kauffman Stadium,frozen,series_restart,28160.0,25.700201143605536,,,,26,home_runs
+KCR,Kauffman Stadium,frozen,final_only,28160.0,25.700201143605536,,,,26,home_runs
+KCR,Kauffman Stadium,prior_league,pooled_start,880.0,0.8632073425230213,,,,26,home_runs
+KCR,Kauffman Stadium,prior_league,season_restart,880.0,0.8632073425230213,,,,26,home_runs
+KCR,Kauffman Stadium,prior_league,series_restart,28160.0,19.294262488418617,,,,26,home_runs
+KCR,Kauffman Stadium,prior_league,final_only,28160.0,19.294262488418617,,,,26,home_runs
+LAA,Angel Stadium,frozen,pooled_start,880.0,1.033139582214342,,,,26,home_runs
+LAA,Angel Stadium,frozen,season_restart,880.0,1.033139582214342,,,,26,home_runs
+LAA,Angel Stadium,frozen,series_restart,28160.0,30.069367635980008,,,,26,home_runs
+LAA,Angel Stadium,frozen,final_only,28160.0,16.871305861855856,,,,26,home_runs
+LAA,Angel Stadium,prior_league,pooled_start,880.0,0.9801034131489721,,,,26,home_runs
+LAA,Angel Stadium,prior_league,season_restart,880.0,0.9801034131489721,,,,26,home_runs
+LAA,Angel Stadium,prior_league,series_restart,28160.0,31.357608322137725,,,,26,home_runs
+LAA,Angel Stadium,prior_league,final_only,28160.0,13.070257172982593,,,,26,home_runs
+LAD,Dodger Stadium,frozen,pooled_start,880.0,0.8421447046201809,,,,26,home_runs
+LAD,Dodger Stadium,frozen,season_restart,880.0,0.8421447046201809,,,,26,home_runs
+LAD,Dodger Stadium,frozen,series_restart,28160.0,12.10856455014192,,,,26,home_runs
+LAD,Dodger Stadium,frozen,final_only,28160.0,10.620124695252565,,,,26,home_runs
+LAD,Dodger Stadium,prior_league,pooled_start,880.0,0.7977117488309852,,,,26,home_runs
+LAD,Dodger Stadium,prior_league,season_restart,880.0,0.7977117488309852,,,,26,home_runs
+LAD,Dodger Stadium,prior_league,series_restart,28160.0,18.497294752166216,,,,26,home_runs
+LAD,Dodger Stadium,prior_league,final_only,28160.0,11.972100375194675,,,,26,home_runs
+MIN,Target Field,frozen,pooled_start,880.0,0.9917937450912734,,,,26,home_runs
+MIN,Target Field,frozen,season_restart,880.0,0.9917937450912734,,,,26,home_runs
+MIN,Target Field,frozen,series_restart,28160.0,11.210881002819084,,,,26,home_runs
+MIN,Target Field,frozen,final_only,28160.0,10.735214657438776,,,,26,home_runs
+MIN,Target Field,prior_league,pooled_start,880.0,1.010873035510214,,,,26,home_runs
+MIN,Target Field,prior_league,season_restart,880.0,1.010873035510214,,,,26,home_runs
+MIN,Target Field,prior_league,series_restart,28160.0,19.07155514994947,,,,26,home_runs
+MIN,Target Field,prior_league,final_only,28160.0,11.594901707082506,,,,26,home_runs
+NYM,Citi Field,frozen,pooled_start,880.0,1.4902333770787113,,,,27,home_runs
+NYM,Citi Field,frozen,season_restart,880.0,1.4902333770787113,,,,27,home_runs
+NYM,Citi Field,frozen,series_restart,28160.0,30.537531078259885,,,,27,home_runs
+NYM,Citi Field,frozen,final_only,28160.0,13.688638908906492,,,,27,home_runs
+NYM,Citi Field,prior_league,pooled_start,880.0,1.2471064223729325,,,,27,home_runs
+NYM,Citi Field,prior_league,season_restart,880.0,1.2471064223729325,,,,27,home_runs
+NYM,Citi Field,prior_league,series_restart,28160.0,93.92180139349549,,,,27,home_runs
+NYM,Citi Field,prior_league,final_only,28160.0,23.446213913575907,,,,27,home_runs
+NYY,Yankee Stadium,frozen,pooled_start,880.0,1.9359990668098772,,,,26,home_runs
+NYY,Yankee Stadium,frozen,season_restart,880.0,1.9359990668098772,,,,26,home_runs
+NYY,Yankee Stadium,frozen,series_restart,28160.0,10.35211994212553,,,,26,home_runs
+NYY,Yankee Stadium,frozen,final_only,28160.0,10.248264881921418,,,,26,home_runs
+NYY,Yankee Stadium,prior_league,pooled_start,880.0,2.0995566508387022,,,,26,home_runs
+NYY,Yankee Stadium,prior_league,season_restart,880.0,2.0995566508387022,,,,26,home_runs
+NYY,Yankee Stadium,prior_league,series_restart,28160.0,14.445890842016965,,,,26,home_runs
+NYY,Yankee Stadium,prior_league,final_only,28160.0,10.760004391958866,,,,26,home_runs
+PHI,Citizens Bank Park,frozen,pooled_start,880.0,1.0663963722188603,,,,26,home_runs
+PHI,Citizens Bank Park,frozen,season_restart,880.0,1.0663963722188603,,,,26,home_runs
+PHI,Citizens Bank Park,frozen,series_restart,28160.0,17.322080942884288,,,,26,home_runs
+PHI,Citizens Bank Park,frozen,final_only,28160.0,10.92870644124269,,,,26,home_runs
+PHI,Citizens Bank Park,prior_league,pooled_start,880.0,0.8322162401349738,,,,26,home_runs
+PHI,Citizens Bank Park,prior_league,season_restart,880.0,0.8322162401349738,,,,26,home_runs
+PHI,Citizens Bank Park,prior_league,series_restart,28160.0,10.691188643258197,,,,26,home_runs
+PHI,Citizens Bank Park,prior_league,final_only,28160.0,10.131023531582493,,,,26,home_runs
+PIT,PNC Park,frozen,pooled_start,880.0,0.8804308238281259,,,,26,home_runs
+PIT,PNC Park,frozen,season_restart,880.0,0.8804308238281259,,,,26,home_runs
+PIT,PNC Park,frozen,series_restart,28160.0,14.613819706972492,,,,26,home_runs
+PIT,PNC Park,frozen,final_only,28160.0,14.613819706972492,,,,26,home_runs
+PIT,PNC Park,prior_league,pooled_start,880.0,1.3267821863051967,,,,26,home_runs
+PIT,PNC Park,prior_league,season_restart,880.0,1.3267821863051967,,,,26,home_runs
+PIT,PNC Park,prior_league,series_restart,28160.0,12.860579091637412,,,,26,home_runs
+PIT,PNC Park,prior_league,final_only,28160.0,12.1590040411496,,,,26,home_runs
+SDP,Petco Park,frozen,pooled_start,880.0,2.5060983787501274,,,,26,home_runs
+SDP,Petco Park,frozen,season_restart,880.0,2.5060983787501274,,,,26,home_runs
+SDP,Petco Park,frozen,series_restart,28160.0,14.960124291912386,,,,26,home_runs
+SDP,Petco Park,frozen,final_only,28160.0,14.960124291912386,,,,26,home_runs
+SDP,Petco Park,prior_league,pooled_start,880.0,16.774346532617145,,,,26,home_runs
+SDP,Petco Park,prior_league,season_restart,880.0,16.774346532617145,,,,26,home_runs
+SDP,Petco Park,prior_league,series_restart,28160.0,61.537939113021736,,,,26,home_runs
+SDP,Petco Park,prior_league,final_only,28160.0,42.94463087031714,,,,26,home_runs
+SFG,Oracle Park,frozen,pooled_start,880.0,1.8333126912247615,,,,26,home_runs
+SFG,Oracle Park,frozen,season_restart,880.0,1.8333126912247615,,,,26,home_runs
+SFG,Oracle Park,frozen,series_restart,28160.0,19.1096242976896,,,,26,home_runs
+SFG,Oracle Park,frozen,final_only,28160.0,19.1096242976896,,,,26,home_runs
+SFG,Oracle Park,prior_league,pooled_start,880.0,2.338767843173335,,,,26,home_runs
+SFG,Oracle Park,prior_league,season_restart,880.0,2.338767843173335,,,,26,home_runs
+SFG,Oracle Park,prior_league,series_restart,28160.0,15.663567806176504,,,,26,home_runs
+SFG,Oracle Park,prior_league,final_only,28160.0,14.022877605966636,,,,26,home_runs
+STL,Busch Stadium,frozen,pooled_start,880.0,5.384974513281543,,,,27,home_runs
+STL,Busch Stadium,frozen,season_restart,880.0,5.384974513281543,,,,27,home_runs
+STL,Busch Stadium,frozen,series_restart,28160.0,111.9373992851247,,,,27,home_runs
+STL,Busch Stadium,frozen,final_only,28160.0,90.31742076528003,,,,27,home_runs
+STL,Busch Stadium,prior_league,pooled_start,880.0,3.18089276831152,,,,27,home_runs
+STL,Busch Stadium,prior_league,season_restart,880.0,3.18089276831152,,,,27,home_runs
+STL,Busch Stadium,prior_league,series_restart,28160.0,90.90908807221481,,,,27,home_runs
+STL,Busch Stadium,prior_league,final_only,28160.0,65.59179695033484,,,,27,home_runs
+WSN,Nationals Park,frozen,pooled_start,880.0,32.32785945124212,,,,26,home_runs
+WSN,Nationals Park,frozen,season_restart,880.0,32.32785945124212,,,,26,home_runs
+WSN,Nationals Park,frozen,series_restart,28160.0,178.96790168221216,,,,26,home_runs
+WSN,Nationals Park,frozen,final_only,28160.0,178.96790168221216,,,,26,home_runs
+WSN,Nationals Park,prior_league,pooled_start,880.0,21.934188683927612,,,,26,home_runs
+WSN,Nationals Park,prior_league,season_restart,880.0,21.934188683927612,,,,26,home_runs
+WSN,Nationals Park,prior_league,series_restart,28160.0,130.33445234387523,,,,26,home_runs
+WSN,Nationals Park,prior_league,final_only,28160.0,120.49218251046575,,,,26,home_runs

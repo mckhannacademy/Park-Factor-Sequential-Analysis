@@ -93,8 +93,11 @@ def build_design(games):
 
 
 def fit_mean(design, scores, initial=None):
+    return fit_poisson_mean(design.matrix, scores, initial)
+
+
+def fit_poisson_mean(matrix, scores, initial=None):
     """Fit the Poisson log mean by Newton iteration with likelihood backtracking."""
-    matrix = design.matrix
     beta = np.zeros(matrix.shape[1]) if initial is None else initial.copy()
     if initial is None:
         beta[0] = np.log(scores.mean())

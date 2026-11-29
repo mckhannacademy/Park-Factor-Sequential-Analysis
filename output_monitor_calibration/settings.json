@@ -1,0 +1,14 @@
+{
+  "replicates_per_calibration_and_evaluation": 5000,
+  "seed": 20261128,
+  "family_size": 44,
+  "horizon": 64,
+  "family_alpha": 0.05,
+  "forecast": "prior_league",
+  "extra_dispersion_factor": 1.5,
+  "shared_block_days": 14,
+  "shared_gamma_shape_fraction_of_smaller_shape": 0.5,
+  "calibration": "Each method uses the simulated global-null maximum across all its eligible looks and streams. Threshold fitting, null evaluations and paired power simulations use separate draws.",
+  "season_end_scan": "Uses the full e-SR path at both season endpoints, with the same analytic cutoff as the series scan because its permitted looks are a subset.",
+  "scope": "Forecasts are fixed at their replay values. The working null and extra-dispersion scenario use independent counts across streams, including the two outcomes for each series. The block scenario introduces correlated rates while preserving each marginal count law. None of these joint designs enforces home runs as a subset of runs or regenerates the pre-series league adjustment."
+}

@@ -1,0 +1,59 @@
+{
+  "seed": 20261125,
+  "rate_ratios": [
+    0.6666666666666666,
+    0.8,
+    0.9090909090909091,
+    1.1,
+    1.25,
+    1.5
+  ],
+  "replicates": 2000,
+  "league_window_days": 28,
+  "league_prior_games": 20,
+  "family_alpha": 0.05,
+  "series_horizon_2024": 32,
+  "series_horizon_2025_2026": 64,
+  "reference_years_2025_2026": [
+    2022,
+    2023,
+    2024
+  ],
+  "heldout_forecast_check": 2024,
+  "forecast_features": [
+    "batter_team",
+    "pitcher_team",
+    "venue_id",
+    "month",
+    "season",
+    "is_home_batter"
+  ],
+  "forecast_unit": "Both clubs' expected scores per scheduled game frozen at the series opener.",
+  "league_adjustment": "Score-to-forecast ratio from earlier finalized games at other historical home venues in the same season.",
+  "reference_venue_for_sutter": 10,
+  "las_vegas_venue_id": 5355,
+  "simulations": "Common simulated scores across methods with forecasts and Gamma-Poisson dispersion held fixed.",
+  "dispersion": {
+    "runs": {
+      "validation_2024": {
+        "frozen": 0.06936621901859222,
+        "prior_league": 0.05584247073873991
+      },
+      "replay_2025_2026": {
+        "frozen": 0.05783525603781673,
+        "prior_league": 0.052564449485021356
+      }
+    },
+    "home_runs": {
+      "validation_2024": {
+        "frozen": 0.10042314064994372,
+        "prior_league": 0.04866616791515869
+      },
+      "replay_2025_2026": {
+        "frozen": 0.05560659028249543,
+        "prior_league": 0.03738018522501309
+      }
+    }
+  },
+  "family_streams_per_method_and_forecast": 44
+}

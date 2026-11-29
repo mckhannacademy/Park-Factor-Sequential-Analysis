@@ -1,0 +1,320 @@
+% Standalone example project report. Paste into an empty Overleaf main.tex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.84in,top=0.68in,bottom=0.70in]{geometry}
+\usepackage{amsmath,amsfonts,array,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\setcounter{secnumdepth}{0}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Detecting Changes in MLB Ballpark Scoring\par}
+{\large Example research report\par}
+\vspace{5pt}
+
+\section{Abstract}
+
+A park factor summarizes a season, but the timing of an alarm determines whether a team can act on it during the season. This study replays the 2025 and 2026 MLB seasons using scoring forecasts frozen before each home series. The home-run monitor flagged Camden Yards in July 2025. Its home-run count was 30\% above forecast that year and 8\% above in 2026, and a scan at the end of the two-season replay stayed below cutoff. Sutter Health Park exceeded the Athletics' Oakland-based forecast by 44\% in 2025 and 67\% in 2026. In matched simulations, a test started at the opener detected more immediate shifts. Starting a new test each series detected more midseason shifts of the same size. The replay shows what timely monitoring adds when the scoring change is concentrated in one season.
+
+\section{1 Research question}
+
+How quickly can a sequential monitor detect a departure from a ballpark's historical scoring baseline, and how does its performance depend on when the departure begins? Camden Yards and Sutter Health Park represent two settings. Baltimore moved in and lowered Camden's left-field wall ahead of 2025. The Athletics moved from the Oakland Coliseum to Sutter in the same season, providing an opportunity to ask how scoring at the new venue compared with a forecast based on the old one. [2, 3]
+
+The quantity of interest is a change in combined scoring relative to a matchup-specific historical forecast. A departure can reflect park conditions, a change in the clubs playing there, or a forecast error. It is a different quantity from a park factor defined relative to a league-neutral venue.
+
+\section{2 Data and chronological forecasts}
+
+The analysis uses verified open-air regular-season games. Runs come from game scores. Home runs come from Statcast batting turns reconciled to the schedule. Each update counts events by both clubs in a completed home series. Venue IDs track the Athletics' move and separate their six 2026 games at Las Vegas Ballpark. [4, 5]
+
+A historical Poisson model forecasts the score per scheduled game using the batting club, pitching club, venue, opener month, home batting indicator, and latest training-season level. The 2025--2026 replay uses a fit from 2022--2024. The independent 2024 forecast check uses a fit through 2023. The prior-league variant adjusts the forecast with finals from other historical home venues in the 28 calendar days before the opener. An anchor equivalent to 20 historical games shrinks that adjustment toward one. For Sacramento, the model applies Oakland's historical venue coefficient to the scheduled matchups.
+
+\clearpage
+
+\section{3 Sequential methods}
+
+\subsection{Information available at each update}
+
+Index completed home series by \(t\) within a club and outcome stream. The opener record contains the historical fit, the scheduled clubs and venue, and scores finalized at other eligible parks before the calendar day of the opener. In the idealized batch protocol, \(\mathcal F_{t-1}\) contains that record, previous opener records and released counts, and the eligible game list for series \(t\). At completion, the monitor releases the combined count \(Y_t\) for both clubs and checks for an alarm. The next information set \(\mathcal F_t\) includes this release and the next opener's inputs as they become available.
+
+The implemented replay reconstructs the schedule as played. The per-game forecast is fixed at the opener, but postponements and Statcast reconciliation can determine the final set of games later. All 3,551 scheduled games in the monitored 2025--2026 streams were usable for both outcomes in the audit. The bound below assumes an eligible game list fixed before scores are seen, or that the stated count law still holds conditional on the exposure information used before release. A public feed with partial series scores or outcome-related omissions would require a different conditional model.
+
+\subsection{Constructing the forecast}
+
+Let \(\mathcal W_t\) contain the other-venue games used in the 28-day adjustment, \(X_g\) their counts, \(\widehat\lambda_g\) their frozen forecasts, and \(a\) the historical mean count per game times 20. Let \(\mathcal A_t\) be the included games in the focal series. The implementation uses
+
+\[\rho_t=\frac{a+\sum_{g\in\mathcal W_t}X_g}{a+\sum_{g\in\mathcal W_t}\widehat\lambda_g},\qquad \mu_t=\rho_t\sum_{g\in\mathcal A_t}\widehat\lambda_g.\]
+
+Adding \(a\) to both totals shrinks the adjustment toward one when few games are available. The frozen version sets \(\rho_t=1\).
+
+\subsection{Count model and likelihood ratio}
+
+Under the working null, let a mean-one gamma multiplier \(Z_t\), with variance \(\phi\), scale the conditional Poisson mean. Averaging \(\mu_t Z_t\) gives mean \(\mu_t\). By total variance, the expected Poisson variance is \(\mu_t\) and the variance of the random mean is \(\phi\mu_t^2\) [6]. The negative-binomial mass at \(y\) is proportional to \((\phi\mu_t)^y/(1+\phi\mu_t)^{y+1/\phi}\), with a proportionality factor independent of \(\mu_t\). Replacing \(\mu_t\) by \(r\mu_t\) and taking the log ratio gives
+
+\[\log L_t(r)=Y_t\log r-\bigl(Y_t+1/\phi\bigr)\log\!\left(\frac{1+\phi r\mu_t}{1+\phi\mu_t}\right),\qquad \phi>0.\]
+
+For \(\phi=0\), the Poisson formula is \(Y_t\log r-(r-1)\mu_t\). The six alternative ratios are 1.10, 1.25, and 1.50 and their reciprocals. The appendix describes the estimate of \(\phi\).
+
+\clearpage
+
+\subsection{From increments to alarm boundaries}
+
+With the forecast and dispersion fixed given \(\mathcal F_{t-1}\), let \(f_0\) and \(f_r\) denote the null and alternative conditional mass functions. The factor has mean one under the working null because
+
+\[\mathbb E_0[L_t(r)\mid\mathcal F_{t-1}]=\sum_{y=0}^{\infty} f_0(y)\frac{f_r(y)}{f_0(y)}=\sum_{y=0}^{\infty} f_r(y)=1.\]
+
+The pooled rule averages products of the factors starting at series one. This is a mean-one nonnegative martingale under the stated null, so Ville's inequality bounds its crossing probability by \(1/b\) at threshold \(b\). The season-reset rule applies the same argument to each opener and charges the error budget for both opportunities [7].
+
+The every-series rule adds a new path at each look. For each ratio, update \(R_t(r)\) from \(R_0(r)=0\), then average over the six ratios to obtain \(M_t\) [1].
+
+\[R_t(r)=\bigl(1+R_{t-1}(r)\bigr)L_t(r),\qquad \mathbb E_0[M_t\mid\mathcal F_{t-1}]=M_{t-1}+1.\]
+
+Let \(T_b\) be the first crossing of \(b\) and \(H=64\) the maximum number of looks. For the bound, a stream ending early can be extended with neutral factors of one, while alarms are evaluated only at actual series. Since \(M_t-t\) is a martingale, bounded optional stopping at \(T_b\wedge H\) gives \(\mathbb E_0[M_{T_b\wedge H}]=\mathbb E_0[T_b\wedge H]\le H\). On a crossing by \(H\), the stopped statistic is at least \(b\). A union bound across the 44 streams gives
+
+\[\mathbb P_0(\text{any false alarm by }H)\le 44\,H/b,\qquad 44\cdot 64/56{,}320=0.05.\]
+
+An end-only crossing is included in the horizon crossing event. For pooled start and season restart, the union bound gives cutoffs \(44/0.05=880\) and \(2(44)/0.05=1{,}760\). Each method and forecast combination has its own 5\% budget under the working null.
+
+\noindent{\small\textbf{Table 1. Monitoring rules for the 2025--2026 replay}}\par\vspace{2pt}
+\noindent\begingroup\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.519\linewidth}>{\centering\arraybackslash}p{0.141\linewidth}}
+\toprule
+\textbf{Rule} & \textbf{Evidence accumulation} & \textbf{Cutoff} \\
+\midrule
+Pooled start & One path from the first 2025 series & 880 \\
+Season restart & Separate paths from each season opener & 1,760 \\
+Every-series restart & A fresh path starts at every series & 56,320 \\
+End-only scan & Every-series statistic evaluated at the last 2026 series & 56,320 \\
+\bottomrule
+\end{tabular}\endgroup\par\vspace{7pt}
+
+\section{4 Historical forecast check}
+
+The held-out 2024 replay covered 1,773 games. For runs, observed totals were 94.6\% of the frozen forecast and 98.1\% of the prior-league forecast. For home runs, the corresponding figures were 92.6\% and 98.3\%. All four rules stayed below their cutoffs under both forecasts. This check describes one season and includes parks that may have changed.
+
+\clearpage
+
+\section{5 Observed scoring changes}
+
+Under the prior-league forecast, Camden's pooled home-run monitor crossed on May 15, 2025, after seven home series. The every-series rule crossed eleven series later. At Sutter, the pooled rule crossed on August 17 and the every-series rule crossed on September 14. The frozen forecast moved Sutter's every-series home-run crossing to April 2026, illustrating the sensitivity of timing to the forecast.
+
+\noindent{\small\textbf{Table 2. Home runs and alarms under the prior-league forecast}}\par\vspace{2pt}
+\noindent\begingroup\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.185\linewidth}>{\centering\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}p{0.229\linewidth}>{\centering\arraybackslash}p{0.167\linewidth}}
+\toprule
+\textbf{Venue} & \textbf{2025 observed / forecast} & \textbf{2026 observed / forecast} & \textbf{First every-series alarm} & \textbf{End of 2026} \\
+\midrule
+Camden Yards & 228 / 176 & 188 / 174 & July 30, 2025, 18 series & Below cutoff \\
+Sutter Health Park & 230 / 160 & 238 / 143 & September 14, 2025, 24 series & Crossed cutoff \\
+\bottomrule
+\end{tabular}\endgroup\par\vspace{7pt}
+
+\begin{center}\setlength{\unitlength}{0.96pt}
+\begin{picture}(465,126)
+\definecolor{curve0}{HTML}{35567A}
+\put(128.0,118){\makebox(0,0){\small\bfseries Camden Yards}}
+\put(128.0,107){\makebox(0,0){\scriptsize $\log_{10}(\mathrm{statistic}/\mathrm{cutoff})$}}
+{\color{gray}\put(41,30){\line(1,0){174}}\put(41,30){\line(0,1){73}}}
+\put(36,42.167){\makebox(0,0)[r]{\scriptsize -4}}
+\put(36,66.500){\makebox(0,0)[r]{\scriptsize -2}}
+{\color{gray}\put(41,90.833){\line(1,0){174}}}
+\put(36,90.833){\makebox(0,0)[r]{\scriptsize 0}}
+\put(36,103.000){\makebox(0,0)[r]{\scriptsize 1}}
+\put(41.000,19){\makebox(0,0){\scriptsize 0}}
+\put(83.679,19){\makebox(0,0){\scriptsize 13}}
+\put(126.358,19){\makebox(0,0){\scriptsize 26}}
+\put(169.038,19){\makebox(0,0){\scriptsize 39}}
+\put(211.717,19){\makebox(0,0){\scriptsize 52}}
+{\color{gray}\multiput(128.000,30)(0,7){11}{\line(0,1){3}}}
+{\color{curve0}\linethickness{1.0pt}
+\qbezier(44.283,32.837)(45.925,34.381)(47.566,35.926)
+\qbezier(47.566,35.926)(49.208,38.512)(50.849,41.098)
+\qbezier(50.849,41.098)(52.491,48.650)(54.132,56.202)
+\qbezier(54.132,56.202)(55.774,60.343)(57.415,64.483)
+\qbezier(57.415,64.483)(59.057,71.081)(60.698,77.679)
+\qbezier(60.698,77.679)(62.340,79.423)(63.981,81.167)
+\qbezier(63.981,81.167)(65.623,84.051)(67.264,86.935)
+\qbezier(67.264,86.935)(68.906,85.662)(70.547,84.388)
+\qbezier(70.547,84.388)(72.189,81.265)(73.830,78.142)
+\qbezier(73.830,78.142)(75.472,78.403)(77.113,78.665)
+\qbezier(77.113,78.665)(78.755,81.521)(80.396,84.377)
+\qbezier(80.396,84.377)(82.038,82.537)(83.679,80.698)
+\qbezier(83.679,80.698)(85.321,83.681)(86.962,86.665)
+\qbezier(86.962,86.665)(88.604,84.348)(90.245,82.031)
+\qbezier(90.245,82.031)(91.887,81.125)(93.528,80.220)
+\qbezier(93.528,80.220)(95.170,83.082)(96.811,85.943)
+\qbezier(96.811,85.943)(98.453,89.224)(100.094,92.505)
+\qbezier(100.094,92.505)(101.736,89.718)(103.377,86.931)
+\qbezier(103.377,86.931)(105.019,81.309)(106.660,75.687)
+\qbezier(106.660,75.687)(108.302,78.385)(109.943,81.083)
+\qbezier(109.943,81.083)(111.585,79.987)(113.226,78.892)
+\qbezier(113.226,78.892)(114.868,77.422)(116.509,75.952)
+\qbezier(116.509,75.952)(118.151,73.657)(119.792,71.362)
+\qbezier(119.792,71.362)(121.434,68.932)(123.075,66.502)
+\qbezier(123.075,66.502)(124.717,65.624)(126.358,64.746)
+\qbezier(129.642,60.561)(131.283,61.202)(132.925,61.843)
+\qbezier(132.925,61.843)(134.566,62.641)(136.208,63.438)
+\qbezier(136.208,63.438)(137.849,65.743)(139.491,68.048)
+\qbezier(139.491,68.048)(141.132,71.650)(142.774,75.251)
+\qbezier(142.774,75.251)(144.415,74.601)(146.057,73.951)
+\qbezier(146.057,73.951)(147.698,70.813)(149.340,67.674)
+\qbezier(149.340,67.674)(150.981,66.220)(152.623,64.766)
+\qbezier(152.623,64.766)(154.264,64.693)(155.906,64.621)
+\qbezier(155.906,64.621)(157.547,64.819)(159.189,65.018)
+\qbezier(159.189,65.018)(160.830,64.845)(162.472,64.672)
+\qbezier(162.472,64.672)(164.113,64.373)(165.755,64.074)
+\qbezier(165.755,64.074)(167.396,65.196)(169.038,66.319)
+\qbezier(169.038,66.319)(170.679,65.070)(172.321,63.821)
+\qbezier(172.321,63.821)(173.962,62.837)(175.604,61.853)
+\qbezier(175.604,61.853)(177.245,62.627)(178.887,63.402)
+\qbezier(178.887,63.402)(180.528,64.232)(182.170,65.063)
+\qbezier(182.170,65.063)(183.811,63.758)(185.453,62.453)
+\qbezier(185.453,62.453)(187.094,61.731)(188.736,61.008)
+\qbezier(188.736,61.008)(190.377,61.072)(192.019,61.136)
+\qbezier(192.019,61.136)(193.660,61.521)(195.302,61.906)
+\qbezier(195.302,61.906)(196.943,61.770)(198.585,61.634)
+\qbezier(198.585,61.634)(200.226,61.559)(201.868,61.484)
+\qbezier(201.868,61.484)(203.509,62.189)(205.151,62.893)
+\qbezier(205.151,62.893)(206.792,61.445)(208.434,59.996)
+\qbezier(208.434,59.996)(210.075,59.581)(211.717,59.167)
+\put(100.094,92.505){\circle*{4}}}
+\definecolor{curve1}{HTML}{9A501D}
+\put(358.0,118){\makebox(0,0){\small\bfseries Sutter Health Park}}
+\put(358.0,107){\makebox(0,0){\scriptsize $\log_{10}(\mathrm{statistic}/\mathrm{cutoff})$}}
+{\color{gray}\put(271,30){\line(1,0){174}}\put(271,30){\line(0,1){73}}}
+\put(266,35.214){\makebox(0,0)[r]{\scriptsize -4}}
+{\color{gray}\put(271,56.071){\line(1,0){174}}}
+\put(266,56.071){\makebox(0,0)[r]{\scriptsize 0}}
+\put(266,76.929){\makebox(0,0)[r]{\scriptsize 4}}
+\put(266,97.786){\makebox(0,0)[r]{\scriptsize 8}}
+\put(271.000,19){\makebox(0,0){\scriptsize 0}}
+\put(313.679,19){\makebox(0,0){\scriptsize 13}}
+\put(356.358,19){\makebox(0,0){\scriptsize 26}}
+\put(399.038,19){\makebox(0,0){\scriptsize 39}}
+\put(441.717,19){\makebox(0,0){\scriptsize 52}}
+{\color{gray}\multiput(358.000,30)(0,7){11}{\line(0,1){3}}}
+{\color{curve1}\linethickness{1.0pt}
+\qbezier(274.283,31.851)(275.925,32.413)(277.566,32.974)
+\qbezier(277.566,32.974)(279.208,33.181)(280.849,33.388)
+\qbezier(280.849,33.388)(282.491,34.815)(284.132,36.243)
+\qbezier(284.132,36.243)(285.774,36.385)(287.415,36.527)
+\qbezier(287.415,36.527)(289.057,35.994)(290.698,35.462)
+\qbezier(290.698,35.462)(292.340,36.497)(293.981,37.532)
+\qbezier(293.981,37.532)(295.623,39.467)(297.264,41.402)
+\qbezier(297.264,41.402)(298.906,41.948)(300.547,42.494)
+\qbezier(300.547,42.494)(302.189,42.887)(303.830,43.280)
+\qbezier(303.830,43.280)(305.472,42.558)(307.113,41.836)
+\qbezier(307.113,41.836)(308.755,44.109)(310.396,46.382)
+\qbezier(310.396,46.382)(312.038,44.925)(313.679,43.469)
+\qbezier(313.679,43.469)(315.321,43.225)(316.962,42.981)
+\qbezier(316.962,42.981)(318.604,44.639)(320.245,46.297)
+\qbezier(320.245,46.297)(321.887,46.913)(323.528,47.529)
+\qbezier(323.528,47.529)(325.170,47.917)(326.811,48.305)
+\qbezier(326.811,48.305)(328.453,47.556)(330.094,46.806)
+\qbezier(330.094,46.806)(331.736,47.041)(333.377,47.277)
+\qbezier(333.377,47.277)(335.019,48.444)(336.660,49.611)
+\qbezier(336.660,49.611)(338.302,50.179)(339.943,50.747)
+\qbezier(339.943,50.747)(341.585,50.977)(343.226,51.206)
+\qbezier(343.226,51.206)(344.868,50.820)(346.509,50.434)
+\qbezier(346.509,50.434)(348.151,53.607)(349.792,56.780)
+\qbezier(349.792,56.780)(351.434,55.957)(353.075,55.133)
+\qbezier(353.075,55.133)(354.717,54.483)(356.358,53.833)
+\qbezier(359.642,56.164)(361.283,56.468)(362.925,56.773)
+\qbezier(362.925,56.773)(364.566,58.735)(366.208,60.696)
+\qbezier(366.208,60.696)(367.849,60.231)(369.491,59.765)
+\qbezier(369.491,59.765)(371.132,61.238)(372.774,62.711)
+\qbezier(372.774,62.711)(374.415,62.903)(376.057,63.095)
+\qbezier(376.057,63.095)(377.698,63.360)(379.340,63.626)
+\qbezier(379.340,63.626)(380.981,63.796)(382.623,63.966)
+\qbezier(382.623,63.966)(384.264,64.604)(385.906,65.242)
+\qbezier(385.906,65.242)(387.547,66.831)(389.189,68.421)
+\qbezier(389.189,68.421)(390.830,70.259)(392.472,72.097)
+\qbezier(392.472,72.097)(394.113,73.165)(395.755,74.233)
+\qbezier(395.755,74.233)(397.396,76.507)(399.038,78.781)
+\qbezier(399.038,78.781)(400.679,80.012)(402.321,81.242)
+\qbezier(402.321,81.242)(403.962,81.200)(405.604,81.157)
+\qbezier(405.604,81.157)(407.245,81.845)(408.887,82.533)
+\qbezier(408.887,82.533)(410.528,84.873)(412.170,87.213)
+\qbezier(412.170,87.213)(413.811,88.095)(415.453,88.977)
+\qbezier(415.453,88.977)(417.094,88.625)(418.736,88.273)
+\qbezier(418.736,88.273)(420.377,87.780)(422.019,87.287)
+\qbezier(422.019,87.287)(423.660,88.153)(425.302,89.020)
+\qbezier(425.302,89.020)(426.943,90.879)(428.585,92.737)
+\qbezier(428.585,92.737)(430.226,93.291)(431.868,93.844)
+\qbezier(431.868,93.844)(433.509,96.057)(435.151,98.271)
+\put(349.792,56.780){\circle*{4}}}
+\put(237,4){\makebox(0,0){\scriptsize Completed home series}}
+\end{picture}
+\end{center}
+
+{\small Figure 1. Home-run evidence over completed home series. Zero is the alarm boundary. The dashed line marks the 2026 opener in each stream. Panel scales differ.\par}
+
+\subsection{Camden Yards}
+
+Visiting right-handed hitters went from 24.8 to 32.8 home runs per 1,000 batting turns at Camden from 2022--2024 to 2025. Their rate in Baltimore road games fell from 35.5 to 29.4. Dividing the post-to-pre home rate ratio by the road rate ratio gives \((32.8/24.8)/(29.4/35.5)\approx 1.60\). Resampling series within each period and location gives an exploratory interval of 0.99--2.65. Returning right-handed Orioles hitters had nearly identical home rates in 2024 and 2025. These splits leave uncertainty about which hitters drove the change and how much of it reflects the wall.
+
+\subsection{Athletics relocation}
+
+Combined home runs per game rose from 1.93 at Oakland in 2022--2024 to 2.84 at Sutter in 2025 and 3.17 at Sutter in 2026. Over those periods, open-air road games averaged 2.63, 2.67, and 1.83. Visiting hitters accounted for the larger share of the 2025 home increase. The home change relative to the road change was 1.45 for both clubs' home runs combined, with an exploratory series-bootstrap interval of 1.09--1.92.
+
+\clearpage
+
+\section{6 Matched simulations}
+
+On Kauffman Stadium's schedule, 2,000 simulations per scenario imposed a persistent 20\% increase in expected runs. The methods shared simulated counts, frozen forecasts, and dispersion within each scenario. A trial counted as a detection if its first alarm fell between the onset and the end of the replay. The two timings are hypothetical.
+
+Detection power is the number of simulated trials with a first crossing on or after onset divided by 2,000. For example, the pooled rule detected 1,459 opening shifts, giving 73.0\% after rounding and a 95\% Wilson interval of 71.0\%--74.9\% [8]. This interval quantifies Monte Carlo uncertainty under the simulation model.
+
+\noindent{\small\textbf{Table 3. Detection by the end of the replay for a 20\% increase}}\par\vspace{2pt}
+\noindent\begingroup\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.255\linewidth}>{\centering\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}p{0.158\linewidth}>{\centering\arraybackslash}p{0.167\linewidth}>{\centering\arraybackslash}p{0.15\linewidth}}
+\toprule
+\textbf{First affected 2025 series} & \textbf{Pooled start} & \textbf{Season restart} & \textbf{Every-series restart} & \textbf{End-only scan} \\
+\midrule
+First home series & 73.0\% & 40.3\% & 59.6\% & 50.7\% \\
+13th home series & 29.9\% & 21.2\% & 42.4\% & 35.4\% \\
+\bottomrule
+\end{tabular}\endgroup\par\vspace{7pt}
+
+The pooled rule led for the opening shift, with a median delay of 31 series among trials it detected. The every-series rule led for the later shift, with a median delay of 29 series among its detections. Starting fresh can recover evidence after stable observations have accumulated. It also requires a larger threshold. The comparisons use the same nominal error budget, while actual false-alarm rates can differ across methods.
+
+\section{7 Discussion and conclusion}
+
+A scan at the end of 2026 would register the sustained departure at Sutter and miss the stronger home-run signal Camden showed during 2025. An alarm identifies the series when the evidence reached the cutoff. The physical change is dated separately using venue records. The home-road and handedness splits suggest which explanations to investigate, but shifts in rosters, pitchers, weather, and road schedules can also move those rates.
+
+The forecast check and simulations support a comparison of monitoring designs under explicit assumptions. The simulated counts condition on fitted forecasts and dispersion, and the model-based error bound depends on the conditional count law holding for future series. The main practical result is that the choice of start rule depends on whether the change is expected at a known opener or could arrive at any point during the season.
+
+\clearpage
+
+\section{Appendix Forecast calibration}
+
+If the working forecast mean is correct, \(\mathbb E[(Y_i-\mu_i)^2]=\mu_i+\phi\mu_i^2\) for a calibration series \(i\), conditional on its forecast inputs. Subtract the Poisson variance and sum over earlier series. Solving the resulting moment equation and flooring at zero gives
+
+\[\widehat\phi=\max\!\left\{0,\frac{\sum_i\bigl[(Y_i-\mu_i)^2-\mu_i\bigr]}{\sum_i\mu_i^2}\right\}.\]
+
+The 2024 check estimates dispersion from forecasts made for 2023 using a fit through 2022. The 2025--2026 replay pools forecast errors from 2023 and 2024. For the later replay, the prior-league estimates of \(\phi\) were 0.0526 for runs and 0.0374 for home runs. The frozen model gave 0.0578 and 0.0556. Forecast bias can also contribute to the squared errors used in these estimates.
+
+\subsection{Reproducibility}
+
+Regenerate the forecast audit, alarm paths, and the simulation and case-study tables by running analysis\_chronological\_replay.py with the verified schedules and prepared Statcast cache. The replay and case tables are in output\_chronological\_park\_replay.
+
+\subsection{References}
+
+\begingroup\setlength{\parskip}{2pt}
+
+{\small [1] Shin J, Ramdas A, Rinaldo A. E-detectors: A Nonparametric Framework for Sequential Change Detection. NEJSDS 2(2), 229--260 (2024). \href{https://doi.org/10.51387/23-NEJSDS51}{Journal article}\par}
+
+{\small [2] Baltimore Orioles. Oriole Park at Camden Yards ground rules. \href{https://www.mlb.com/orioles/ballpark/ground-rules}{Ground rules}\par}
+
+{\small [3] MLB. Sacramento-bound: A's set for debut at new-look Sutter Health Park (2025). \href{https://www.mlb.com/athletics/news/a-s-ready-for-home-opener-at-sutter-health-park}{Ballpark opener}\par}
+
+{\small [4] MLB. A's get preview of new home with 6-game Las Vegas Series (2026). \href{https://www.mlb.com/news/athletics-las-vegas-series-june-2026}{Las Vegas homestand}\par}
+
+{\small [5] Baseball Savant. Statcast Search. \href{https://baseballsavant.mlb.com/statcast_search}{Data portal}\par}
+
+{\small [6] R Core Team. The Negative Binomial Distribution. R stats documentation. \href{https://stat.ethz.ch/R-manual/R-devel/library/stats/html/NegBinomial.html}{Parameterization and moments}\par}
+{\small [7] Ramdas A, Grünwald P, Vovk V, Shafer G. Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4) (2023). \href{https://arxiv.org/abs/2210.01948}{Author preprint}\par}
+{\small [8] Wilson EB. Probable Inference, the Law of Succession, and Statistical Inference. JASA 22(158), 209--212 (1927). \href{https://www.jstor.org/stable/2276774}{Journal article}\par}
+\endgroup
+\end{document}

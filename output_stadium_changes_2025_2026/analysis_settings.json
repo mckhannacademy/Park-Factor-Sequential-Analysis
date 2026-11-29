@@ -1,0 +1,127 @@
+{
+  "reference_years": [
+    2022,
+    2023,
+    2024
+  ],
+  "replay_years": [
+    2025,
+    2026
+  ],
+  "family_alpha": 0.05,
+  "family_size": 44,
+  "max_series_per_stream": 64,
+  "rate_ratios": [
+    0.6666666666666666,
+    0.8,
+    0.9090909090909091,
+    1.1,
+    1.25,
+    1.5
+  ],
+  "e_sr_boundary": 56320.0,
+  "fixed_start_boundary": 880.0,
+  "known_changes": {
+    "2": [
+      2025,
+      "https://www.mlb.com/orioles/ballpark/ground-rules"
+    ],
+    "7": [
+      2026,
+      "https://www.mlb.com/royals/press-release/royals-announce-new-dimensions-for-kauffman-stadium"
+    ]
+  },
+  "simulation_seed": 20261124,
+  "simulation_replicates": 2000,
+  "model": "Series Gamma-Poisson with frozen player-adjusted exposure, venue multiplier, and pooled dispersion.",
+  "exposure": "Both clubs' recorded batting turns. Verified games enter when their series is complete.",
+  "error_scope": "Separate family budgets for the e-SR analysis and fixed-start comparison, each across both metrics and all historical venue streams. Bounds require valid conditional likelihood ratios.",
+  "fit": {
+    "runs": {
+      "player_model": {
+        "turns": 401629,
+        "runs": 47510,
+        "iterations": 75,
+        "max_scaled_gradient": 0.00014291395594620714,
+        "player_counts": {
+          "batter": 926,
+          "pitcher": 1283
+        }
+      },
+      "series_dispersion": 0.019300223865245218,
+      "venue_seasons_without_reference": [
+        {
+          "season": 2025,
+          "team": "ATH",
+          "venue_id": 2529,
+          "venue": "Sutter Health Park",
+          "games": 81
+        },
+        {
+          "season": 2025,
+          "team": "TBR",
+          "venue_id": 2523,
+          "venue": "George M. Steinbrenner Field",
+          "games": 59
+        },
+        {
+          "season": 2026,
+          "team": "ATH",
+          "venue_id": 2529,
+          "venue": "Sutter Health Park",
+          "games": 75
+        },
+        {
+          "season": 2026,
+          "team": "ATH",
+          "venue_id": 5355,
+          "venue": "Las Vegas Ballpark",
+          "games": 6
+        }
+      ]
+    },
+    "home_runs": {
+      "player_model": {
+        "turns": 401629,
+        "home_runs": 12018,
+        "iterations": 88,
+        "max_scaled_gradient": 7.690797479393436e-05,
+        "player_counts": {
+          "batter": 926,
+          "pitcher": 1283
+        }
+      },
+      "series_dispersion": 0.014072382206371175,
+      "venue_seasons_without_reference": [
+        {
+          "season": 2025,
+          "team": "ATH",
+          "venue_id": 2529,
+          "venue": "Sutter Health Park",
+          "games": 81
+        },
+        {
+          "season": 2025,
+          "team": "TBR",
+          "venue_id": 2523,
+          "venue": "George M. Steinbrenner Field",
+          "games": 59
+        },
+        {
+          "season": 2026,
+          "team": "ATH",
+          "venue_id": 2529,
+          "venue": "Sutter Health Park",
+          "games": 75
+        },
+        {
+          "season": 2026,
+          "team": "ATH",
+          "venue_id": 5355,
+          "venue": "Las Vegas Ballpark",
+          "games": 6
+        }
+      ]
+    }
+  }
+}

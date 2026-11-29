@@ -1,0 +1,67 @@
+season,location,batting_side,games,series,observed,per_game,metric
+2022,Oakland Coliseum,Athletics,80,26,251.0,3.1375,runs
+2022,Oakland Coliseum,Both,80,26,647.0,8.0875,runs
+2022,Oakland Coliseum,Opponents,80,26,396.0,4.95,runs
+2022,Open-air road,Athletics,45,15,151.0,3.3555555555555556,runs
+2022,Open-air road,Both,45,15,345.0,7.666666666666667,runs
+2022,Open-air road,Opponents,45,15,194.0,4.311111111111111,runs
+2023,Oakland Coliseum,Athletics,81,26,270.0,3.3333333333333335,runs
+2023,Oakland Coliseum,Both,81,26,712.0,8.790123456790123,runs
+2023,Oakland Coliseum,Opponents,81,26,442.0,5.45679012345679,runs
+2023,Open-air road,Athletics,50,16,229.0,4.58,runs
+2023,Open-air road,Both,50,16,529.0,10.58,runs
+2023,Open-air road,Opponents,50,16,300.0,6.0,runs
+2024,Oakland Coliseum,Athletics,81,26,323.0,3.9876543209876543,runs
+2024,Oakland Coliseum,Both,81,26,700.0,8.641975308641975,runs
+2024,Oakland Coliseum,Opponents,81,26,377.0,4.654320987654321,runs
+2024,Open-air road,Athletics,53,17,228.0,4.30188679245283,runs
+2024,Open-air road,Both,53,17,499.0,9.415094339622641,runs
+2024,Open-air road,Opponents,53,17,271.0,5.113207547169812,runs
+2025,Open-air road,Athletics,51,17,248.0,4.862745098039215,runs
+2025,Open-air road,Both,51,17,471.0,9.235294117647058,runs
+2025,Open-air road,Opponents,51,17,223.0,4.372549019607843,runs
+2025,Sutter Health Park,Athletics,81,26,368.0,4.54320987654321,runs
+2025,Sutter Health Park,Both,81,26,813.0,10.037037037037036,runs
+2025,Sutter Health Park,Opponents,81,26,445.0,5.493827160493828,runs
+2026,Las Vegas Ballpark,Athletics,6,2,47.0,7.833333333333333,runs
+2026,Las Vegas Ballpark,Both,6,2,102.0,17.0,runs
+2026,Las Vegas Ballpark,Opponents,6,2,55.0,9.166666666666666,runs
+2026,Open-air road,Athletics,53,17,189.0,3.5660377358490565,runs
+2026,Open-air road,Both,53,17,429.0,8.09433962264151,runs
+2026,Open-air road,Opponents,53,17,240.0,4.528301886792453,runs
+2026,Sutter Health Park,Athletics,75,24,350.0,4.666666666666667,runs
+2026,Sutter Health Park,Both,75,24,857.0,11.426666666666666,runs
+2026,Sutter Health Park,Opponents,75,24,507.0,6.76,runs
+2022,Oakland Coliseum,Athletics,80,26,53.0,0.6625,home_runs
+2022,Oakland Coliseum,Both,80,26,137.0,1.7125,home_runs
+2022,Oakland Coliseum,Opponents,80,26,84.0,1.05,home_runs
+2022,Open-air road,Athletics,45,15,38.0,0.8444444444444444,home_runs
+2022,Open-air road,Both,45,15,101.0,2.2444444444444445,home_runs
+2022,Open-air road,Opponents,45,15,63.0,1.4,home_runs
+2023,Oakland Coliseum,Athletics,81,26,78.0,0.9629629629629629,home_runs
+2023,Oakland Coliseum,Both,81,26,175.0,2.1604938271604937,home_runs
+2023,Oakland Coliseum,Opponents,81,26,97.0,1.1975308641975309,home_runs
+2023,Open-air road,Athletics,50,16,67.0,1.34,home_runs
+2023,Open-air road,Both,50,16,138.0,2.76,home_runs
+2023,Open-air road,Opponents,50,16,71.0,1.42,home_runs
+2024,Oakland Coliseum,Athletics,81,26,86.0,1.0617283950617284,home_runs
+2024,Oakland Coliseum,Both,81,26,156.0,1.9259259259259258,home_runs
+2024,Oakland Coliseum,Opponents,81,26,70.0,0.8641975308641975,home_runs
+2024,Open-air road,Athletics,53,17,78.0,1.471698113207547,home_runs
+2024,Open-air road,Both,53,17,150.0,2.830188679245283,home_runs
+2024,Open-air road,Opponents,53,17,72.0,1.3584905660377358,home_runs
+2025,Open-air road,Athletics,51,17,75.0,1.4705882352941178,home_runs
+2025,Open-air road,Both,51,17,136.0,2.6666666666666665,home_runs
+2025,Open-air road,Opponents,51,17,61.0,1.196078431372549,home_runs
+2025,Sutter Health Park,Athletics,81,26,105.0,1.2962962962962963,home_runs
+2025,Sutter Health Park,Both,81,26,230.0,2.8395061728395063,home_runs
+2025,Sutter Health Park,Opponents,81,26,125.0,1.5432098765432098,home_runs
+2026,Las Vegas Ballpark,Athletics,6,2,20.0,3.3333333333333335,home_runs
+2026,Las Vegas Ballpark,Both,6,2,35.0,5.833333333333333,home_runs
+2026,Las Vegas Ballpark,Opponents,6,2,15.0,2.5,home_runs
+2026,Open-air road,Athletics,53,17,39.0,0.7358490566037735,home_runs
+2026,Open-air road,Both,53,17,97.0,1.830188679245283,home_runs
+2026,Open-air road,Opponents,53,17,58.0,1.0943396226415094,home_runs
+2026,Sutter Health Park,Athletics,75,24,92.0,1.2266666666666666,home_runs
+2026,Sutter Health Park,Both,75,24,238.0,3.1733333333333333,home_runs
+2026,Sutter Health Park,Opponents,75,24,146.0,1.9466666666666668,home_runs

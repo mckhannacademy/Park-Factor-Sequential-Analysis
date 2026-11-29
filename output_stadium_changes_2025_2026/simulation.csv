@@ -1,0 +1,37 @@
+method,scenario,venue,onset_season,true_to_fitted_rate_ratio,replicates,alarm_rate,mc_ci_low,mc_ci_high,pre_change_alarm_rate,median_delay_series,metric
+e_sr,working null,All monitored venues,,1.0,2000,0.0065,0.0038025964940741515,0.011089529172522495,,,runs
+fixed_start,working null,All monitored venues,,1.0,2000,0.0085,0.0053137677396855555,0.013570689737786083,,,runs
+e_sr,extra series variation,All monitored venues,,1.0,2000,0.5735,0.5517044138064917,0.5950137802431643,,,runs
+fixed_start,extra series variation,All monitored venues,,1.0,2000,0.3715,0.35058818044715695,0.392904500704125,,,runs
+e_sr,true rate 15% above baseline,All monitored venues,,1.15,2000,1.0,0.9980829527187471,1.0,,,runs
+fixed_start,true rate 15% above baseline,All monitored venues,,1.15,2000,1.0,0.9980829527187471,1.0,,,runs
+e_sr,persistent shift,Oriole Park at Camden Yards,2025.0,0.8,2000,0.9625,0.9532479878280715,0.9699787434367697,0.0,27.0,runs
+fixed_start,persistent shift,Oriole Park at Camden Yards,2025.0,0.8,2000,0.9845,0.9780833541181702,0.989059027066296,0.0,21.0,runs
+e_sr,persistent shift,Oriole Park at Camden Yards,2025.0,1.2,2000,0.8705,0.8550719644987862,0.8845075034658055,0.0,30.0,runs
+fixed_start,persistent shift,Oriole Park at Camden Yards,2025.0,1.2,2000,0.937,0.9254914002053398,0.9468331004708452,0.0,24.0,runs
+e_sr,persistent shift,Oriole Park at Camden Yards,2025.0,1.4,2000,1.0,0.9980829527187471,1.0,0.0,11.0,runs
+fixed_start,persistent shift,Oriole Park at Camden Yards,2025.0,1.4,2000,1.0,0.9980829527187471,1.0,0.0,8.0,runs
+e_sr,persistent shift,Kauffman Stadium,2026.0,0.8,2000,0.6065,0.584905185237529,0.6276864836915642,0.0,19.0,runs
+fixed_start,persistent shift,Kauffman Stadium,2026.0,0.8,2000,0.133,0.11881894582357966,0.14858816688086002,0.001,22.0,runs
+e_sr,persistent shift,Kauffman Stadium,2026.0,1.2,2000,0.4395,0.41788447428718983,0.4613474884338417,0.0,20.0,runs
+fixed_start,persistent shift,Kauffman Stadium,2026.0,1.2,2000,0.12,0.10648169331038139,0.13497526262337087,0.001,23.0,runs
+e_sr,persistent shift,Kauffman Stadium,2026.0,1.4,2000,1.0,0.9980829527187471,1.0,0.0,9.0,runs
+fixed_start,persistent shift,Kauffman Stadium,2026.0,1.4,2000,0.952,0.9417339082484885,0.960533081009259,0.0,17.0,runs
+e_sr,working null,All monitored venues,,1.0,2000,0.005,0.0027181808584985597,0.009179695949941846,,,home_runs
+fixed_start,working null,All monitored venues,,1.0,2000,0.007,0.0041743460559210965,0.011715862563394297,,,home_runs
+e_sr,extra series variation,All monitored venues,,1.0,2000,0.0375,0.03002125656323041,0.04675201217192856,,,home_runs
+fixed_start,extra series variation,All monitored venues,,1.0,2000,0.042,0.0340516147420547,0.051704400567572986,,,home_runs
+e_sr,true rate 15% above baseline,All monitored venues,,1.15,2000,0.7235,0.7034836719198218,0.7426594079454584,,,home_runs
+fixed_start,true rate 15% above baseline,All monitored venues,,1.15,2000,0.9145,0.9014365264814975,0.9259742413223438,,,home_runs
+e_sr,persistent shift,Oriole Park at Camden Yards,2025.0,0.8,2000,0.2625,0.24368522688101532,0.28222537057757985,0.0,40.0,home_runs
+fixed_start,persistent shift,Oriole Park at Camden Yards,2025.0,0.8,2000,0.4195,0.3980473167282486,0.4412613278840331,0.0,37.0,home_runs
+e_sr,persistent shift,Oriole Park at Camden Yards,2025.0,1.2,2000,0.1885,0.17196231241451956,0.20623200804170103,0.0,42.0,home_runs
+fixed_start,persistent shift,Oriole Park at Camden Yards,2025.0,1.2,2000,0.308,0.28815106867260276,0.3285850774833984,0.0,39.0,home_runs
+e_sr,persistent shift,Oriole Park at Camden Yards,2025.0,1.4,2000,0.9805,0.9734549739114069,0.9857027436513093,0.0,25.0,home_runs
+fixed_start,persistent shift,Oriole Park at Camden Yards,2025.0,1.4,2000,0.9955,0.9914694867812403,0.9976307193630382,0.0,20.0,home_runs
+e_sr,persistent shift,Kauffman Stadium,2026.0,0.8,2000,0.036,0.028684606722783675,0.04509441315421906,0.0,21.0,home_runs
+fixed_start,persistent shift,Kauffman Stadium,2026.0,0.8,2000,0.013,0.008886895534737307,0.018980308517203053,0.0,22.5,home_runs
+e_sr,persistent shift,Kauffman Stadium,2026.0,1.2,2000,0.033,0.026022752700289684,0.04176776946040056,0.0005,20.5,home_runs
+fixed_start,persistent shift,Kauffman Stadium,2026.0,1.2,2000,0.0115,0.007675227286212756,0.01719772790757136,0.0005,22.0,home_runs
+e_sr,persistent shift,Kauffman Stadium,2026.0,1.4,2000,0.5285,0.5065888391831561,0.5503018891218125,0.0,19.0,home_runs
+fixed_start,persistent shift,Kauffman Stadium,2026.0,1.4,2000,0.2145,0.19706670596764367,0.2330279280299518,0.0005,22.0,home_runs
