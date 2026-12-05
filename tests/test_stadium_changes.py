@@ -13,8 +13,25 @@ def test_log_factors_match_count_likelihood_ratios():
                 return poisson.logpmf(counts[:, None], mean)
             return nbinom.logpmf(counts[:, None], 1 / dispersion, 1 / (1 + dispersion * mean))
 
-        expected = log_pmf(means[:, None] * RATE_RATIOS) - log_pmf(means[:, None])
-        np.testing.assert_allclose(log_factors(counts, means, dispersion), expected, atol=1e-12)
+        for tolerance in (0., .05):
+            edges = np.where(RATE_RATIOS > 1, 1 + tolerance, 1 - tolerance)
+            expected = log_pmf(means[:, None] * RATE_RATIOS) - log_pmf(means[:, None] * edges)
+            result = log_factors(counts, means, dispersion, forecast_tolerance=tolerance)
+            np.testing.assert_allclose(result, expected, atol=1e-12)
+
+
+def test_forecast_tolerance_factors_have_mean_at_most_one_across_band():
+    y = np.arange(500)
+    mean, dispersion, tolerance = 18., .04, .05
+    factors = np.exp(log_factors(y, mean, dispersion, forecast_tolerance=tolerance))
+    for multiplier in (.95, .98, 1., 1.02, 1.05):
+        probs = nbinom.pmf(y, 1 / dispersion, 1 / (1 + dispersion * mean * multiplier))
+        expectations = probs @ factors
+        assert np.all(expectations <= 1 + 1e-12)
+        if multiplier == .95:
+            np.testing.assert_allclose(expectations[RATE_RATIOS < 1], 1., atol=1e-12)
+        if multiplier == 1.05:
+            np.testing.assert_allclose(expectations[RATE_RATIOS > 1], 1., atol=1e-12)
 
 
 def test_restart_mixture_matches_explicit_sum_at_every_look():

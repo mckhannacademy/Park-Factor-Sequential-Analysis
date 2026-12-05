@@ -1,0 +1,764 @@
+{
+  "seed": 2026120229,
+  "reference_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "full_eligible_family": 22,
+  "top_five": [
+    {
+      "team": "COL",
+      "venue": "Coors Field",
+      "historical_pf": 141.1653691908469,
+      "q_alternative": 0.5853467670938081,
+      "direction": "higher",
+      "pairs": 60,
+      "home_games": 81,
+      "road_games": 60,
+      "raw_pf": 144.64258497180307,
+      "paired_pf": 146.09053497942386,
+      "paired_hr_pf": 108.10810810810811,
+      "statcast_r": 132,
+      "sprt_2025": {
+        "status": "signal",
+        "date": "2025-04-10",
+        "pair": 6,
+        "upper_only_date": "2025-04-10"
+      },
+      "eligible_games_at_stop": 12,
+      "end_bonferroni_p": 2.5045508656353964e-10,
+      "full_eligible_cutoff_2025": {
+        "status": "signal",
+        "date": "2025-04-19",
+        "pair": 7,
+        "upper_only_date": "2025-04-19"
+      },
+      "pooled_2024_2026": {
+        "status": "lower stop",
+        "date": "2024-05-18",
+        "pair": 14,
+        "upper_only_date": "2025-04-25"
+      },
+      "reset_by_season": {
+        "2024": {
+          "status": "lower stop",
+          "date": "2024-05-18",
+          "pair": 14,
+          "upper_only_date": null
+        },
+        "2025": {
+          "status": "signal",
+          "date": "2025-04-19",
+          "pair": 7,
+          "upper_only_date": "2025-04-19"
+        },
+        "2026": {
+          "status": "lower stop",
+          "date": "2026-04-11",
+          "pair": 3,
+          "upper_only_date": null
+        }
+      }
+    },
+    {
+      "team": "SDP",
+      "venue": "Petco Park",
+      "historical_pf": 83.60715651900601,
+      "q_alternative": 0.4553589201211307,
+      "direction": "lower",
+      "pairs": 60,
+      "home_games": 81,
+      "road_games": 60,
+      "raw_pf": 91.9093851132686,
+      "paired_pf": 90.48543689320388,
+      "paired_hr_pf": 86.4,
+      "statcast_r": 90,
+      "sprt_2025": {
+        "status": "unresolved",
+        "date": null,
+        "pair": null,
+        "upper_only_date": null
+      },
+      "eligible_games_at_stop": null,
+      "end_bonferroni_p": 0.31337593632128574,
+      "full_eligible_cutoff_2025": {
+        "status": "unresolved",
+        "date": null,
+        "pair": null,
+        "upper_only_date": null
+      },
+      "pooled_2024_2026": {
+        "status": "lower stop",
+        "date": "2024-04-07",
+        "pair": 3,
+        "upper_only_date": null
+      },
+      "reset_by_season": {
+        "2024": {
+          "status": "lower stop",
+          "date": "2024-04-07",
+          "pair": 3,
+          "upper_only_date": null
+        },
+        "2025": {
+          "status": "unresolved",
+          "date": null,
+          "pair": null,
+          "upper_only_date": null
+        },
+        "2026": {
+          "status": "lower stop",
+          "date": "2026-04-21",
+          "pair": 10,
+          "upper_only_date": null
+        }
+      }
+    },
+    {
+      "team": "BOS",
+      "venue": "Fenway Park",
+      "historical_pf": 114.73592037730616,
+      "q_alternative": 0.5343117265882068,
+      "direction": "higher",
+      "pairs": 59,
+      "home_games": 81,
+      "road_games": 59,
+      "raw_pf": 95.03075357316696,
+      "paired_pf": 98.2078853046595,
+      "paired_hr_pf": 81.94444444444444,
+      "statcast_r": 106,
+      "sprt_2025": {
+        "status": "lower stop",
+        "date": "2025-06-08",
+        "pair": 24,
+        "upper_only_date": null
+      },
+      "eligible_games_at_stop": 57,
+      "end_bonferroni_p": 1.0,
+      "full_eligible_cutoff_2025": {
+        "status": "lower stop",
+        "date": "2025-06-08",
+        "pair": 24,
+        "upper_only_date": null
+      },
+      "pooled_2024_2026": {
+        "status": "lower stop",
+        "date": "2024-06-06",
+        "pair": 24,
+        "upper_only_date": null
+      },
+      "reset_by_season": {
+        "2024": {
+          "status": "lower stop",
+          "date": "2024-06-06",
+          "pair": 24,
+          "upper_only_date": null
+        },
+        "2025": {
+          "status": "lower stop",
+          "date": "2025-06-08",
+          "pair": 24,
+          "upper_only_date": null
+        },
+        "2026": {
+          "status": "lower stop",
+          "date": "2026-04-19",
+          "pair": 9,
+          "upper_only_date": null
+        }
+      }
+    },
+    {
+      "team": "NYM",
+      "venue": "Citi Field",
+      "historical_pf": 85.79509962871721,
+      "q_alternative": 0.4617726721542466,
+      "direction": "lower",
+      "pairs": 66,
+      "home_games": 80,
+      "road_games": 66,
+      "raw_pf": 95.87837837837836,
+      "paired_pf": 91.89189189189187,
+      "paired_hr_pf": 103.42465753424658,
+      "statcast_r": 98,
+      "sprt_2025": {
+        "status": "unresolved",
+        "date": null,
+        "pair": null,
+        "upper_only_date": null
+      },
+      "eligible_games_at_stop": null,
+      "end_bonferroni_p": 0.3751705343699805,
+      "full_eligible_cutoff_2025": {
+        "status": "unresolved",
+        "date": null,
+        "pair": null,
+        "upper_only_date": null
+      },
+      "pooled_2024_2026": {
+        "status": "signal",
+        "date": "2024-06-05",
+        "pair": 22,
+        "upper_only_date": "2024-06-05"
+      },
+      "reset_by_season": {
+        "2024": {
+          "status": "unresolved",
+          "date": null,
+          "pair": null,
+          "upper_only_date": null
+        },
+        "2025": {
+          "status": "unresolved",
+          "date": null,
+          "pair": null,
+          "upper_only_date": null
+        },
+        "2026": {
+          "status": "lower stop",
+          "date": "2026-04-13",
+          "pair": 8,
+          "upper_only_date": null
+        }
+      }
+    },
+    {
+      "team": "KCR",
+      "venue": "Kauffman Stadium",
+      "historical_pf": 112.573414838787,
+      "q_alternative": 0.5295742881308148,
+      "direction": "higher",
+      "pairs": 59,
+      "home_games": 81,
+      "road_games": 59,
+      "raw_pf": 88.01440329218107,
+      "paired_pf": 85.11904761904762,
+      "paired_hr_pf": 73.13432835820896,
+      "statcast_r": 94,
+      "sprt_2025": {
+        "status": "lower stop",
+        "date": "2025-06-05",
+        "pair": 25,
+        "upper_only_date": null
+      },
+      "eligible_games_at_stop": 57,
+      "end_bonferroni_p": 1.0,
+      "full_eligible_cutoff_2025": {
+        "status": "lower stop",
+        "date": "2025-06-05",
+        "pair": 25,
+        "upper_only_date": null
+      },
+      "pooled_2024_2026": {
+        "status": "lower stop",
+        "date": "2025-08-10",
+        "pair": 105,
+        "upper_only_date": null
+      },
+      "reset_by_season": {
+        "2024": {
+          "status": "unresolved",
+          "date": null,
+          "pair": null,
+          "upper_only_date": null
+        },
+        "2025": {
+          "status": "lower stop",
+          "date": "2025-06-05",
+          "pair": 25,
+          "upper_only_date": null
+        },
+        "2026": {
+          "status": "lower stop",
+          "date": "2026-07-07",
+          "pair": 35,
+          "upper_only_date": null
+        }
+      }
+    }
+  ],
+  "observed_split_check": [
+    {
+      "team": "BOS",
+      "nonempty_pairs": 59,
+      "fitted_home_share": 0.49547920433996384,
+      "pearson_dispersion": 1.8801369504538223,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.00024998750062496874
+    },
+    {
+      "team": "COL",
+      "nonempty_pairs": 60,
+      "fitted_home_share": 0.5936454849498328,
+      "pearson_dispersion": 2.019022683983995,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.00024998750062496874
+    },
+    {
+      "team": "KCR",
+      "nonempty_pairs": 59,
+      "fitted_home_share": 0.45980707395498394,
+      "pearson_dispersion": 2.318810201346981,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.00024998750062496874
+    },
+    {
+      "team": "NYM",
+      "nonempty_pairs": 66,
+      "fitted_home_share": 0.4788732394366197,
+      "pearson_dispersion": 1.9783618891202501,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.00024998750062496874
+    },
+    {
+      "team": "SDP",
+      "nonempty_pairs": 60,
+      "fitted_home_share": 0.4750254841997961,
+      "pearson_dispersion": 2.0949086542722255,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.00024998750062496874
+    }
+  ],
+  "operating_characteristics": {
+    "null_replicates": 20000,
+    "power_replicates": 20000,
+    "calibrated_cutoffs": {
+      "sprt_upper_lr": 41.370312737929176,
+      "continuing_upper_lr": 43.285336937236245,
+      "endpoint_p": 0.010736371812129377
+    },
+    "family_rates": {
+      "Poisson": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.01695,
+            "low": 0.01525155010681247,
+            "high": 0.018833975926990213
+          },
+          "upper_only": {
+            "rate": 0.0177,
+            "low": 0.015963014252677647,
+            "high": 0.019622223727040873
+          },
+          "end_only": {
+            "rate": 0.0463,
+            "low": 0.04347384773037624,
+            "high": 0.049300405786933094
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.0485,
+            "low": 0.04560852538273073,
+            "high": 0.05156488317593173
+          },
+          "upper_only": {
+            "rate": 0.04825,
+            "low": 0.045365861222399516,
+            "high": 0.051307643354291006
+          },
+          "end_only": {
+            "rate": 0.049,
+            "low": 0.046093918974166044,
+            "high": 0.052079297548440324
+          }
+        }
+      },
+      "Shared gamma": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.01475,
+            "low": 0.0131700341223815,
+            "high": 0.016516336870068038
+          },
+          "upper_only": {
+            "rate": 0.01585,
+            "low": 0.01420971953681266,
+            "high": 0.01767622897631345
+          },
+          "end_only": {
+            "rate": 0.0463,
+            "low": 0.04347384773037624,
+            "high": 0.049300405786933094
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.04905,
+            "low": 0.0461424630826958,
+            "high": 0.05213073423630496
+          },
+          "upper_only": {
+            "rate": 0.04945,
+            "low": 0.04653084675352751,
+            "high": 0.052542196936628364
+          },
+          "end_only": {
+            "rate": 0.04935,
+            "low": 0.04643374571932424,
+            "high": 0.05243933637804285
+          }
+        }
+      },
+      "Independent gamma": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.1966,
+            "low": 0.19115052462533824,
+            "high": 0.20216600285350603
+          },
+          "upper_only": {
+            "rate": 0.2314,
+            "low": 0.22560717766521798,
+            "high": 0.23729598410412145
+          },
+          "end_only": {
+            "rate": 0.2421,
+            "low": 0.23621330794568365,
+            "high": 0.24808574425205512
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.32635,
+            "low": 0.31988570064992283,
+            "high": 0.3328809934723622
+          },
+          "upper_only": {
+            "rate": 0.37325,
+            "low": 0.36657177097122556,
+            "high": 0.3799769101689971
+          },
+          "end_only": {
+            "rate": 0.2506,
+            "low": 0.24464234668835458,
+            "high": 0.2566534408964304
+          }
+        }
+      }
+    },
+    "power": {
+      "COL": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.87705,
+            "low": 0.872426425485496,
+            "high": 0.8815287601245955
+          },
+          "upper_only": {
+            "rate": 0.9957,
+            "low": 0.9946930699009591,
+            "high": 0.9965165455530187
+          },
+          "end_only": {
+            "rate": 0.9999,
+            "low": 0.9996354263863794,
+            "high": 0.9999725759647273
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.8789,
+            "low": 0.8743056657231707,
+            "high": 0.8833488093535131
+          },
+          "upper_only": {
+            "rate": 0.9976,
+            "low": 0.9968196716746093,
+            "high": 0.9981892140423555
+          },
+          "end_only": {
+            "rate": 0.9999,
+            "low": 0.9996354263863794,
+            "high": 0.9999725759647273
+          }
+        },
+        "analytic_sprt_by_30": {
+          "rate": 0.8397,
+          "low": 0.8345501749481793,
+          "high": 0.8447193557553033
+        },
+        "full_eligible_cutoff_sprt": {
+          "rate": 0.87425,
+          "low": 0.8695828044977757,
+          "high": 0.8787734565142299
+        }
+      },
+      "SDP": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.48005,
+            "low": 0.4731304939273856,
+            "high": 0.48697716831125293
+          },
+          "upper_only": {
+            "rate": 0.49185,
+            "low": 0.4849236317107524,
+            "high": 0.49877949847696207
+          },
+          "end_only": {
+            "rate": 0.67365,
+            "low": 0.6671190065276377,
+            "high": 0.6801142993500772
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.61245,
+            "low": 0.6056770216920069,
+            "high": 0.6191797893989754
+          },
+          "upper_only": {
+            "rate": 0.6274,
+            "low": 0.62067533151672,
+            "high": 0.6340757376961844
+          },
+          "end_only": {
+            "rate": 0.68425,
+            "low": 0.6777732654859205,
+            "high": 0.6906559692274048
+          }
+        },
+        "analytic_sprt_by_30": {
+          "rate": 0.1211,
+          "low": 0.11665119064648685,
+          "high": 0.12569433427682924
+        },
+        "full_eligible_cutoff_sprt": {
+          "rate": 0.2729,
+          "low": 0.2667705432948382,
+          "high": 0.2791166794818445
+        }
+      },
+      "BOS": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.25595,
+            "low": 0.24994926640532492,
+            "high": 0.26204446639365975
+          },
+          "upper_only": {
+            "rate": 0.258,
+            "low": 0.2519830764701222,
+            "high": 0.2641098689810325
+          },
+          "end_only": {
+            "rate": 0.4838,
+            "low": 0.47687789432599526,
+            "high": 0.4907283276422225
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.40875,
+            "low": 0.4019550112080426,
+            "high": 0.4155800353721965
+          },
+          "upper_only": {
+            "rate": 0.4056,
+            "low": 0.39881386187814755,
+            "high": 0.41242239452924506
+          },
+          "end_only": {
+            "rate": 0.4933,
+            "low": 0.4863730548914795,
+            "high": 0.5002295183916724
+          }
+        },
+        "analytic_sprt_by_30": {
+          "rate": 0.03115,
+          "low": 0.028830950647351118,
+          "high": 0.03364912156245818
+        },
+        "full_eligible_cutoff_sprt": {
+          "rate": 0.09085,
+          "low": 0.08694515130477115,
+          "high": 0.09491199179993928
+        }
+      },
+      "NYM": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.36,
+            "low": 0.35337513113386293,
+            "high": 0.3666786389618463
+          },
+          "upper_only": {
+            "rate": 0.3659,
+            "low": 0.35925069928002196,
+            "high": 0.3726008047902253
+          },
+          "end_only": {
+            "rate": 0.56915,
+            "low": 0.5622744377603898,
+            "high": 0.575999003653051
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.50875,
+            "low": 0.501820526811662,
+            "high": 0.5156761125573561
+          },
+          "upper_only": {
+            "rate": 0.5128,
+            "low": 0.505870958590193,
+            "high": 0.5197241252867706
+          },
+          "end_only": {
+            "rate": 0.58,
+            "low": 0.5731450304539187,
+            "high": 0.5868242437771045
+          }
+        },
+        "analytic_sprt_by_30": {
+          "rate": 0.0433,
+          "low": 0.04056585833869085,
+          "high": 0.046209547394955114
+        },
+        "full_eligible_cutoff_sprt": {
+          "rate": 0.1613,
+          "low": 0.15626765977249701,
+          "high": 0.16646242545190826
+        }
+      },
+      "KCR": {
+        "analytic": {
+          "sprt": {
+            "rate": 0.1265,
+            "low": 0.12196469858825719,
+            "high": 0.13117875234565296
+          },
+          "upper_only": {
+            "rate": 0.12665,
+            "low": 0.12211233598472965,
+            "high": 0.1313310573383637
+          },
+          "end_only": {
+            "rate": 0.3567,
+            "low": 0.3500892711049532,
+            "high": 0.36336576642872637
+          }
+        },
+        "matched": {
+          "sprt": {
+            "rate": 0.2529,
+            "low": 0.24692367841845964,
+            "high": 0.2589712258004673
+          },
+          "upper_only": {
+            "rate": 0.24555,
+            "low": 0.23963412844626653,
+            "high": 0.25156359870268513
+          },
+          "end_only": {
+            "rate": 0.3669,
+            "low": 0.3602466655199025,
+            "high": 0.37360445447823254
+          }
+        },
+        "analytic_sprt_by_30": {
+          "rate": 0.00705,
+          "low": 0.0059813624807130514,
+          "high": 0.0083079658670005
+        },
+        "full_eligible_cutoff_sprt": {
+          "rate": 0.02595,
+          "low": 0.023835971108083293,
+          "high": 0.028246098276709496
+        }
+      }
+    },
+    "coors_target_sensitivity": {
+      "1.1": {
+        "top_five_cutoff": {
+          "rate": 0.06745,
+          "low": 0.06405656360773004,
+          "high": 0.07100956678440606
+        },
+        "full_eligible_cutoff": {
+          "rate": 0.0337,
+          "low": 0.031287239432944404,
+          "high": 0.036291853392978767
+        }
+      },
+      "1.2": {
+        "top_five_cutoff": {
+          "rate": 0.3135,
+          "low": 0.307106907304987,
+          "high": 0.31996472214394
+        },
+        "full_eligible_cutoff": {
+          "rate": 0.23715,
+          "low": 0.2313060922921524,
+          "high": 0.24309486106254177
+        }
+      }
+    }
+  },
+  "player_adjusted_benchmark": {
+    "training_fit": {
+      "turns": 403412,
+      "runs": 48464,
+      "iterations": 66,
+      "max_scaled_gradient": 0.0003547611927749163,
+      "player_counts": {
+        "batter": 1302,
+        "pitcher": 1327
+      }
+    },
+    "estimates": [
+      {
+        "team": "COL",
+        "venue": "Coors Field",
+        "raw_opponent_pf": 131.38520783780723,
+        "player_adjusted_pf": 122.17633744120641,
+        "simultaneous_low": 93.34899753941652,
+        "simultaneous_high": 159.90592104906753,
+        "home_games": 81,
+        "road_games": 60
+      },
+      {
+        "team": "SDP",
+        "venue": "Petco Park",
+        "raw_opponent_pf": 80.83480305702528,
+        "player_adjusted_pf": 84.71915462147442,
+        "simultaneous_low": 63.22177263875655,
+        "simultaneous_high": 113.52631949736572,
+        "home_games": 81,
+        "road_games": 60
+      },
+      {
+        "team": "BOS",
+        "venue": "Fenway Park",
+        "raw_opponent_pf": 95.119825708061,
+        "player_adjusted_pf": 96.64462071727756,
+        "simultaneous_low": 67.41145274991598,
+        "simultaneous_high": 138.55483501055505,
+        "home_games": 81,
+        "road_games": 59
+      },
+      {
+        "team": "NYM",
+        "venue": "Citi Field",
+        "raw_opponent_pf": 85.57453416149067,
+        "player_adjusted_pf": 88.31507665508731,
+        "simultaneous_low": 63.75393308409605,
+        "simultaneous_high": 122.33837799945258,
+        "home_games": 80,
+        "road_games": 66
+      },
+      {
+        "team": "KCR",
+        "venue": "Kauffman Stadium",
+        "raw_opponent_pf": 88.32507047730145,
+        "player_adjusted_pf": 88.35775681995594,
+        "simultaneous_low": 68.3066866103323,
+        "simultaneous_high": 114.29471370484457,
+        "home_games": 81,
+        "road_games": 59
+      }
+    ]
+  }
+}

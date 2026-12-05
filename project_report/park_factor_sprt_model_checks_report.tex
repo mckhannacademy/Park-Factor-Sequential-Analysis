@@ -1,0 +1,342 @@
+% Compile from project_report with pdflatex, twice.
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{How Soon Does a Ballpark Look Different from 100?\\Sequential Tests of MLB Scoring}
+\author{Colin McKhann}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When can a club distinguish its home--road run factor from neutral 100? We replay two directional sequential probability ratio tests on paired 2025 MLB games. Under the working model, the first upward crossing was at Coors Field on May 12 after 20 pairs, and the first downward crossing was at American Family Field on June 24 after 40 pairs. The observed splits were more variable than the binomial model predicts even after fitting each club's overall home share. The conditional check flagged 28 of 30 clubs after multiplicity adjustment, so the dates describe model-based crossings. Under the simulated Poisson null, recalibrating the methods to comparable familywise error narrowed the season-end power gap. At factor 120, detection by pair 81 was 59.1\% for the sequential test and 69.2\% for the end-only test. A separate player-adjusted benchmark illustrates the role of matchups. A follow-up uses an e-detector to ask when scoring departs from a historical forecast and evaluates a tolerance band for forecast error.
+\end{abstract}
+
+\section{Introduction}
+
+When a club moves its outfield fence closer to home plate, how many more home runs should fans expect? A park factor puts scoring differences on a scale centered at 100. A home-run factor of 110 means that home runs occur 10\% more often than the reference rate. The reference matters. Baseball Savant compares the same batters and pitchers across venues, accounting for handedness. A simpler measure compares scoring in a club's home games with scoring in its road games. Both can help put a player's totals in context, and they answer slightly different questions. \cite{savant}
+
+A full season gives us one estimate of the size of the difference. During the season, the same estimate can move sharply after a few games. This project asks when the accumulating scores first provide evidence that a club's home--road run factor differs from 100. We use a sequential probability ratio test (SPRT) with one boundary for evidence of a difference and another for stopping when the evidence runs against a specified effect size. We replay the 2025 schedule, compare with a test run only once at season end, and simulate how often the rules detect differences of several sizes. \cite{wald}
+
+The follow-up asks a separate question. A park can be high-scoring every year, and a park that has generally played near average can change after a renovation. To detect a change, we compare a venue with its own historical scoring forecast or, for the Athletics' relocation, with a forecast based on the old park. We use an e-detector that considers changes beginning at different series and adapt it to allow small errors in the forecast. The first question concerns the \emph{level} of the home--road scoring ratio. The second concerns a \emph{departure} from a specified historical scoring environment.
+
+\newpage
+\section{The park-factor question}
+
+\subsection{Data and descriptive measure}
+
+We use the 2025 regular-season schedule and final scores for all 30 clubs. The recorded dates, matchups, and scores for all 2,430 games were checked against Retrosheet. Excluding four neutral-site games leaves 2,426 distinct games and 4,852 club-game records. Each game can appear in two clubs' records. Visiting a different venue contributes to the road comparison, and the 2025 home records include the clubs' designated temporary home parks. Suspended games enter on the resumption date. \cite{schedule,retrosheet}
+
+After any game, the descriptive factor for a club is
+\[
+  \widehat{\mathrm{PF}} =
+  100\frac{\text{total combined runs in home games}/n_{\rm H}}
+           {\text{total combined runs in road games}/n_{\rm A}},
+\]
+where $n_{\rm H}$ and $n_{\rm A}$ count eligible games and combined runs include both clubs. Scaling each total by its game count matters when a schedule begins with a long homestand or road trip. A value of 100 means equal observed runs per game. The road schedule is the reference, so opponents, weather, and the venues visited can affect the estimate.
+
+We use this raw home--road factor for the primary test because final scores and venues are available for all 30 clubs at each update. This gives the replay a consistent game-level outcome without using realized batting opportunities to define the primary exposure. The proposal also motivates player adjustment. We use published Statcast and a separate player-adjusted comparison to see how the estimates change when the reference accounts for matchups.
+
+\subsection{Observations, information, and the null}
+
+For testing, pair the $k$th eligible home game with the $k$th eligible road game and update when both are final. Let $H_k$ and $A_k$ be their combined run counts and $N_k=H_k+A_k$. The count of completed pairs and the number of eligible games played can differ at a crossing, since some games may be waiting for a match. With balanced pair exposures, the descriptive factor for completed pairs is $100\sum_k H_k/\sum_k A_k$.
+
+Let $\mathcal F_{k-1}$ include the previously released pairs and the schedule information used for pairing. The working model is
+\[
+    H_k \mid (\mathcal F_{k-1},N_k)
+      \sim \operatorname{Binomial}(N_k,q),
+    \qquad q=\frac{\rho}{1+\rho}, \qquad \mathrm{PF}=100\rho .
+\]
+One way to obtain this split is to assume conditionally independent Poisson game totals with means $\rho\lambda_k$ and $\lambda_k$, where $\lambda_k$ can vary by pair. The null $\rho=1$ asserts a half split in each pair. Equality of average rates over a whole season alone is a weaker statement. If a club faces unusually strong opponents at home early on and on the road later, the ratio can vary even when the full-season expected totals agree.
+
+The filtration is an idealized batch protocol. It reveals neither score from a pair until both games have finished. In the 2025 replay the median gap between games in a pair was six days, and the maximum was 39 days. Conditioning on an already public score changes the distribution of the split, so the guarantee below applies to the stated filtration and count law. Chronological replay verifies the reporting order, while the conditional split remains a modeling assumption.
+
+\section{Sequential probability ratio tests}
+\label{sec:sprt}
+
+\subsection{Directions, bounds, and decisions}
+
+We run one SPRT for a higher home rate and one for a lower home rate. Their point alternatives are $\rho_+=1.20$ and $\rho_-=1/1.20$, corresponding to factors 120 and 83.3. These are design targets rather than fitted effects. For direction $d\in\{+,-\}$, put $q_d=\rho_d/(1+\rho_d)$. Its log likelihood ratio after $k$ pairs is
+\[
+    S_k^{(d)}=\sum_{i=1}^{k}
+       \{H_i\log(2q_d)+A_i\log[2(1-q_d)]\}.
+\]
+Each direction stops when its likelihood ratio first reaches $1/\alpha_d$ or falls to $\beta$, whichever occurs first. We use $\alpha_d=0.05/(2\cdot30)$ and $\beta=0.20$, giving boundaries of 1,200 and 0.20. We use conservative likelihood-ratio bounds so that a pair can overshoot a boundary without a correction. An upper crossing is a directional signal. A lower crossing drops that direction's specified alternative, with the other direction still eligible to signal. A direction with no boundary crossing at the end of the season is unresolved. Two lower crossings are also possible and do not establish practical equivalence to 100. \cite{wald,savi}
+
+Under the half-split null, $\exp(S_k^{(d)})$ is a nonnegative martingale. The upper-direction process is also a supermartingale when the conditional split probability is at most $1/2$ at each look, since its factor increases with $H_k$ at fixed $N_k$. The lower-direction argument reverses the inequality. Ville's inequality and a union bound give familywise error at most 5\% over the 60 directional tests under their respective conditional nulls. The union bound accommodates dependence between clubs. At each specified alternative, the reciprocal likelihood ratio is a martingale, so the probability of a lower crossing is at most 20\% at that alternative. The season can end while the test is still active, so the probability of failing to detect by the final pair can be much larger than 20\%.
+
+\subsection{Comparators and evaluation}
+
+The first comparator inspects the same directional likelihood ratios with the same upper boundary and continues through lower crossings. This isolates the effect of stopping early for lack of evidence. The second comparator tests once after the final pair. Under a fixed schedule with independent Poisson counts and a common home--road ratio, the total home count, conditional on the pooled total under the null, has a binomial half split. We apply a two-sided conditional test with level $0.05/30$ per club. Both comparators use the same completed pairs as the SPRT. We also report the earlier replay's two-sided likelihood-ratio mixture for context. It uses alternatives 110.5 and 90.5 and a rejection boundary of 600, and keeps monitoring without a lower stop.
+
+The decision criteria are the probability of a wrong directional claim anywhere in the family, detection by a specified pair under a simulated effect, and the number of pairs used. In simulations we distinguish stopping at the lower boundaries from reaching the end unresolved. We assess each method as a separate decision policy with its own 5\% familywise budget.
+
+\section{The 2025 replay}
+\label{sec:replay}
+
+Under the working likelihood, two clubs reached an upper boundary. Coors Field gave an upward signal on May 12, after 20 completed pairs and 41 eligible Rockies games. Its paired index at that point was 169.2 and finished at 141.9. The earlier mixture reached its adjusted boundary on August 1 after 53 pairs. That comparison changes both the targeted effect sizes and the stopping rule. The Brewers gave a downward signal on June 24 after 40 pairs, when their paired index was 73.0. It finished at 91.2, and the season-end test did not reject. Twenty-three clubs reached the lower boundary in both directions and five ended the season unresolved. Section~\ref{sec:split-check} checks how well the likelihood fits the played schedule.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected 2025 home--road results. Raw PF uses all eligible games, and the endpoint $p$-value uses completed pairs with Bonferroni adjustment. The Statcast column is the published one-year runs factor.}
+\label{tab:replay}
+\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Venue & Raw PF & Statcast & SPRT result & Endpoint $p$ \\
+\midrule
+Coors Field & 141.9 & 132 & Higher, May 12 (pair 20) & $1.07\times10^{-10}$ \\
+American Family Field & 91.2 & 96 & Lower, Jun 24 (pair 40) & 1.000 \\
+T-Mobile Park & 81.8 & 83 & Both lower by pair 28 & 0.0055 \\
+Globe Life Field & 81.0 & 83 & Unresolved & 0.0056 \\
+Sutter Health Park & 110.3 & 117 & Unresolved & 1.000 \\
+Camden Yards & 105.8 & 106 & Both lower by pair 75 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The endpoint test rejected for Colorado, Seattle, and Texas. In Seattle the SPRT had already dropped both alternatives by pair 28. Continuing the same likelihood ratios would have flagged Seattle for lower scoring on July 21, at pair 50 (Figure~\ref{fig:sprt}). That policy also flagged Philadelphia. Texas was flagged only by the endpoint test. In Milwaukee the early and season-end tests led to different decisions. In Seattle the lower stop prevented a later signal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{sprt_2025_paths.pdf}
+\caption{Directional SPRT evidence in the 2025 replay. The solid horizontal line is the signal boundary and the dotted horizontal line is the lower boundary. Filled dots mark SPRT decisions. In the Seattle panel, the dotted curve continues the downward likelihood ratio after its lower stop and the open dot marks its later upper crossing.}
+\label{fig:sprt}
+\end{figure}
+
+\begin{samepage}
+The raw factors and published Statcast runs factors were on the same side of 100 for 24 of 30 venues and had Spearman rank correlation $0.80$. For Coors, the raw factor was 141.9 and the Statcast factor was 132. A separate 2025 model adjusting for batting club, fielding club, batting status, and month estimated 139.4 at Coors, relative to the geometric mean of 22 open-air parks (simultaneous interval 106.0--183.4). In that model Coors was the only interval to exclude 100, first doing so at the final scheduled look. The three measures compare different games and reference conditions. The adjusted interval leaves substantial uncertainty about the magnitude even at season end.
+\par\end{samepage}
+
+\subsection{A player-adjusted benchmark}
+
+We use saved Statcast batting-turn predictions from a model trained on 2021--2023. The training fit includes batter, pitcher, handedness, home batting status, venue, and season effects. For the neutral-venue prediction we omit the fitted venue and season terms, then sum expected opponent runs over the batting turns that actually occurred. The adjusted factor compares observed-to-expected opponent runs at home with the same ratio on the road. We evaluate it at the end of 2025 for the five open-air venues with the largest departures from 100 in the training period. Table~\ref{tab:player-benchmark} holds the games and scoring outcome fixed within each row. Its intervals use approximate series-clustered uncertainty and Bonferroni adjustment across five venues. These estimates condition on realized batting turns, so they serve as an endpoint benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{Player-adjusted benchmark for 2025 opponent runs. Both columns use the same verified open-air games. The last column is an approximate 95\% simultaneous interval for the adjusted factor.}
+\label{tab:player-benchmark}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Venue & Raw factor & Player adjusted & Interval \\
+\midrule
+Citi Field & 85.6 & 88.3 & 63.8--122.3 \\
+Coors Field & 131.4 & 122.2 & 93.3--159.9 \\
+Petco Park & 80.8 & 84.7 & 63.2--113.5 \\
+Fenway Park & 95.1 & 96.6 & 67.4--138.6 \\
+Guaranteed Rate Field & 96.9 & 97.1 & 77.0--122.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At Coors, accounting for the expected matchup scores lowered the estimate from 131.4 to 122.2 on these games. The adjusted interval included 100, as did all five intervals. The benchmark is narrower than the primary analysis because it uses open-air games, opponent runs, and observed batting opportunities. The Coors estimates support a higher-scoring description, while the uncertainty depends on which model and scoring comparison we use.
+
+\subsection{Outcome and horizon checks}
+
+For a direct comparison of runs and home runs, we hold the 2025 open-air sample and pairings fixed for 22 clubs. We count home-run events for both teams from the reconciled Statcast records and adjust jointly for 44 club--outcome streams. Coors crossed for runs, with a paired index of 146.1, and its home-run index was 108.1 with no crossing. The home-run SPRT did not signal at any park. The home-run endpoint test flagged Dodger Stadium, whose paired home-run index was 164.2. Even on the same schedule, a run factor and a home-run factor can tell different stories, and home runs provide fewer scoring events for inference.
+
+To compare horizons, we use 21 clubs with eligible open-air pairs at the same home venue in all three seasons from 2024 to 2026. We compare a pooled SPRT with a fresh SPRT each season. Both plans target 5\% familywise error across the three-year window. The pooled plan spends the budget across 42 directional tests and the reset plan across 126. Coors was the only park signaled by either plan. It crossed in the pooled analysis on April 19, 2025, after 70 pairs across seasons, and in the reset analysis on May 28, 2025. The earlier calendar date reflects both the prior season's observations and the different boundaries. Pooling assumes a common home--road ratio across seasons. At Camden, the pooled rule stopped in both directions in May 2024, before the wall change that motivated the follow-up.
+
+\section{What one season can detect}
+\label{sec:power}
+
+\subsection{Power under the paired count model}
+
+We simulate 20,000 seasons with 81 pairs per rate ratio and an expected road score of nine combined runs per game. The home mean is $\rho$ times the road mean and the game counts are independent Poisson. Both sequential rules and the endpoint test use the same scores within a trial. We ask how often the SPRT reaches the correct upper boundary by pair 40 and by the final pair, counting all trials in the denominator. In the table below we also report the share ending with two lower crossings and the share still unresolved. The continuing and endpoint columns count detections, regardless of direction. We check the wrong-direction rate separately for the SPRT.
+
+\begin{table}[htbp]
+\centering
+\caption{Detection and stopping outcomes (\%) under the working model. The SPRT columns give correct-direction signals by pairs 40 and 81, stopping at both lower boundaries, and no decision by pair 81.}
+\label{tab:sprt-power}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{SPRT} & \multicolumn{2}{c}{By pair 81} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+True PF & By 40 & By 81 & Both lower & Unresolved & Upper only & End only \\
+\midrule
+83.3 & 3.98 & 36.93 & 15.49 & 47.58 & 38.12 & 55.88 \\
+105 & 0.03 & 0.46 & 82.45 & 17.09 & 0.48 & 1.29 \\
+110 & 0.46 & 4.43 & 57.84 & 37.73 & 4.67 & 9.59 \\
+120 & 8.62 & 50.19 & 15.02 & 34.79 & 52.54 & 68.39 \\
+130 & 43.40 & 93.92 & 2.91 & 3.17 & 96.17 & 98.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A 10\% higher home rate was rarely detected. At factor 120, 50.2\% of seasons gave a correct signal (95\% Wilson Monte Carlo interval 49.5--50.9\%). Another 15.0\% stopped at both lower boundaries and 34.8\% remained unresolved. The bound on early lower stops covers only one of those outcomes. The SPRT used about 60 of 81 pairs on average. Continuing the same likelihood ratios after lower crossings raised detection from 50.2\% to 52.5\%. This comparison holds the upper boundaries fixed and isolates the cost of early stopping. The end-only test detected 68.4\%, with a higher achieved familywise error rate under the Poisson null (4.26\% compared with 1.84\%). At the reciprocal target of 83.3, detection was lower despite the symmetric split alternatives. With the road rate fixed, the lower home rate produces fewer runs per pair and fewer observations of the split. The simulations recorded zero wrong-direction SPRT signals. \cite{wilson}
+
+\subsection{Power at matched simulated familywise error}
+
+To reduce the difference in achieved error rates, we simulated 20,000 Poisson null families and chose a cutoff for each method just above the 19,001st ordered family maximum. For the SPRT, we count evidence only before the lower stop in each direction and keep the lower boundary at 0.20. For the endpoint test, maximum evidence means the smallest endpoint $p$-value across clubs. We evaluated the cutoffs on 20,000 independent null families and measured detection by pair 81 on 20,000 new paired trials per alternative. This comparison uses the recalibrated cutoffs in simulation. The MLB replay uses the analytic cutoffs.
+
+\begin{table}[htbp]
+\centering
+\caption{Held-out familywise error and detection by pair 81 (\%) after calibration to the Poisson null. Cutoffs are rounded.}
+\label{tab:matched-sprt}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Detection at true factor} \\
+\cmidrule(l){4-6}
+Method & Cutoff & Family error & 110 & 120 & 130 \\
+\midrule
+SPRT & LR $\geq$ 503.2 & 5.12 & 7.95 & 59.07 & 95.20 \\
+Upper only & LR $\geq$ 524.2 & 5.11 & 8.22 & 62.14 & 97.61 \\
+End only & $p < 0.001803$ & 4.68 & 9.95 & 69.23 & 98.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At factor 120, the endpoint advantage was 10.2 percentage points after recalibration (95\% paired Monte Carlo interval 9.7--10.7 points), compared with 18.2 points at the original cutoffs. Thus the endpoint retained a detection advantage after the achieved error rates became more comparable. The methods also differ in when they can signal and how the evidence is accumulated. The fitted cutoffs are specific to the simulated Poisson null, with no corresponding calibration on the observed MLB pairs.
+
+\subsection{Which parts of the model matter for false alarms?}
+
+We simulate 5,000 complete null families per model, using the observed pair counts for the 30 clubs and independent streams as a simulation simplification. In the Poisson baseline each game mean is nine. Next we draw a mean-one gamma multiplier with variance $0.125$ and use the same multiplier for both games in a pair. Each game total is then overdispersed, yet the pair's conditional split remains binomial given its total because the same multiplier scales both means. Finally, we give the two games independent gamma multipliers of the same variance. This preserves their marginal means and variances but gives a more variable split. In this last case, crossings count as false alarms for the objective of equal home and road rates, even though the likelihood model is wrong.
+
+\begin{table}[htbp]
+\centering
+\caption{Familywise crossing rates (\%) under equal mean home and road rates. The gamma models have the same marginal game-level variance.}
+\label{tab:sprt-null}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Count generator & SPRT & Upper only & End only \\
+\midrule
+Independent Poisson & 1.84 & 1.88 & 4.26 \\
+Shared gamma multiplier within pair & 1.90 & 1.96 & 4.32 \\
+Independent gamma multipliers & 55.58 & 62.04 & 59.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The SPRT's familywise crossing rate was 1.84\% under Poisson sampling (95\% Wilson interval 1.50--2.25\%) and 1.90\% with shared gamma variation. Under independent gamma variation it rose to 55.58\% (54.20--56.95\%). The endpoint comparator also failed in that setting. These are simulated error rates for specific models. The sharp difference between the two gamma rows shows why checking marginal overdispersion alone would miss the failure of the conditional likelihood.
+
+\subsection{Checking the split in the observed pairs}
+\label{sec:split-check}
+
+We checked the constant binomial split on the actual 2025 pairs, allowing each club its own fitted home share $\widehat q=\sum_k H_k/\sum_k N_k$. For a club with $K$ pairs, the Pearson dispersion is
+\[
+   \frac{1}{K-1}\sum_{k=1}^K
+   \frac{(H_k-N_k\widehat q)^2}{N_k\widehat q(1-\widehat q)} .
+\]
+A value near one is typical under the fitted split model. To test whether the dispersion is unusually large without assuming neutral 100, we condition on all observed pair totals and the club's aggregate home count. Under the model of independent binomial splits given those totals, the home counts then have a multivariate hypergeometric distribution. We compare the observed statistic with 20,000 such allocations per club, counting the observed statistic once in each Monte Carlo tail probability and applying Bonferroni across 30 clubs.
+
+The median dispersion was 2.19, with a range of 1.47--2.81. It was 1.91 at Coors and 2.19 at American Family Field. The check flagged 28 of 30 clubs at adjusted level 5\%, including both SPRT crossings. This check can respond to a changing home share, extra variability in individual splits, or departures from independence. It does not estimate the replay's true false-alarm rate. The model-based crossing dates remain useful for comparing stopping rules on the recorded schedule, but the observed split variation makes the 5\% model guarantee a poor basis for confirmatory claims about those parks.
+
+\section{Follow-up on changes in historical scoring}
+\label{sec:followup}
+
+The SPRT asks whether home and road scoring differ. A club deciding whether a renovation changed scoring faces a different reference. Baltimore brought in part of Camden Yards' left-field wall before 2025, so we use games played with the previous wall. The Athletics moved from Oakland to Sutter Health Park the same year, so we use Oakland as the reference for the matchups on the new home schedule. The result is a comparison with a historical forecast. Changes in lineups, pitching, weather, or the league run environment can also produce a departure. \cite{camden,sutter}
+
+\subsection{Forecasts and restart rule}
+
+The follow-up replay covers 3,551 open-air regular-season games across 22 clubs in 2025--2026, giving 44 streams for runs and home runs. Each look observes the combined count $Y_t$ after home series $t$. We fit a log-mean model on 2022--2024 with batting club, pitching club, venue, opener month, season and home batting status. We sum the game predictions for each series, carrying forward the 2024 season term. A rolling adjustment divides recent observed counts at other eligible venues by their predicted counts, adding the same offset (20 historical games' worth of scoring) to numerator and denominator. Its 28-day window closes before the series opener. For the Athletics we use the fitted Oakland venue term and leave out the separate Las Vegas homestand. \cite{savant,vegas}
+
+Under the working model, $Y_t$ given previous released counts and the inputs available at the opener has a negative-binomial distribution $f(y;\mu_t,\phi)$ with forecast mean $\mu_t$ and variance $\mu_t+\phi\mu_t^2$. The dispersion $\phi$ is separately estimated from earlier forecast errors for each outcome and then held fixed. The replay uses realized series exposure. The conditional validity argument requires the exposure to be known before the count is released and the model to hold given that exposure.
+
+A detector started at the opener accumulates evidence for one start date, much as the SPRT does. For an unknown start, we use a mixture Shiryaev--Roberts e-detector. For each ratio $r$ in $\{1.10,1.25,1.50,1/1.10,1/1.25,1/1.50\}$, multiply the previous statistic plus one by $L_t(r)=f(Y_t;r\mu_t,\phi)/f(Y_t;\mu_t,\phi)$. Starting at zero, the extra one creates a path starting at the current series. The average over $r$, denoted $M_t$, measures evidence for a departure anywhere in the window. The opener-only and end-only rules give comparators for the effects of restart and inspection schedule. \cite{edetectors}
+
+\subsection{Allowing for small errors in the mean}
+
+A 1\% increase in the fitted Camden means removed the original July crossing at the analytic cutoff. We therefore ask whether a detector can tolerate small forecast errors and still flag larger departures. Let $\theta_t$ be the true conditional mean under the same negative-binomial model with fixed dispersion. The tolerance null allows
+\[
+        (1-\delta)\mu_t\le\theta_t\le(1+\delta)\mu_t
+        \quad\text{at every look},\qquad \delta=0.05 .
+\]
+The 5\% band is an illustrative choice on forecast error. It is separate from the 5\% probability budget for false alarms.
+
+For an upward alternative use $b_r=1+\delta$, and for a downward alternative use $b_r=1-\delta$, in the increment
+\[
+     L_t^\delta(r)=\frac{f(Y_t;r\mu_t,\phi)}
+                        {f(Y_t;b_r\mu_t,\phi)} .
+\]
+The log likelihood ratio is increasing in the count for $r>b_r$ and decreasing for $r<b_r$. With fixed dispersion, raising the mean makes the count stochastically larger. This follows by using the same mean-one gamma multiplier at both means, then adding independent Poisson counts conditional on the multiplier. Thus the expected increment is largest at the chosen edge and is one there. The upper or lower edge therefore gives conditional expected increments at most one throughout the band. \cite{edetectors}
+
+Using the same recursion with these increments yields $\mathbb E[M_t^\delta\mid\mathcal F_{t-1}]\le M_{t-1}^\delta+1$. As a result $M_t^\delta-t$ is a supermartingale. For the first crossing $\tau$ of $B$ and a fixed horizon $J$, bounded stopping gives $\mathbb E M_{\tau\wedge J}^\delta\le J$. The crossing probability is at most $J/B$. With 44 streams and at most 64 looks per stream, the union bound yields a cutoff of $44\cdot64/0.05=56{,}320$. Setting $\delta=0$ recovers the exact-forecast detector. The bound relies on the conditional count model and applies when the true conditional mean stays in the tolerance band.
+
+\subsection{What the follow-up experiments found}
+
+We first compared restart and inspection schedules at cutoffs calibrated to roughly the same familywise error under the simulated exact-forecast null. On Kauffman's schedule, we imposed a persistent 20\% run increase from the thirteenth home series of 2025. The opener-only rule detected 39.8\% and the every-series rule detected 60.8\% by the end of the replay. The end-only scan detected 68.4\%. In a separate set of paired trials, the every-series rule had already detected 17.1\% by the twentieth affected series, when the end-only rule had yet to look. The benefit of monitoring depends on when an alarm would be useful.
+
+We then compared the tolerance and exact-forecast detectors with the same every-series restart rule, using 5,000 simulated families per scenario and holding the forecasts and dispersion fixed. When the true conditional means were 5\% above forecast, the common analytic cutoff gave familywise crossing rates of 7.56\% for exact forecasts and 0.28\% for the band. Those crossings are unwanted under the tolerance objective. In fresh paired trials with a 20\% midseason run increase at Kauffman, the exact-forecast rule detected 42.50\% and the band detected 9.92\% by the final series at that cutoff. The drop reflects both the more demanding null and the different conservatism of a common cutoff.
+
+When each rule's cutoff was calibrated over four in-band mean profiles using separate draws, the final detection rates for the Kauffman shift were closer (39.58\% and 29.74\%). The held-out upper-edge crossing rates were 5.60\% and 5.74\%. These fitted cutoffs are an empirical comparison, and the analytic cutoff gives the stated model-based guarantee for the band. In a separate check of the original detector, rebuilding the rolling forecast from simulated game scores raised the crossing rate from 5.08\% to 6.56\% at its simulated cutoff. Coverage of the true mean by the 5\% band remains unknown when forecasts are updated in MLB data.
+
+\begin{table}[htbp]
+\centering
+\caption{Retrospective home-run replay under the historical forecast. Percentages compare observed counts with the forecast for each season. Dates are first every-series crossings at the common analytic cutoff.}
+\label{tab:edetector-cases}
+\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Venue & 2025 excess & 2026 excess & Exact forecast & 5\% band \\
+\midrule
+Camden Yards & 30\% & 8\% & Jul 30, 2025 & No crossing \\
+Sutter Health Park & 44\% & 67\% & Sep 14, 2025 & May 17, 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{samepage}
+The Camden exact-forecast path crossed during 2025, and both season-end scans were below cutoff. The band moved its peak below the threshold. Sutter had a larger home-run excess in both years, and the band delayed its first crossing by nine home series. In the 2025 SPRT, neither venue gave a run-factor signal. The results answer questions about different outcomes, reference rates, and time windows. How much scoring the wall or relocation caused remains uncertain.
+\par\end{samepage}
+
+\section{Discussion}
+
+Under the paired model, very large home--road differences can be flagged well before season end. Modest differences often need more information than one season provides. The observed pair splits were substantially more variable than that model predicts, so the replay is most useful as a comparison of decision rules. Pooling more seasons can help when the same ratio is a reasonable target across time. If a venue changes, monitoring against a historical forecast supplies a different question and a new place to start. The tolerance band makes the departure of interest explicit at the price of weaker evidence for small changes. Both analyses depend on how the scoring model conditions on the information available at the next look.
+
+\begin{thebibliography}{10}
+\bibitem{savant}
+Baseball Savant. \emph{Statcast Park Factors}.
+\href{https://baseballsavant.mlb.com/leaderboard/statcast-park-factors?type=year\&year=2025\&rolling=1\&condition=All\&parks=all\&stat=index_runs}{2025 one-year leaderboard and methodology}.
+
+\bibitem{wald}
+A. Wald. Sequential Tests of Statistical Hypotheses.
+\emph{The Annals of Mathematical Statistics}, 16(2):117--186, 1945.
+\href{https://doi.org/10.1214/aoms/1177731118}{Journal article}.
+
+\bibitem{schedule}
+Major League Baseball. \emph{2025 regular-season schedule and game records}.
+\href{https://statsapi.mlb.com/api/v1/schedule?sportId=1\&season=2025\&gameType=R\&hydrate=venue}{MLB Stats API}.
+
+\bibitem{retrosheet}
+Retrosheet. \emph{Fall 2025 Release}.
+\href{https://www.retrosheet.org/fall2025release.html}{Release notes}.
+
+\bibitem{savi}
+A. Ramdas, P. Gr\"unwald, V. Vovk, and G. Shafer.
+Game-Theoretic Statistics and Safe Anytime-Valid Inference.
+\emph{Statistical Science}, 38(4):576--601, 2023.
+\href{https://doi.org/10.1214/23-STS894}{Journal article}.
+
+\bibitem{wilson}
+E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference.
+\emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+\href{https://doi.org/10.1080/01621459.1927.10502953}{Journal article}.
+
+\bibitem{camden}
+Baltimore Orioles. \emph{Orioles announce new features at Oriole Park for the 2025 season}. 2025.
+\href{https://www.mlb.com/amp/press-release/press-release-orioles-announce-new-features-at-oriole-park-for-the-2025-season.html}{MLB press release}.
+
+\bibitem{sutter}
+MLB. \emph{Sacramento-bound: A's set for debut at new-look Sutter Health Park}. 2025.
+\href{https://www.mlb.com/athletics/news/a-s-ready-for-home-opener-at-sutter-health-park}{MLB.com}.
+
+\bibitem{vegas}
+MLB. \emph{A's get preview of new home with 6-game Las Vegas Series}. 2026.
+\href{https://www.mlb.com/news/athletics-las-vegas-series-june-2026}{MLB.com}.
+
+\bibitem{edetectors}
+J. Shin, A. Ramdas, and A. Rinaldo.
+E-detectors: A Nonparametric Framework for Sequential Change Detection.
+\emph{New England Journal of Statistics in Data Science}, 2(2):229--260, 2024.
+\href{https://doi.org/10.51387/23-NEJSDS51}{Journal article}.
+
+\end{thebibliography}
+
+\end{document}

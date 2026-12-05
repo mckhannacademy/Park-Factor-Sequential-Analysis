@@ -1,0 +1,405 @@
+{
+  "seed": 2026120207,
+  "replicates_per_profile_per_stage": 5000,
+  "tolerance": 0.05,
+  "family_size": 44,
+  "horizon": 64,
+  "onset_home_series_2025": 13,
+  "early_deadline": 20,
+  "cutoffs": {
+    "analytic": {
+      "exact_forecast": 56320.000000000015,
+      "tolerance_band": 56320.000000000015
+    },
+    "calibrated_profiles": {
+      "exact_forecast": 80138.93578517421,
+      "tolerance_band": 3981.265966427113
+    }
+  },
+  "calibration_cutoffs_by_profile": {
+    "center": {
+      "exact_forecast": 9704.498448506787,
+      "tolerance_band": 1115.607865636721
+    },
+    "lower_edge": {
+      "exact_forecast": 74015.09896200956,
+      "tolerance_band": 3981.265966427113
+    },
+    "upper_edge": {
+      "exact_forecast": 80138.93578517421,
+      "tolerance_band": 3971.171438855984
+    },
+    "gradual_drift": {
+      "exact_forecast": 14835.22710663468,
+      "tolerance_band": 1558.5733933868823
+    }
+  },
+  "null": {
+    "center": {
+      "analytic": {
+        "exact_forecast": {
+          "rate": 0.0088,
+          "wilson_low": 0.0065620374399733145,
+          "wilson_high": 0.011792152950850805
+        },
+        "tolerance_band": {
+          "rate": 0.0002,
+          "wilson_low": 3.5305783439365155e-05,
+          "wilson_high": 0.0011320890808397361
+        }
+      },
+      "calibrated_profiles": {
+        "exact_forecast": {
+          "rate": 0.006,
+          "wilson_low": 0.0042061361604981045,
+          "wilson_high": 0.008552353361218335
+        },
+        "tolerance_band": {
+          "rate": 0.011,
+          "wilson_low": 0.008461172335733187,
+          "wilson_high": 0.01428964016653268
+        }
+      }
+    },
+    "lower_edge": {
+      "analytic": {
+        "exact_forecast": {
+          "rate": 0.059,
+          "wilson_low": 0.052801227987900407,
+          "wilson_high": 0.06587588512763998
+        },
+        "tolerance_band": {
+          "rate": 0.0024,
+          "wilson_low": 0.001373465556412832,
+          "wilson_high": 0.004190551419308018
+        }
+      },
+      "calibrated_profiles": {
+        "exact_forecast": {
+          "rate": 0.0448,
+          "wilson_low": 0.03940712743434635,
+          "wilson_high": 0.05089178841643366
+        },
+        "tolerance_band": {
+          "rate": 0.0494,
+          "wilson_low": 0.04373172063796703,
+          "wilson_high": 0.055760132354918446
+        }
+      }
+    },
+    "upper_edge": {
+      "analytic": {
+        "exact_forecast": {
+          "rate": 0.0756,
+          "wilson_low": 0.06859391472633178,
+          "wilson_high": 0.0832577106846327
+        },
+        "tolerance_band": {
+          "rate": 0.0028,
+          "wilson_low": 0.001668677075791135,
+          "wilson_high": 0.004694725738373669
+        }
+      },
+      "calibrated_profiles": {
+        "exact_forecast": {
+          "rate": 0.056,
+          "wilson_low": 0.04996120599481009,
+          "wilson_high": 0.06272051333240064
+        },
+        "tolerance_band": {
+          "rate": 0.0574,
+          "wilson_low": 0.05128593705566524,
+          "wilson_high": 0.06419363270609932
+        }
+      }
+    },
+    "gradual_drift": {
+      "analytic": {
+        "exact_forecast": {
+          "rate": 0.011,
+          "wilson_low": 0.008461172335733187,
+          "wilson_high": 0.01428964016653268
+        },
+        "tolerance_band": {
+          "rate": 0.0004,
+          "wilson_low": 0.00010970128207763504,
+          "wilson_high": 0.0014573865014234437
+        }
+      },
+      "calibrated_profiles": {
+        "exact_forecast": {
+          "rate": 0.008,
+          "wilson_low": 0.0058806817250996474,
+          "wilson_high": 0.010874736988836562
+        },
+        "tolerance_band": {
+          "rate": 0.0114,
+          "wilson_low": 0.008809845215552298,
+          "wilson_high": 0.014740353125157524
+        }
+      }
+    }
+  },
+  "power": {
+    "kauffman_runs_increase": {
+      "team": "KCR",
+      "outcome": "runs",
+      "post_change_ratio": 1.2,
+      "last_deadline": 40,
+      "analytic": {
+        "by_20": {
+          "exact_forecast": {
+            "rate": 0.0814,
+            "wilson_low": 0.07413799348501177,
+            "wilson_high": 0.08930472658339006
+          },
+          "tolerance_band": {
+            "rate": 0.0138,
+            "wilson_low": 0.010919427213083529,
+            "wilson_high": 0.017427086158290018
+          }
+        },
+        "by_end": {
+          "exact_forecast": {
+            "rate": 0.425,
+            "wilson_low": 0.4113604802158162,
+            "wilson_high": 0.4387546750759423
+          },
+          "tolerance_band": {
+            "rate": 0.0992,
+            "wilson_low": 0.09121938807647939,
+            "wilson_high": 0.1077960018026784
+          }
+        },
+        "paired_difference_by_20": {
+          "band_minus_exact": -0.0676,
+          "mc_low": -0.07455967538130066,
+          "mc_high": -0.06064032461869932
+        },
+        "paired_difference_by_end": {
+          "band_minus_exact": -0.3258,
+          "mc_low": -0.3387922514444079,
+          "mc_high": -0.31280774855559207
+        }
+      },
+      "calibrated_profiles": {
+        "by_20": {
+          "exact_forecast": {
+            "rate": 0.0682,
+            "wilson_low": 0.06153889799219847,
+            "wilson_high": 0.07552408940755287
+          },
+          "tolerance_band": {
+            "rate": 0.0646,
+            "wilson_low": 0.058115054348139225,
+            "wilson_high": 0.07175346050561653
+          }
+        },
+        "by_end": {
+          "exact_forecast": {
+            "rate": 0.3958,
+            "wilson_low": 0.3823302176425039,
+            "wilson_high": 0.40942977144284604
+          },
+          "tolerance_band": {
+            "rate": 0.2974,
+            "wilson_low": 0.2848891241221017,
+            "wilson_high": 0.3102219487060354
+          }
+        },
+        "paired_difference_by_20": {
+          "band_minus_exact": -0.0036,
+          "mc_low": -0.006584013310943498,
+          "mc_high": -0.0006159866890565022
+        },
+        "paired_difference_by_end": {
+          "band_minus_exact": -0.0984,
+          "mc_low": -0.10676787641949584,
+          "mc_high": -0.09003212358050416
+        }
+      }
+    },
+    "kauffman_runs_decrease": {
+      "team": "KCR",
+      "outcome": "runs",
+      "post_change_ratio": 0.8,
+      "last_deadline": 40,
+      "analytic": {
+        "by_20": {
+          "exact_forecast": {
+            "rate": 0.1158,
+            "wilson_low": 0.10722408446271624,
+            "wilson_high": 0.12496581771186564
+          },
+          "tolerance_band": {
+            "rate": 0.0222,
+            "wilson_low": 0.018468128073239214,
+            "wilson_high": 0.026665487905457377
+          }
+        },
+        "by_end": {
+          "exact_forecast": {
+            "rate": 0.603,
+            "wilson_low": 0.5893641133235004,
+            "wilson_high": 0.6164777400758179
+          },
+          "tolerance_band": {
+            "rate": 0.1738,
+            "wilson_low": 0.16354805475248235,
+            "wilson_high": 0.1845527939964729
+          }
+        },
+        "paired_difference_by_20": {
+          "band_minus_exact": -0.0936,
+          "mc_low": -0.10167443933204687,
+          "mc_high": -0.08552556066795314
+        },
+        "paired_difference_by_end": {
+          "band_minus_exact": -0.4292,
+          "mc_low": -0.4429322150864832,
+          "mc_high": -0.4154677849135168
+        }
+      },
+      "calibrated_profiles": {
+        "by_20": {
+          "exact_forecast": {
+            "rate": 0.0968,
+            "wilson_low": 0.08891101254321587,
+            "wilson_high": 0.1053080623052782
+          },
+          "tolerance_band": {
+            "rate": 0.1046,
+            "wilson_low": 0.09641860881615973,
+            "wilson_high": 0.11338848988199142
+          }
+        },
+        "by_end": {
+          "exact_forecast": {
+            "rate": 0.5654,
+            "wilson_low": 0.5516150035056723,
+            "wilson_high": 0.5790845810799142
+          },
+          "tolerance_band": {
+            "rate": 0.4586,
+            "wilson_low": 0.4448255999706476,
+            "wilson_high": 0.47243796575040314
+          }
+        },
+        "paired_difference_by_20": {
+          "band_minus_exact": 0.0078,
+          "mc_low": 0.0045983139488834975,
+          "mc_high": 0.011001686051116502
+        },
+        "paired_difference_by_end": {
+          "band_minus_exact": -0.1068,
+          "mc_low": -0.11550440756314898,
+          "mc_high": -0.09809559243685104
+        }
+      }
+    },
+    "camden_home_runs_increase": {
+      "team": "BAL",
+      "outcome": "home_runs",
+      "post_change_ratio": 1.2,
+      "last_deadline": 40,
+      "analytic": {
+        "by_20": {
+          "exact_forecast": {
+            "rate": 0.0138,
+            "wilson_low": 0.010919427213083529,
+            "wilson_high": 0.017427086158290018
+          },
+          "tolerance_band": {
+            "rate": 0.0028,
+            "wilson_low": 0.001668677075791135,
+            "wilson_high": 0.004694725738373669
+          }
+        },
+        "by_end": {
+          "exact_forecast": {
+            "rate": 0.0924,
+            "wilson_low": 0.0846830261007529,
+            "wilson_high": 0.10074280452485768
+          },
+          "tolerance_band": {
+            "rate": 0.0188,
+            "wilson_low": 0.015388157833120274,
+            "wilson_high": 0.022950678518802704
+          }
+        },
+        "paired_difference_by_20": {
+          "band_minus_exact": -0.011,
+          "mc_low": -0.013891405423849276,
+          "mc_high": -0.008108594576150723
+        },
+        "paired_difference_by_end": {
+          "band_minus_exact": -0.0736,
+          "mc_low": -0.08083856841283782,
+          "mc_high": -0.06636143158716218
+        }
+      },
+      "calibrated_profiles": {
+        "by_20": {
+          "exact_forecast": {
+            "rate": 0.0104,
+            "wilson_low": 0.007939964636342375,
+            "wilson_high": 0.013611769108257562
+          },
+          "tolerance_band": {
+            "rate": 0.019,
+            "wilson_low": 0.01556853405777507,
+            "wilson_high": 0.023169995213369883
+          }
+        },
+        "by_end": {
+          "exact_forecast": {
+            "rate": 0.0768,
+            "wilson_low": 0.06973997619465659,
+            "wilson_high": 0.08450980673163973
+          },
+          "tolerance_band": {
+            "rate": 0.0884,
+            "wilson_low": 0.08084417271707507,
+            "wilson_high": 0.09658779952409598
+          }
+        },
+        "paired_difference_by_20": {
+          "band_minus_exact": 0.0086,
+          "mc_low": 0.006040305201729695,
+          "mc_high": 0.011159694798270305
+        },
+        "paired_difference_by_end": {
+          "band_minus_exact": 0.0116,
+          "mc_low": 0.008021319761245739,
+          "mc_high": 0.01517868023875426
+        }
+      }
+    }
+  },
+  "case_replays": {
+    "BAL": {
+      "exact_forecast": {
+        "first_alarm": "2025-07-30",
+        "series_at_alarm": 18,
+        "peak_over_cutoff": 1.3720234767590476
+      },
+      "tolerance_band": {
+        "first_alarm": null,
+        "series_at_alarm": null,
+        "peak_over_cutoff": 0.13810195575116593
+      }
+    },
+    "ATH": {
+      "exact_forecast": {
+        "first_alarm": "2025-09-14",
+        "series_at_alarm": 24,
+        "peak_over_cutoff": 123879399.39470929
+      },
+      "tolerance_band": {
+        "first_alarm": "2026-05-17",
+        "series_at_alarm": 33,
+        "peak_over_cutoff": 306233.7318959124
+      }
+    }
+  }
+}

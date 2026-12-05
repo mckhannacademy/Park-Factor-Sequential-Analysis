@@ -1,0 +1,316 @@
+% Course-project example. Compile in project_report with pdflatex (two passes).
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{revisionblue}{HTML}{174E83}
+\definecolor{revisionyellow}{HTML}{FFF1A8}
+\newcommand{\rev}[1]{{\color{revisionblue}#1}}
+\newcommand{\revtag}{\colorbox{revisionyellow}{\footnotesize\textsf{Revised}}}
+
+\title{Detecting Changes in MLB Ballpark Scoring}
+\author{Course project draft with statistical revisions}
+
+\begin{document}
+\maketitle
+\noindent\revtag\ \rev{\small Blue text marks revised passages and new results.}
+
+\begin{abstract}
+\rev{How soon can a club flag unusual scoring compared with what earlier seasons would predict? We replay two Major League Baseball seasons for 22 clubs, updating after each home series against a forecast fixed before its opener. At Camden Yards, the every-series home-run monitor crossed its analytic cutoff in July 2025. Increasing its forecast means by 1\% removed that crossing. At the Athletics' new park, home-run totals exceeded the Oakland-based forecast in both seasons. In simulations on the Kauffman Stadium schedule with roughly matched familywise false-alarm rates, restarting every series detected 61\% of persistent 20\% run increases beginning at the thirteenth home series. An opener-only start detected 40\%, and the two-season end-only scan detected 68\%. We compare detection by common deadlines and test calibration when the monitor recomputes its rolling forecast from simulated scores. The 5\% analytic bound is proved under the specified conditional count model. The replay provides a retrospective comparison of forecasts and alarm rules.}
+\end{abstract}
+
+\section{Introduction}
+
+\rev{When a team moves its outfield fence closer to home plate, how many more home runs should fans expect? A \emph{park factor} compares how often an event, such as a run or a home run, occurs at a ballpark with a reference rate. Baseball Savant compares the same batters and pitchers across parks and sets 100 as average. On that scale, a home-run factor of 110 means home runs were 10\% more frequent than the benchmark. The index helps put a hitter's season totals in context because players spend much of the season in their home parks. \cite{parkfactors}}
+
+\rev{When the Orioles moved Camden Yards' left-field wall in before 2025, games played with the old wall offered a natural reference. The Athletics moved to Sutter Health Park in West Sacramento that same year. To judge scoring at their new home, we use the Oakland seasons to forecast how the same matchups might have played out in the old park. Both comparisons use forecasts of runs and home runs based on the scheduled matchups. \cite{camden,sutter}}
+
+\rev{A season's worth of games shows how far scoring ended up from its forecast. Early on, a short scoring streak can look like a lasting change. We ask when the scores first give enough evidence to flag a departure. Checking after each home series can give an earlier signal, but repeated checks also create more chances for a false alarm. We compare monitors that start at the opener or restart later with scans that look only at season ends. The rules share the same forecasts and simulated scores, and temporary and persistent shifts let us compare how often and how early each rule detects a change. The likelihood-ratio and restart procedures come from existing sequential methods. \cite{edetectors,savi}}
+
+\newpage
+\section{Observations, hypotheses, and decision criteria}
+\label{sec:setup}
+
+\paragraph{Observations.}
+For each club and outcome (runs or home runs), index its eligible home series by $t$. A series is a set of games against one visiting club at one venue. The observation $Y_t$ is the total count for both clubs in that series, so a three-game series contributes one update. The family contains $m=44$ streams (22 clubs and two outcomes) over at most $H=64$ series per stream. Runs come from final scores and home runs from Baseball Savant batting turns reconciled to the game records. The replay covers 3,551 open-air regular-season games across 2025 and 2026. Venue identifiers distinguish Sutter from Oakland and exclude the Athletics' six 2026 games at Las Vegas Ballpark from the Sacramento stream. \cite{vegas,statcast}
+
+\paragraph{Filtration.}
+In the batch protocol, $\mathcal F_{t-1}$ contains previous series counts, the historical fit, the schedule and planned exposure for series $t$, and the scores at other eligible venues finalized before the day of its opener. It makes the series forecast $\mu_t$ known before the count $Y_t$ is released. At completion we observe $Y_t$ and compute the alarm statistic. The next information set $\mathcal F_t$ adds this count and the next opener's inputs when available. These are stream-specific information sets. A within-series score feed gives more information than this protocol uses.
+
+The replay reconstructs the schedule from completed games. The chronology audit found that every monitored series opened after the preceding series had finished, all games in those series were usable for both outcomes, and every score used in the league adjustment preceded the relevant opener date. Postponements or later changes to game eligibility can still make the realized exposure differ from what was known at the opener. The probability bound assumes predictable exposure, or a batch protocol revealing the exposure before releasing scores in which the stated conditional count law still holds.
+
+\paragraph{Null and alternative.}
+For a given stream, the working null is
+\[
+    Y_t\mid \mathcal F_{t-1} \sim \operatorname{NB}(\mu_t,\phi)
+    \quad\text{at every look},
+    \qquad
+    \operatorname{Var}(Y_t\mid\mathcal F_{t-1})=\mu_t+\phi\mu_t^2.
+\]
+Here $\operatorname{NB}(\mu,\phi)$ is a gamma--Poisson count law with mean $\mu$ and dispersion $\phi$, with the Poisson law as the limit at $\phi=0$. Under the modeled alternative the mean becomes $r\mu_t$ from an unknown series $\nu$ onward, with $r>0$, $r\ne 1$, and the same dispersion. The target is sequential detection of a departure from expected scoring in a venue and outcome stream. \rev{The null specifies the entire conditional count distribution, including its fitted mean and dispersion. An unchanged park can violate it if a roster changes, the weather differs from what the forecast represents, or the forecast drifts. The multiplier $r$ measures a departure from that forecast. The physical cause of the departure is a separate question.}
+
+\paragraph{Decision criteria.}
+Let $T$ be the first eligible crossing for a stream and set $T=\infty$ if it never crosses. \rev{The false-alarm criterion is the probability that any stream satisfying the stated conditional count null crosses during the two-season window. The 5\% target applies to each fixed choice of rule and forecast.} Under a simulated change at $\nu$, the detection probability is $\Pr_\nu(\nu\le T\le n)$, where $n$ is the last series. A pre-change crossing and a missed change both count as failures. \rev{For a common deadline $d$, we also estimate $\Pr_\nu(\nu\le T\le \min(n,\nu+d-1))$ over all simulated trials. The first affected series has $d=1$. For comparison with the original table, we retain median delays among detections. Those medians can reflect differences in which trials each rule detects.}
+
+\section{Forecast and monitoring rules}
+\label{sec:methods}
+
+\subsection{A forecast fixed at the series opener}
+
+We fit separate Poisson log-mean models for runs and home runs, using one row per batting club per game. The predictors are the batting club, opposing pitching club, venue, series opener month, season, and whether the club is batting at home. We sum the two fitted means to get a per-game forecast $\widehat\lambda_g$. For both 2025 and 2026 the fit uses 2022--2024 and carries forward the 2024 season level. The Sutter forecast uses the Oakland venue coefficient with the scheduled clubs and opener month. Thus changing the venue record changes which games we monitor, while Oakland remains the reference for scoring.
+
+The frozen forecast sums $\widehat\lambda_g$ over the games in the series. The prior-league forecast first rescales those means using results from the same season at other clubs' usual venues. Let $\mathcal W_t$ be eligible games at those venues finalized during the 28 calendar days before the opener, $X_g$ their observed counts, and $\mathcal A_t$ the included games in the focal series. Then
+\[
+    \rho_t=\frac{a+\sum_{g\in\mathcal W_t}X_g}
+                 {a+\sum_{g\in\mathcal W_t}\widehat\lambda_g},
+    \qquad
+    \mu_t=\rho_t\sum_{g\in\mathcal A_t}\widehat\lambda_g.
+\]
+The constant $a$ is 20 times the historical average count per game for that outcome. Adding it to both totals keeps the adjustment close to one when few games have finished. The frozen forecast sets $\rho_t=1$. \rev{The adjustment lets recent scoring at other parks inform the focal forecast. It also means a departure at one park can move another park's forecast even if scoring there remains stable.}
+
+We estimate $\phi$ separately by outcome and forecast from earlier one-year-ahead forecasts. For the 2025--2026 replay we pool the 2023 errors (fit through 2022) and 2024 errors (fit through 2023). With $i$ indexing calibration series, we subtract the Poisson variance from the squared forecast errors and match the remaining sum to $\phi\sum_i \mu_i^2$:
+\[
+  \widehat\phi=\max\!\left\{0,\,
+    \frac{\sum_i[(Y_i-\mu_i)^2-\mu_i]}{\sum_i\mu_i^2}\right\}.
+\]
+The prior-league estimates were $0.0526$ for runs and $0.0374$ for home runs. The frozen model gave $0.0578$ and $0.0556$. \rev{A biased mean contributes squared bias to the forecast errors. The dispersion estimate can absorb that bias without correcting the mean. Fitting on earlier data makes $\widehat\phi$ available at the opener. Exact conditional validity still requires the resulting count law to hold for future series.}
+
+\subsection{Accumulating evidence}
+
+Let $f(y;\mu,\phi)$ be the mass under the working model. Each series contributes a likelihood ratio $L_t(r)=f(Y_t;r\mu_t,\phi)/f(Y_t;\mu_t,\phi)$. For $\phi>0$ the log ratio is
+\[
+  \log L_t(r)=Y_t\log r
+      -(Y_t+1/\phi)\log\!\left(\frac{1+\phi r\mu_t}{1+\phi\mu_t}\right).
+\]
+For $\phi=0$ it is $Y_t\log r-(r-1)\mu_t$. We average six alternatives with equal weight, using $r=1.10,1.25,1.50$ and their reciprocals. Each component retains its own product of likelihood ratios. For a candidate start $k$, define
+\[
+   E_{k,t}=\frac{1}{6}\sum_r\prod_{i=k}^{t}L_i(r),
+   \qquad
+   M_t=\sum_{k=1}^{t}E_{k,t}.
+\]
+The pooled rule uses $E_{1,t}$ throughout. The season restart uses $E_{k,t}$ with $k$ set to the first series of the current season. The every-series rule uses $M_t$. This is the mixture Shiryaev--Roberts statistic, computed by updating $R_t(r)=(1+R_{t-1}(r))L_t(r)$ from zero and averaging $R_t(r)$ over $r$. We also inspect $M_t$ at both season ends or only at the end of 2026. These scans compute the same statistic while permitting fewer alarm times. \cite{edetectors}
+
+\subsection{A false-alarm budget for two seasons}
+
+Under the specified conditional null, each $L_t(r)$ has conditional mean one. For fixed $k$, $E_{k,t}$ is a nonnegative martingale started at one, so Ville's inequality bounds the probability it ever crosses $b$ by $1/b$. A union bound over streams and, for season restart, both openers yields the first two cutoffs in Table~\ref{tab:cutoffs}. \cite{savi}
+
+Each new start contributes one unit of expected evidence. Thus $M_t-t$ is a martingale. If $T_b$ is the first crossing of $M_t$ at $b$, bounded stopping gives $\mathbb E_0[M_{T_b\wedge H}]=\mathbb E_0[T_b\wedge H]\le H$. A stream with fewer than $H$ actual looks can be padded with likelihood factors of one for this calculation. Since $M_{T_b\wedge H}\ge b$ on a crossing by $H$, the probability of a crossing is at most $H/b$. The family bound is $mH/b$ by the union bound, and it also applies when only season-end looks are permitted. \rev{The union bound allows dependence between streams. It requires the conditional null to hold within every stream counted as null, including when other parks depart from their forecasts. The budget is for a rule and forecast chosen in advance. Scanning across rules, forecasts, or cutoff types and then reporting the most convincing alarm adds a selection step outside that budget. We treat the replay comparisons as exploratory.}
+
+\begin{table}[htbp]
+\centering
+\caption{Alarm cutoffs for the two-season replay. Analytic cutoffs use the conditional count law and a 5\% familywise error budget. Simulated cutoffs use the prior-league forecast and are rounded here.}
+\label{tab:cutoffs}
+\begin{tabular}{llrr}
+\toprule
+Rule & Allowed looks & Analytic & Simulated \\
+\midrule
+Pooled start & Every series & 880 & 268 \\
+Season restart & Every series & 1,760 & 392 \\
+Every-series restart & Every series & 56,320 & 8,510 \\
+Season-end scan & End of each season & 56,320 & 2,252 \\
+End-only scan & End of 2026 & 56,320 & 1,631 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section{Forecast check and chronological replay}
+\label{sec:replay}
+
+\subsection{Forecasts on an earlier season}
+
+For a check on the 2024 season, we fit the forecast through 2023 and used 2023 forecast errors to estimate dispersion. Among 1,773 games in 576 home series, observed runs were 94.6\% of the frozen forecast and 98.1\% of the prior-league forecast. For home runs the figures were 92.6\% and 98.3\%. \rev{The improvement in the league totals can coexist with large errors at individual parks. The 2024 home-run totals ranged from 74\% to 137\% of the adjusted forecasts across clubs, and eight of 22 fell outside a 10\% band. These discrepancies combine sampling variation, possible scoring changes, and forecast error. The audit gives one observed season with no analytic crossings and no known-null labels. It provides a check on forecast totals and little evidence about conditional calibration or familywise false alarms.}
+
+\subsection[Replay around known venue changes]{\rev{Replay around known venue changes}}
+
+Table~\ref{tab:cases} and Figure~\ref{fig:paths} show the home-run replay under the prior-league forecast and analytic cutoffs. At Camden the pooled monitor crossed after seven home series and the every-series rule after 18. Home runs were 30\% above forecast in 2025 and 8\% above in 2026. \rev{Both season-end inspections stayed below their analytic and simulated cutoffs. As a sensitivity check, we multiplied Camden's series forecasts by 1.01, holding counts, dispersion, and the analytic cutoff fixed. The every-series peak fell from 1.37 to 0.91 times the cutoff, removing the July 30 crossing. The result depends on the forecast and describes which looks flagged this particular score path. The annual excesses alone leave the onset and duration of any underlying departure uncertain.}
+
+At Sutter, home runs were 44\% above the Oakland-based forecast in 2025 and 67\% above in 2026. With the prior-league forecast, the pooled and every-series rules signaled in August and September 2025, respectively. \rev{The scan at both season ends first crossed in September 2026 with the analytic cutoff and September 2025 with the simulated cutoff. Switching to the frozen forecast, which also uses a separately fitted dispersion, moved the every-series home-run alarm to April 2026.} At the analytic cutoffs, Sutter also triggered a runs alarm in 2026, whereas Camden's runs stream never crossed.
+
+Kauffman Stadium illustrates why the alarm date matters when interpreting a known change. The Royals moved the outfield wall in before 2026. The pooled and season-restart rules had already signaled a run deficit in June 2025. In 2026, runs were about 7\% above forecast and home runs were 29\% above, but neither outcome crossed an analytic cutoff that season. An early alarm at a park can reflect a departure that predates the documented change. \cite{kauffman}
+
+\begin{table}[htbp]
+\centering
+\caption{Home-run totals and first crossings under the prior-league forecast with analytic cutoffs. Forecast counts are rounded. A dash indicates no crossing at either season end.}
+\label{tab:cases}
+\small
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+ & \multicolumn{2}{c}{Observed / forecast} &
+ \multicolumn{3}{c}{First crossing} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Venue & 2025 & 2026 & Pooled & Every series & Season ends \\
+\midrule
+Camden Yards & 228 / 176 & 188 / 174 & May 15, 2025 & Jul 30, 2025 & --- \\
+Sutter Health Park & 230 / 160 & 238 / 143 & Aug 17, 2025 & Sep 14, 2025 & Sep 27, 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!b]
+  \centering
+  \includegraphics[width=\linewidth]{ballpark_home_run_paths.pdf}
+  \caption{The every-series home-run statistic divided by its analytic cutoff, on a base-10 log scale. Zero is the alarm boundary. Open circles mark the two season-end looks and filled circles mark the first sequential crossing. The vertical dashed line separates seasons. The panels use different vertical scales.}
+  \label{fig:paths}
+\end{figure}
+
+\paragraph{What might explain the departures?}
+Visiting right-handed hitters at Camden went from 24.8 to 32.8 home runs per 1,000 completed batting turns from 2022--2024 to 2025. Their rate in Baltimore's open-air road games fell from 35.5 to 29.4. The home increase relative to the road change, $(32.8/24.8)/(29.4/35.5)$, is 1.60, with an exploratory series-bootstrap interval of 0.99--2.65. We resampled whole series within each period and location. \rev{Using 2024 alone as the reference gives 1.38 (interval 0.74--2.67). The same comparison from 2023 to 2024, before the wall moved, gives 1.47 (0.79--2.77). Returning right-handed Orioles hitters had nearly identical home rates in 2024 and 2025. These are descriptive subgroup comparisons with no multiplicity adjustment. The year-to-year variation before the renovation weakens the case for attributing the observed contrast to the wall.}
+
+\begin{samepage}
+Combined home runs per game rose from 1.93 in Oakland in 2022--2024 to 2.84 at Sutter in 2025 and 3.17 in 2026. In the corresponding open-air road games the rates were 2.63, 2.67, and 1.83. The 2025 home increase relative to the road change was 1.45, with a series-bootstrap interval of \mbox{1.09--1.92}. Visiting hitters accounted for the larger share of the 2025 home increase. \rev{Interpreting this ratio as a relocation effect would require the home rate to have followed the same proportional trend as the road rate absent the move. The bootstrap interval describes uncertainty under within-cell series resampling. It cannot account for changing schedules, rosters, or weather.}
+\par\end{samepage}
+
+\section{Simulation comparison}
+
+\subsection{Matching simulated familywise error}
+
+The analytic bounds can be conservative by different amounts across methods. For a fairer power comparison, we held the prior-league forecasts and dispersions at their replay values and simulated 5,000 complete two-season families from the working null. For each replicate and rule we saved the maximum over the 44 streams and the permitted looks. The simulated cutoff was set just above the 4,751st smallest maximum. We evaluated those cutoffs on an independent set of 5,000 simulated families. Analytic and simulated cutoffs appear in Table~\ref{tab:cutoffs}. Under the working null the analytic false-alarm rates ranged from 0.04\% to 1.40\%. Simulated cutoffs narrowed that range to 4.70\%--5.50\% (Table~\ref{tab:size}). For example, the every-series rule gave 5.00\% with a 95\% Wilson interval of 4.43\%--5.64\%. These intervals describe Monte Carlo variation for the fitted cutoffs. The calibration is specific to this simulated family and forecast. \cite{wilson}
+
+\rev{In this calibration, the prior-league forecasts stay fixed at their observed values. Simulated past scores never feed into later forecasts. Comparable familywise rates also leave open how often each method alarms at any particular park or for either outcome.}
+
+\begin{table}[htbp]
+\centering
+\caption{Familywise false alarms (\%) out of 5,000 independent evaluation replicates per scenario. Each cell shows the analytic cutoff result followed by the simulated cutoff result. Stress tests use the same cutoffs as the working-null experiment.}
+\label{tab:size}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Rule & Working null & Extra dispersion & Shared shocks \\
+\midrule
+Pooled start & 1.40 / 5.50 & 7.46 / 19.08 & 5.74 / 14.08 \\
+Season restart & 0.98 / 4.70 & 5.62 / 19.90 & 4.38 / 14.88 \\
+Every-series restart & 0.50 / 5.00 & 5.56 / 24.22 & 4.02 / 16.58 \\
+Season-end scan & 0.08 / 4.82 & 1.16 / 18.32 & 0.84 / 14.26 \\
+End-only scan & 0.04 / 4.76 & 0.74 / 16.92 & 0.54 / 12.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Onset and delay under persistent shifts}
+
+We imposed a persistent 20\% increase in expected runs on the Kauffman Stadium schedule, with 5,000 new simulations per onset. Means before onset were unchanged. Within each replicate all five rules saw the same counts. Table~\ref{tab:power} reports detection and delay using the simulated cutoffs. The end-only scan is an informative comparator because it can spend its whole simulated error budget on one look, while still allowing the candidate change to start at any series.
+
+\begin{table}[htbp]
+\centering
+\caption{A persistent 20\% increase in runs on the Kauffman schedule using matched simulated cutoffs. Cells show detection probability (\%) and median delay in series among detections. The replay has 52 series and onset is included in the delay count.}
+\label{tab:power}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{3}{c}{Onset of simulated increase} \\
+\cmidrule(l){2-4}
+Rule & 2025 opener & 2025 series 13 & 2026 opener \\
+\midrule
+Pooled start & 78.3 / 28 & 39.8 / 29 & 6.3 / 21 \\
+Season restart & 54.5 / 24 & 34.0 / 32 & 32.6 / 18 \\
+Every-series restart & 74.2 / 33 & 60.8 / 26 & 30.8 / 19 \\
+Season-end scan & 78.2 / 52 & 65.7 / 40 & 36.6 / 26 \\
+End-only scan & 79.8 / 52 & 68.4 / 40 & 40.5 / 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among sequential rules, the pooled rule detected most often for a 2025 opening shift. When the change began at the thirteenth series, restarting every series improved detection relative to pooled start by 20.9 percentage points (paired 95\% Monte Carlo interval 19.7--22.1). At the 2026 opener the season restart detected 32.6\%, compared with 6.3\% for pooled start. The ranking of pooled and every-series starts for the two 2025 timings also held at the analytic cutoffs. With the same 20\% midseason increase in home runs, every-series restart detected 16.6\% and the end-only scan 23.5\%. Because home runs are rarer, the same proportional shift adds fewer events to the expected count.
+
+For all three persistent run shifts, the end-only scan detected more often by the last series. \rev{In the midseason example, the end-only scan's delay of 40 series is fixed by its inspection schedule. The 26-series median for the every-series rule describes only the trials that it detected. A comparison at the same deadline includes every trial, including those that never triggered an alarm.}
+
+\subsection[Detection by a common deadline]{\rev{Detection by a common deadline}}
+
+\rev{We ran a fresh 5,000 trials per scenario at the simulated cutoffs. The first scenario repeats the persistent 20\% run increase beginning at Kauffman's thirteenth 2025 home series. The second raises Camden's expected home runs by 30\% for the 26 home series in 2025 and returns them to forecast at the start of 2026. In both cases the forecasts stay fixed at their replay values, and all rules see the same simulated counts in each trial. Figure~\ref{fig:deadlines} includes misses and pre-onset alarms in the denominator.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{review_detection_deadlines.pdf}
+  \caption{\rev{Probability of detection by a common deadline for a persistent run increase at Kauffman and a temporary home-run increase at Camden. Each scenario uses 5,000 trials and the original simulated cutoffs. The vertical line marks Camden's return to baseline.}}
+  \label{fig:deadlines}
+\end{figure}
+
+\rev{In the persistent scenario, by the twentieth affected series the every-series rule had detected 17.1\% of trials and the pooled start had detected 8.1\%. The end-only scan had yet to look. In the temporary scenario, the every-series rule detected 12.1\% by series 20, before either season-end look. By the end of 2025 it had detected 26.5\%, the pooled start 38.0\%, and the scan at both season ends 32.0\%. By the end of 2026 the two-season end-only scan had detected 8.7\%.}
+
+\subsection{What happens when the count model is wrong?}
+
+The first stress test increased the true dispersion by 50\% while retaining the working dispersion in the monitor. The second shared gamma shocks across series completed in the same 14-day block. The shared-shock construction preserves the marginal negative-binomial distributions. Once series share an unobserved rate shock, however, earlier scores in the same block can change the conditional distribution of later scores. Table~\ref{tab:size} shows that under extra dispersion the every-series rule's false-alarm rate rose from 5.00\% to 24.22\% at the simulated cutoff. Under shared shocks it rose to 16.58\%. Analytic cutoffs also exceeded 5\% for some rules under these departures.
+
+Both simulations keep the historical forecasts fixed. Even under the working null they generate runs and home runs as independent streams, although home runs contribute to runs in real games. In 2024, the series-level relative forecast errors for the two outcomes had correlation 0.58. \rev{The simulation estimates false-alarm rates in specified count models. The actual probability of a false alarm across major-league parks remains unknown.}
+
+\subsection[Calibration with the rolling forecast regenerated]{\rev{Calibration with the rolling forecast regenerated}}
+
+\rev{We ran a second calibration check for every-series restart, rebuilding the 28-day league adjustment from simulated game scores. For each outcome we started from the frozen game means and drew one gamma rate multiplier per series, shared by its games. Conditional on the multiplier, the game counts were independent Poisson. The series totals therefore have the working negative-binomial law around the frozen means in an unchanged park. The rolling forecast uses only simulated games from the original opener windows. On the observed scores, the reconstructed windows recovered the saved forecasts. Runs and home runs are still generated independently.}
+
+\rev{We simulated 5,000 families with no shifts and 5,000 with a persistent 30\% increase in runs at Kauffman from its thirteenth 2025 home series. In the second scenario Kauffman runs were excluded from the crossing outcome but remained in the data used to update other forecasts. Within each scenario the fixed and rolling versions saw the same counts and used the same dispersion and cutoffs. We reused the simulated cutoff from the fixed-forecast experiment to check whether its calibration carried over.}
+
+\begin{table}[htbp]
+\centering
+\caption{\rev{Percentage of 5,000 simulated families with an every-series crossing in at least one unchanged stream. The shifted Kauffman runs stream is excluded in the second scenario. The simulated cutoff is the one reported in Table~\ref{tab:cutoffs}.}}
+\label{tab:rolling}
+\begingroup\color{revisionblue}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Scenario & Forecast & Analytic cutoff & Simulated cutoff \\
+\midrule
+All streams unchanged & Fixed & 0.48\% & 5.08\% \\
+                      & Rolling & 0.82\% & 6.56\% \\
+Kauffman runs shift   & Fixed & 0.66\% & 5.04\% \\
+                      & Rolling & 1.10\% & 7.84\% \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{samepage}
+\rev{At the simulated cutoff, the rolling version crossed in 6.56\% of unchanged families (95\% Wilson interval 5.91--7.28\%). With the Kauffman shift, it crossed in at least one unchanged stream in 7.84\% of families (7.13--8.62\%). At the analytic cutoff, the observed rates stayed below 5\% in both scenarios. The original simulated cutoff can lose calibration when the rolling forecast varies around a fixed data-generating baseline. This experiment leaves open how the monitor would perform with changes in league scoring or dependence between runs and home runs.}
+\par\end{samepage}
+
+\section{Discussion}
+
+\rev{The simulations show that the best rule depends on the onset, the duration of the departure, and when an alert would still be useful. A prospective evaluation would need a rule and forecast specified in advance, and enough data to assess calibration across parks. In this replay the forecasts omit actual pitchers, lineups, and weather, and allowing the league forecast to update changes the simulated error rate. We interpret the reported alarm dates as retrospective departures from the fitted forecast. The scoring effect of the wall or relocation remains uncertain.}
+
+\begin{thebibliography}{9}
+\bibitem{parkfactors}
+Baseball Savant. \emph{Statcast Park Factors}.
+\href{https://baseballsavant.mlb.com/leaderboard/statcast-park-factors}{Leaderboard and methodology}.
+
+\bibitem{camden}
+Baltimore Orioles. \emph{Orioles announce new features at Oriole Park for the 2025 season}. 2025.
+\href{https://www.mlb.com/amp/press-release/press-release-orioles-announce-new-features-at-oriole-park-for-the-2025-season.html}{MLB press release}.
+
+\bibitem{sutter}
+MLB. \emph{Sacramento-bound: A's set for debut at new-look Sutter Health Park}. 2025.
+\href{https://www.mlb.com/athletics/news/a-s-ready-for-home-opener-at-sutter-health-park}{MLB.com}.
+
+\bibitem{edetectors}
+J. Shin, A. Ramdas, and A. Rinaldo.
+E-detectors: A nonparametric framework for sequential change detection.
+\emph{New England Journal of Statistics in Data Science}, 2(2):229--260, 2024.
+\href{https://nejsds.nestat.org/journal/NEJSDS/article/59/file/pdf}{Journal article}.
+
+\bibitem{savi}
+A. Ramdas, P. Gr\"unwald, V. Vovk, and G. Shafer.
+Game-theoretic statistics and safe anytime-valid inference.
+\emph{Statistical Science}, 38(4):576--601, 2023.
+\href{https://arxiv.org/abs/2210.01948}{Preprint}.
+
+\bibitem{vegas}
+MLB. \emph{A's get preview of new home with 6-game Las Vegas Series}. 2026.
+\href{https://www.mlb.com/news/athletics-las-vegas-series-june-2026}{MLB.com}.
+
+\bibitem{statcast}
+Baseball Savant. \emph{Statcast Search}.
+\href{https://baseballsavant.mlb.com/statcast_search}{Data portal}.
+
+\bibitem{kauffman}
+Kansas City Royals. \emph{Royals announce new dimensions for Kauffman Stadium}. 2026.
+\href{https://www.mlb.com/royals/press-release/royals-announce-new-dimensions-for-kauffman-stadium}{MLB press release}.
+
+\bibitem{wilson}
+E. B. Wilson.
+Probable inference, the law of succession, and statistical inference.
+\emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+\href{https://doi.org/10.1080/01621459.1927.10502953}{Journal article}.
+\end{thebibliography}
+
+\end{document}

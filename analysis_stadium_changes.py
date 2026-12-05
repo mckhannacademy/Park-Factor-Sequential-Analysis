@@ -73,20 +73,26 @@ def fit_reference(series):
     return references, dispersion
 
 
-def log_factors(count, mean, dispersion):
-    """Log likelihood ratios with fixed rate alternatives and frozen dispersion."""
+def log_factors(count, mean, dispersion, *, forecast_tolerance=0.):
+    """Use the null band edge in the direction of each rate alternative."""
     count = np.asarray(count)[..., None]
     mean = np.asarray(mean)[..., None]
     ratios = RATE_RATIOS
+    if not 0 <= forecast_tolerance < np.min(np.abs(ratios - 1)):
+        raise ValueError("The forecast tolerance must leave every alternative outside the null band")
+    null_ratios = np.where(ratios > 1, 1 + forecast_tolerance, 1 - forecast_tolerance)
+    log_rate_ratio = np.log(ratios / null_ratios)
+    change = ratios - null_ratios
     if dispersion == 0:
-        return count * np.log(ratios) - mean * (ratios - 1)
-    log_denominator_ratio = np.log1p(dispersion * mean * (ratios - 1) / (1 + dispersion * mean))
-    return count * np.log(ratios) - (count + 1 / dispersion) * log_denominator_ratio
+        return count * log_rate_ratio - mean * change
+    scaled_mean = dispersion * mean
+    log_denominator_ratio = np.log1p(scaled_mean * change / (1 + scaled_mean * null_ratios))
+    return count * log_rate_ratio - (count + 1 / dispersion) * log_denominator_ratio
 
 
-def detector_paths(count, mean, dispersion):
+def detector_paths(count, mean, dispersion, *, forecast_tolerance=0.):
     """Return log e-SR and fixed-start log e-process along the last input axis."""
-    increments = log_factors(count, mean, dispersion)
+    increments = log_factors(count, mean, dispersion, forecast_tolerance=forecast_tolerance)
     fixed_start = np.cumsum(increments, axis=-2)
     log_sr = np.full_like(increments[..., 0, :], -np.inf, dtype=float)
     sr = np.empty_like(increments)

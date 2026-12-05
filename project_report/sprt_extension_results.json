@@ -1,0 +1,713 @@
+{
+  "open_air_outcome_comparison": [
+    {
+      "team": "ATH",
+      "runs_paired_factor": 113.37579617834395,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 108.82352941176471,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "ATL",
+      "runs_paired_factor": 97.16814159292035,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 101.3986013986014,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "BAL",
+      "runs_paired_factor": 115.85127201565558,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 138.75968992248062,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "BOS",
+      "runs_paired_factor": 98.2078853046595,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 81.94444444444444,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "CHC",
+      "runs_paired_factor": 99.44954128440367,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 88.82352941176471,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "CHW",
+      "runs_paired_factor": 97.52475247524752,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 101.32450331125828,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "CIN",
+      "runs_paired_factor": 101.25448028673836,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 108.02919708029196,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "CLE",
+      "runs_paired_factor": 103.82409177820267,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 98.56115107913669,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "COL",
+      "runs_paired_factor": 146.09053497942386,
+      "runs_sprt_reject": true,
+      "runs_fixed_reject": true,
+      "hr_paired_factor": 108.10810810810811,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "DET",
+      "runs_paired_factor": 101.23239436619718,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 117.3913043478261,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "KCR",
+      "runs_paired_factor": 85.11904761904762,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 73.13432835820896,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "LAA",
+      "runs_paired_factor": 97.5609756097561,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 91.01796407185628,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "LAD",
+      "runs_paired_factor": 117.89667896678966,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 164.16666666666666,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": true
+    },
+    {
+      "team": "MIN",
+      "runs_paired_factor": 103.29067641681901,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 82.6086956521739,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "NYM",
+      "runs_paired_factor": 91.89189189189189,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 103.42465753424658,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "NYY",
+      "runs_paired_factor": 94.0,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 103.6144578313253,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "PHI",
+      "runs_paired_factor": 114.4,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 119.53125,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "PIT",
+      "runs_paired_factor": 103.53430353430353,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 73.55371900826447,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "SDP",
+      "runs_paired_factor": 90.48543689320388,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 86.4,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "SFG",
+      "runs_paired_factor": 84.1354723707665,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 77.51937984496124,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "STL",
+      "runs_paired_factor": 88.68243243243244,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 76.71232876712328,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    },
+    {
+      "team": "WSN",
+      "runs_paired_factor": 103.92156862745098,
+      "runs_sprt_reject": false,
+      "runs_fixed_reject": false,
+      "hr_paired_factor": 82.78145695364239,
+      "hr_sprt_reject": false,
+      "hr_fixed_reject": false
+    }
+  ],
+  "open_air_horizon_comparison": [
+    {
+      "team": "ATL",
+      "pooled_pairs": 185,
+      "pooled_pf": 99.56331877729258,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-06-09",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "BAL",
+      "pooled_pairs": 169,
+      "pooled_pf": 101.91204588910134,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-05-25",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "BOS",
+      "pooled_pairs": 171,
+      "pooled_pf": 99.41747572815534,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-05-27",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "CHC",
+      "pooled_pairs": 180,
+      "pooled_pf": 90.2495647127104,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-05-12",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "CHW",
+      "pooled_pairs": 180,
+      "pooled_pf": 93.46082665021592,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2025-05-05",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "CIN",
+      "pooled_pairs": 176,
+      "pooled_pf": 99.93535875888817,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-06-05",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "CLE",
+      "pooled_pairs": 185,
+      "pooled_pf": 105.64409030544489,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-05-28",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "COL",
+      "pooled_pairs": 185,
+      "pooled_pf": 122.71924661565627,
+      "pooled_first": "2025-04-19",
+      "pooled_first_pair": 70.0,
+      "pooled_both_lower": false,
+      "pooled_both_lower_date": null,
+      "reset_first_2024": null,
+      "reset_first_2025": "2025-05-28",
+      "reset_first_2026": null
+    },
+    {
+      "team": "DET",
+      "pooled_pairs": 189,
+      "pooled_pf": 100.98219766728054,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-06-01",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "KCR",
+      "pooled_pairs": 189,
+      "pooled_pf": 105.6890012642225,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2025-07-21",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "LAA",
+      "pooled_pairs": 152,
+      "pooled_pf": 97.43223965763195,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-08-20",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "LAD",
+      "pooled_pairs": 182,
+      "pooled_pf": 102.3086269744836,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-06-18",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "MIN",
+      "pooled_pairs": 182,
+      "pooled_pf": 100.8495145631068,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-07-31",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "NYM",
+      "pooled_pairs": 178,
+      "pooled_pf": 94.5541591861161,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-09-15",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "NYY",
+      "pooled_pairs": 166,
+      "pooled_pf": 102.33998623537508,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-06-12",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "PHI",
+      "pooled_pairs": 181,
+      "pooled_pf": 113.00919842312746,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2025-04-08",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "PIT",
+      "pooled_pairs": 183,
+      "pooled_pf": 109.31174089068826,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-05-19",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "SDP",
+      "pooled_pairs": 180,
+      "pooled_pf": 94.67265725288831,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2025-04-07",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "SFG",
+      "pooled_pairs": 180,
+      "pooled_pf": 88.48484848484848,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-08-06",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "STL",
+      "pooled_pairs": 187,
+      "pooled_pf": 90.39772727272727,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-07-07",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    },
+    {
+      "team": "WSN",
+      "pooled_pairs": 185,
+      "pooled_pf": 106.39769452449568,
+      "pooled_first": null,
+      "pooled_first_pair": null,
+      "pooled_both_lower": true,
+      "pooled_both_lower_date": "2024-05-12",
+      "reset_first_2024": null,
+      "reset_first_2025": null,
+      "reset_first_2026": null
+    }
+  ],
+  "simulations": {
+    "seed": 2026120213,
+    "family_replicates": 5000,
+    "power_replicates": 20000,
+    "gamma_variance": 0.125,
+    "away_game_mean": 9.0,
+    "family_false_alarms": {
+      "Poisson": {
+        "sprt": {
+          "rate": 0.0184,
+          "low": 0.01502773389063461,
+          "high": 0.022511716622844416
+        },
+        "upper_only": {
+          "rate": 0.0188,
+          "low": 0.015388157833120274,
+          "high": 0.022950678518802704
+        },
+        "end_only": {
+          "rate": 0.0426,
+          "low": 0.03734452469569485,
+          "high": 0.04855776904364341
+        }
+      },
+      "Shared gamma": {
+        "sprt": {
+          "rate": 0.019,
+          "low": 0.01556853405777507,
+          "high": 0.023169995213369883
+        },
+        "upper_only": {
+          "rate": 0.0196,
+          "low": 0.016110299881331582,
+          "high": 0.0238273081474793
+        },
+        "end_only": {
+          "rate": 0.0432,
+          "low": 0.03790666385366587,
+          "high": 0.04919470864333832
+        }
+      },
+      "Independent gamma": {
+        "sprt": {
+          "rate": 0.5558,
+          "low": 0.5419899194481599,
+          "high": 0.5695244050147716
+        },
+        "upper_only": {
+          "rate": 0.6204,
+          "low": 0.6068611825696772,
+          "high": 0.6337539548019528
+        },
+        "end_only": {
+          "rate": 0.5992,
+          "low": 0.5855453091588676,
+          "high": 0.612702378775233
+        }
+      }
+    },
+    "power": [
+      {
+        "rate_ratio": 0.8333333333333334,
+        "sprt_correct": {
+          "rate": 0.3693,
+          "low": 0.36263711062692977,
+          "high": 0.37601308759813595
+        },
+        "sprt_wrong": {
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.00019203605610462553
+        },
+        "sprt_both_lower": {
+          "rate": 0.1549,
+          "low": 0.14995198585426434,
+          "high": 0.15998055743165907
+        },
+        "sprt_unresolved": {
+          "rate": 0.4758,
+          "low": 0.46888391236740484,
+          "high": 0.4827253821777106
+        },
+        "sprt_by_pair_40": {
+          "rate": 0.03975,
+          "low": 0.03712954423484117,
+          "high": 0.04254722495480314
+        },
+        "sprt_mean_pairs_to_stop_or_end": 64.9203,
+        "upper_only": {
+          "rate": 0.38115,
+          "low": 0.37444252158167335,
+          "high": 0.38790312538886274
+        },
+        "end_only": {
+          "rate": 0.55885,
+          "low": 0.5519579967551753,
+          "high": 0.5657194006010211
+        }
+      },
+      {
+        "rate_ratio": 1.05,
+        "sprt_correct": {
+          "rate": 0.00465,
+          "low": 0.003797568128920889,
+          "high": 0.005692681991861962
+        },
+        "sprt_wrong": {
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.00019203605610462553
+        },
+        "sprt_both_lower": {
+          "rate": 0.82445,
+          "low": 0.8191153431498777,
+          "high": 0.829660044653316
+        },
+        "sprt_unresolved": {
+          "rate": 0.1709,
+          "low": 0.16574647638736673,
+          "high": 0.17617992174476133
+        },
+        "sprt_by_pair_40": {
+          "rate": 0.0003,
+          "low": 0.0001374997137187844,
+          "high": 0.0006544211207521783
+        },
+        "sprt_mean_pairs_to_stop_or_end": 41.72765,
+        "upper_only": {
+          "rate": 0.0048,
+          "low": 0.003932603732268498,
+          "high": 0.005857588777697522
+        },
+        "end_only": {
+          "rate": 0.0129,
+          "low": 0.011426997345725403,
+          "high": 0.014560084180131725
+        }
+      },
+      {
+        "rate_ratio": 1.1,
+        "sprt_correct": {
+          "rate": 0.0443,
+          "low": 0.041534795178762345,
+          "high": 0.04724022648277141
+        },
+        "sprt_wrong": {
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.00019203605610462553
+        },
+        "sprt_both_lower": {
+          "rate": 0.5784,
+          "low": 0.5715417813942096,
+          "high": 0.5852281073521932
+        },
+        "sprt_unresolved": {
+          "rate": 0.3773,
+          "low": 0.37060653887610506,
+          "high": 0.3840405867720631
+        },
+        "sprt_by_pair_40": {
+          "rate": 0.00465,
+          "low": 0.003797568128920889,
+          "high": 0.005692681991861962
+        },
+        "sprt_mean_pairs_to_stop_or_end": 52.1176,
+        "upper_only": {
+          "rate": 0.0467,
+          "low": 0.043861840208422015,
+          "high": 0.049712259680042434
+        },
+        "end_only": {
+          "rate": 0.0959,
+          "low": 0.09189640578207929,
+          "high": 0.10005879775846448
+        }
+      },
+      {
+        "rate_ratio": 1.2,
+        "sprt_correct": {
+          "rate": 0.50185,
+          "low": 0.4949208384213137,
+          "high": 0.5087784510452787
+        },
+        "sprt_wrong": {
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.00019203605610462553
+        },
+        "sprt_both_lower": {
+          "rate": 0.15025,
+          "low": 0.14536512436989102,
+          "high": 0.15526920485135415
+        },
+        "sprt_unresolved": {
+          "rate": 0.3479,
+          "low": 0.341328661258603,
+          "high": 0.35452975610966403
+        },
+        "sprt_by_pair_40": {
+          "rate": 0.08625,
+          "low": 0.08243832979822081,
+          "high": 0.09022058003820575
+        },
+        "sprt_mean_pairs_to_stop_or_end": 60.04705,
+        "upper_only": {
+          "rate": 0.5254,
+          "low": 0.5184752130480424,
+          "high": 0.5323150315203075
+        },
+        "end_only": {
+          "rate": 0.68395,
+          "low": 0.6774716770509858,
+          "high": 0.6903576728839732
+        }
+      },
+      {
+        "rate_ratio": 1.3,
+        "sprt_correct": {
+          "rate": 0.93915,
+          "low": 0.9357518403062948,
+          "high": 0.9423794944256285
+        },
+        "sprt_wrong": {
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.00019203605610462553
+        },
+        "sprt_both_lower": {
+          "rate": 0.0291,
+          "low": 0.026859376642387117,
+          "high": 0.03152148291525221
+        },
+        "sprt_unresolved": {
+          "rate": 0.03175,
+          "low": 0.029408533172566843,
+          "high": 0.034271308593975126
+        },
+        "sprt_by_pair_40": {
+          "rate": 0.434,
+          "low": 0.4271444383903338,
+          "high": 0.44088091036907207
+        },
+        "sprt_mean_pairs_to_stop_or_end": 44.01335,
+        "upper_only": {
+          "rate": 0.9617,
+          "low": 0.9589502946168204,
+          "high": 0.9642723792889726
+        },
+        "end_only": {
+          "rate": 0.98675,
+          "low": 0.9850692329299242,
+          "high": 0.9882438199694579
+        }
+      }
+    ]
+  }
+}

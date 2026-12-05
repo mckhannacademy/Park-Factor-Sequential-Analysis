@@ -1,0 +1,401 @@
+{
+  "seed": 2026120217,
+  "split_replicates_per_club": 20000,
+  "calibration_and_evaluation_families_each": 20000,
+  "power_replicates_per_ratio": 20000,
+  "observed_split_diagnostic": [
+    {
+      "team": "ARI",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5025380710659898,
+      "pearson_dispersion": 2.227350683830937,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "ATH",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5245161290322581,
+      "pearson_dispersion": 2.006673337787421,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "ATL",
+      "nonempty_pairs": 80,
+      "fitted_home_share": 0.4961990324809952,
+      "pearson_dispersion": 2.4167045923287205,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "BAL",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5139931740614334,
+      "pearson_dispersion": 2.3548133851664867,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "BOS",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.49794801641586867,
+      "pearson_dispersion": 2.174908229773439,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "CHC",
+      "nonempty_pairs": 79,
+      "fitted_home_share": 0.49435825105782794,
+      "pearson_dispersion": 2.5103838130583624,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "CHW",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.4953203743700504,
+      "pearson_dispersion": 1.7740320716084337,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "CIN",
+      "nonempty_pairs": 80,
+      "fitted_home_share": 0.5018050541516246,
+      "pearson_dispersion": 2.2017046443194705,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "CLE",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5,
+      "pearson_dispersion": 1.470437122426728,
+      "conditional_p": 0.0023998800059997,
+      "conditional_bonferroni_p": 0.071996400179991
+    },
+    {
+      "team": "COL",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5865265760197775,
+      "pearson_dispersion": 1.9053291387592748,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "DET",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5189786059351277,
+      "pearson_dispersion": 2.2766467284545855,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "HOU",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.4929681717246484,
+      "pearson_dispersion": 1.9964286985354431,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "KCR",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.47282608695652173,
+      "pearson_dispersion": 1.8411703861976787,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "LAA",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5072847682119205,
+      "pearson_dispersion": 2.6014221463435865,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "LAD",
+      "nonempty_pairs": 79,
+      "fitted_home_share": 0.530446549391069,
+      "pearson_dispersion": 2.3440416839463754,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "MIA",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.46051758460517583,
+      "pearson_dispersion": 2.183946249089822,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "MIL",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.47708333333333336,
+      "pearson_dispersion": 2.187366178771561,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "MIN",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5292901447277739,
+      "pearson_dispersion": 1.4954955086926192,
+      "conditional_p": 0.0019499025048747563,
+      "conditional_bonferroni_p": 0.05849707514624269
+    },
+    {
+      "team": "NYM",
+      "nonempty_pairs": 80,
+      "fitted_home_share": 0.49829584185412407,
+      "pearson_dispersion": 1.938222911999983,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "NYY",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.47783572359843546,
+      "pearson_dispersion": 2.069040021861726,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "PHI",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5357643758765779,
+      "pearson_dispersion": 2.695407413133625,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "PIT",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.498371335504886,
+      "pearson_dispersion": 2.286183652344024,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "SDP",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.48299319727891155,
+      "pearson_dispersion": 2.010795838191817,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "SEA",
+      "nonempty_pairs": 80,
+      "fitted_home_share": 0.45045045045045046,
+      "pearson_dispersion": 2.4934801592469227,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "SFG",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.4924406047516199,
+      "pearson_dispersion": 2.0440527463956464,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "STL",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.4767844767844768,
+      "pearson_dispersion": 2.0038863118845573,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "TBR",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5082319255547602,
+      "pearson_dispersion": 2.4079247728611786,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "TEX",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.44763382467028706,
+      "pearson_dispersion": 1.8773962664856398,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "TOR",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.5055957867017775,
+      "pearson_dispersion": 2.396833291573263,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    },
+    {
+      "team": "WSN",
+      "nonempty_pairs": 81,
+      "fitted_home_share": 0.4987389659520807,
+      "pearson_dispersion": 2.8057507538722524,
+      "conditional_p": 4.999750012499375e-05,
+      "conditional_bonferroni_p": 0.0014999250037498126
+    }
+  ],
+  "matched_poisson_comparison": {
+    "cutoffs": {
+      "sprt_likelihood_ratio": 503.2292591141123,
+      "upper_only_likelihood_ratio": 524.1529591370069,
+      "end_only_p": 0.0018028335521629978
+    },
+    "holdout_family_rates": {
+      "sprt": {
+        "rate": 0.0512,
+        "low": 0.0482306558667838,
+        "high": 0.05434171569717571
+      },
+      "upper_only": {
+        "rate": 0.0511,
+        "low": 0.04813349679507236,
+        "high": 0.054238913176098365
+      },
+      "end_only": {
+        "rate": 0.0468,
+        "low": 0.04395884756261539,
+        "high": 0.049815213918637836
+      }
+    },
+    "power": [
+      {
+        "rate_ratio": 1.1,
+        "power": {
+          "sprt": {
+            "rate": 0.0795,
+            "low": 0.07583112833698404,
+            "high": 0.08333037398619995
+          },
+          "upper_only": {
+            "rate": 0.08225,
+            "low": 0.07852203905525647,
+            "high": 0.08613840706961896
+          },
+          "end_only": {
+            "rate": 0.0995,
+            "low": 0.09542813979920595,
+            "high": 0.10372568108173386
+          }
+        },
+        "paired_end_only_minus_sprt": {
+          "estimate": 0.02,
+          "low": 0.017059926497243635,
+          "high": 0.022940073502756366
+        }
+      },
+      {
+        "rate_ratio": 1.2,
+        "power": {
+          "sprt": {
+            "rate": 0.5907,
+            "low": 0.5838686602061315,
+            "high": 0.597496504453291
+          },
+          "upper_only": {
+            "rate": 0.62145,
+            "low": 0.6147052929538176,
+            "high": 0.6281480614881544
+          },
+          "end_only": {
+            "rate": 0.6923,
+            "low": 0.6858670554616156,
+            "high": 0.6986590874712065
+          }
+        },
+        "paired_end_only_minus_sprt": {
+          "estimate": 0.1016,
+          "low": 0.0966885724294011,
+          "high": 0.1065114275705989
+        }
+      },
+      {
+        "rate_ratio": 1.3,
+        "power": {
+          "sprt": {
+            "rate": 0.952,
+            "low": 0.9489496184381266,
+            "high": 0.9548767809671547
+          },
+          "upper_only": {
+            "rate": 0.97605,
+            "low": 0.9738378576390889,
+            "high": 0.9780793048318939
+          },
+          "end_only": {
+            "rate": 0.9868,
+            "low": 0.9851221700809543,
+            "high": 0.9882908636148222
+          }
+        },
+        "paired_end_only_minus_sprt": {
+          "estimate": 0.0348,
+          "low": 0.032145274436935004,
+          "high": 0.03745472556306499
+        }
+      }
+    ]
+  },
+  "player_adjusted_benchmark": [
+    {
+      "team": "NYM",
+      "venue": "Citi Field",
+      "raw_opponent_runs_factor": 85.57453416149067,
+      "player_adjusted_factor": 88.31507659441435,
+      "adjusted_ci_low": 63.75393303696863,
+      "adjusted_ci_high": 122.33837792179175,
+      "home_games": 80,
+      "road_games": 66
+    },
+    {
+      "team": "COL",
+      "venue": "Coors Field",
+      "raw_opponent_runs_factor": 131.38520783780723,
+      "player_adjusted_factor": 122.17633735901042,
+      "adjusted_ci_low": 93.3489974744411,
+      "adjusted_ci_high": 159.90592094521142,
+      "home_games": 81,
+      "road_games": 60
+    },
+    {
+      "team": "SDP",
+      "venue": "Petco Park",
+      "raw_opponent_runs_factor": 80.83480305702528,
+      "player_adjusted_factor": 84.71915455116388,
+      "adjusted_ci_low": 63.22177257633501,
+      "adjusted_ci_high": 113.52631942101846,
+      "home_games": 81,
+      "road_games": 60
+    },
+    {
+      "team": "BOS",
+      "venue": "Fenway Park",
+      "raw_opponent_runs_factor": 95.119825708061,
+      "player_adjusted_factor": 96.64462065797028,
+      "adjusted_ci_low": 67.4114527047224,
+      "adjusted_ci_high": 138.55483493339202,
+      "home_games": 81,
+      "road_games": 59
+    },
+    {
+      "team": "CHW",
+      "venue": "Guaranteed Rate Field",
+      "raw_opponent_runs_factor": 96.8616591669551,
+      "player_adjusted_factor": 97.14102746288206,
+      "adjusted_ci_low": 77.03399020280808,
+      "adjusted_ci_high": 122.49630574375243,
+      "home_games": 81,
+      "road_games": 69
+    }
+  ]
+}
