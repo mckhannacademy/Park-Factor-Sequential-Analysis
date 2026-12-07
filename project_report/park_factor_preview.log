@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.25)  6 DEC 2026 19:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.25)  6 DEC 2026 21:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -378,33 +378,33 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
  (c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [2] [3] [4] [5] [6]
-<final_revision_support/forecast_tolerance_sensitivity.pdf, id=158, 534.79799pt x 361.35pt>
+) [2] [3] [4] [5] [6] [7]
+<final_revision_support/forecast_tolerance_sensitivity.pdf, id=168, 534.79799pt x 361.35pt>
 File: final_revision_support/forecast_tolerance_sensitivity.pdf Graphic file (type pdf)
 <use final_revision_support/forecast_tolerance_sensitivity.pdf>
-Package pdftex.def Info: final_revision_support/forecast_tolerance_sensitivity.pdf  used on input line 251.
+Package pdftex.def Info: final_revision_support/forecast_tolerance_sensitivity.pdf  used on input line 279.
 (pdftex.def)             Requested size: 397.48499pt x 268.57475pt.
- [7] [8 <./final_revision_support/forecast_tolerance_sensitivity.pdf>] [9] [10] (./park_factor_preview.aux)
+ [8 <./final_revision_support/forecast_tolerance_sensitivity.pdf>] [9] [10] [11] (./park_factor_preview.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-16>
  ***********
 Package rerunfilecheck Info: File `park_factor_preview.out' has not changed.
-(rerunfilecheck)             Checksum: B46B8E1275DDB22CEDD8DF07700A3EA8;4081.
+(rerunfilecheck)             Checksum: B2DC22AF5B6C172841CD733D2CEAFDD8;4326.
  ) 
 Here is how much of TeX's memory you used:
- 10531 strings out of 468902
- 162438 string characters out of 5450509
- 592804 words of memory out of 5000000
- 39599 multiletter control sequences out of 15000+600000
- 661145 words of font info for 85 fonts, out of 8000000 for 9000
+ 10526 strings out of 468902
+ 162402 string characters out of 5450509
+ 591818 words of memory out of 5000000
+ 39595 multiletter control sequences out of 15000+600000
+ 659602 words of font info for 79 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,10n,79p,1796b,457s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,9n,79p,1562b,553s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/mckha/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on park_factor_preview.pdf (10 pages, 255500 bytes).
+Output written on park_factor_preview.pdf (11 pages, 258211 bytes).
 PDF statistics:
- 318 PDF objects out of 1000 (max. 8388607)
- 248 compressed objects within 3 object streams
- 58 named destinations out of 1000 (max. 500000)
- 158 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 332 PDF objects out of 1000 (max. 8388607)
+ 256 compressed objects within 3 object streams
+ 61 named destinations out of 1000 (max. 500000)
+ 166 words of extra memory for PDF output out of 10000 (max. 10000000)
 
