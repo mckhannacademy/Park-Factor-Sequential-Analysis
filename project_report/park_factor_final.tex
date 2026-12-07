@@ -1,0 +1,355 @@
+% Compile twice with pdflatex from project_report, which contains final_revision_support/.
+% Uses the original NeurIPS style if available; otherwise uses a standard article layout.
+\documentclass[10pt,letterpaper]{article}
+\IfFileExists{neurips_2026.sty}{\usepackage[preprint,nonatbib]{neurips_2026}}{\usepackage[margin=1in]{geometry}}
+\makeatletter
+\renewcommand{\@noticestring}{}
+\makeatother
+\usepackage[T1]{fontenc}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\PF}{\mathrm{PF}}
+\newcommand{\NB}{\operatorname{NB}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\title{Sequential Testing and Change Detection for MLB Scoring Environments}
+\author{Colin McKhann}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study investigates two problems in sequential analysis of Major League Baseball scoring: detecting departures from neutral home–road scoring and detecting changes relative to historical scoring forecasts. For the first problem, I examine the sensitivity of sequential probability ratio tests (SPRTs) to stopping-rule design and distributional assumptions. Simulations demonstrate that overdispersion in individual game totals does not necessarily invalidate the conditional binomial model, whereas independent variation in home and road scoring rates increases the familywise rejection rate from 1.70\% to 19.66\% under equal mean scoring. Furthermore, observed scoring data exhibit approximately twice the conditional variability predicted by the binomial model. For the second problem, I adapt a mixture Shiryaev–Roberts e-detector to accommodate uncertainty in historical forecasts using a negative-binomial likelihood and a composite null hypothesis. For a simulated 20\% increase in scoring, introducing a 5\% forecast tolerance reduces detection probability from 42.2\% to 10.0\% at a common threshold, but only from 39.8\% to 29.8\% after calibrating both procedures against the same forecast-error scenarios.  These findings suggest that sequential methods can help identify unusual ballpark scoring environments before the end of a season and assess changes following stadium renovations or relocations. However, reliable detection requires accounting for the substantial variability in baseball scoring and the uncertainty of historical scoring forecasts.
+\end{abstract}
+
+\section{Introduction}
+A park factor measures how frequently an event occurs at a ballpark relative to a reference rate. A run factor of 110, for example, indicates 10\% more scoring than the reference. Estimates based on completed seasons are useful for comparing player performance, but they cannot answer how soon a scoring difference becomes apparent. Stadium renovations raise another question: how soon can we detect a departure from the scoring environment that we previously expected?
+
+For the first question, testing sequentially the impacts of a park over one and multiple seasons, I compare combined runs (the total scored by both teams) in a club's home and road games. Equal scoring corresponds to a park factor of 100. This method of comparing a team's performance at home and on the road is intended to control for the impact of team skill. For further analysis, I compare scoring in home series with forecasts constructed from earlier seasons to compare future effects with prior assumptions of fixed park factor calculations. The goal of both methods is to identify a sustained departure from a neutral null hypothesis, rather than specifically identifying causality precisely at the park. 
+
+I use historical data to choose directional SPRTs \cite{wald} and study the benefits of early rejection, the costs of stopping for futility, and the consequences of an incorrect scoring model. Additionally, my primary methodological extension is to allow for forecast error in the Shiryaev--Roberts e-detector \cite{edetectors}: rather than requiring the expected count to equal the forecast, I allow a range of plausible means. I derive a likelihood ratio for this composite null, explain its information cost, and compare detection across tolerances and threshold choices. Both analyses evaluate the probability of detecting an effect by a deadline subject to familywise error constraints; the SPRT analysis also measures the number of observations used.
+
+\section{Sequential testing of home--road scoring}
+\subsection{Observations and hypotheses}
+I use MLB regular-season scores and venue metadata from 2012--2026, checked against Retrosheet box scores through 2025 and MLB linescores in 2026 \cite{schedule,retrosheet}. I restrict the analysis to clubs with usual open-air home venues and to open-air games, excluding the eight parks that have either domed or retractable roofs. Neutral-site games are also excluded and suspended games enter upon completion.
+
+For each of the 22 eligible venues, I calculate its club's historical run factor from all eligible games in 2022--2024:
+\[
+ F_j=100\frac{\text{combined runs in home games}/n_{H,j}}
+                   {\text{combined runs in road games}/n_{A,j}}.
+\]
+Here $n_{H,j}$ and $n_{A,j}$ count eligible home and road games. I select the five parks with largest $|F_j-100|$, fixing their directions and design alternatives using only the historical sample. This reduces the number of hypotheses without using the evaluation scores for selection. The analysis is retrospective, as the number of games in a season is not large enough to reach rejection thresholds for a 22 team analysis. Notably, in this report I opted to use a simpler (more traditional) park factor runs metric rather than the newer player-based metric more commonly used by BaseballSavant as both metrics will agree on any directional trends and the simpler method can be much more easily adapted to a likelihood ratio \cite{savant}.
+
+Within each season, pair the $k$th eligible home game with the $k$th eligible road game for the same club. Write $H_{jk}$ and $A_{jk}$ for their combined runs and $N_{jk}=H_{jk}+A_{jk}$. A pair enters the test once both games are complete. Let $\mathcal F_{j,k-1}$ contain the historical sample, the pairing information and previously released pairs. I assume
+\begin{equation}
+ H_{jk}\mid \mathcal F_{j,k-1},N_{jk}\sim\operatorname{Binomial}(N_{jk},q_j),
+ \qquad q_j=\frac{\rho_j}{1+\rho_j},\quad \PF_j=100\rho_j.
+ \label{eq:binom}
+\end{equation}
+Independent Poisson game totals with conditional means $\rho_j\lambda_{jk}$ and $\lambda_{jk}$ are sufficient: conditioning on their sum eliminates the pair-specific baseline $\lambda_{jk}$. Equal rates give $q_j=1/2$. Set $q_{*j}=F_j/(100+F_j)$. For a historically high-scoring park the null is $q_j\le1/2$; for a low-scoring park it is $q_j\ge1/2$. In both cases the design alternative is the point $q_{*j}$.
+
+The paired estimate after $K$ updates is $100\sum_{k\le K}H_{jk}/\sum_{k\le K}A_{jk}$. Unmatched games do not enter it. The first game's score may be publicly available well before its partner (median separation 21 days in 2025). Thus the conditional model concerns the specified pair-release filtration, not arbitrary monitoring of all live scores. Pairing also does not guarantee comparable matchups or weather. Equation~\eqref{eq:binom} is stronger than equality of season-average scoring rates.
+
+\subsection{Stopping rules and performance criteria}
+Suppressing the park index, the likelihood ratio against $q=1/2$ is
+\[
+ \Lambda_k=\prod_{i=1}^{k}(2q_*)^{H_i}[2(1-q_*)]^{A_i},\qquad \Lambda_0=1.
+\]
+Let $T_U=\inf\{k:\Lambda_k\ge100\}$ and $T_L=\inf\{k:\Lambda_k\le0.20\}$. With $K$ available pairs, stop at $T=\min(T_U,T_L,K)$. The decision $D$ is rejection or futility if its boundary is crossed first by $K$, and unresolved otherwise. Futility means evidence against the design alternative, not evidence that the true factor equals 100.
+
+At the boundary null, the next likelihood ratio factor has conditional mean one. By monotonicity in $H_k$ given $N_k$, that mean is at most one throughout the directional null. The standard Ville and conservative SPRT bounds (Lecture 3, Theorem 3.1) then give a per-park rejection probability at most $1/100$ under the null and a probability of futility at most $0.20$ under $q_*$. Bonferroni gives a 5\% familywise Type I error bound across the five parks, conditional on the historical choices and model. Independence between parks is not required. The futility bound does not guarantee 80\% finite-season power, because a season may end unresolved.
+
+I compare the SPRT with a one-boundary test that omits $T_L$ and a fixed-sample test at $K$. The latter uses a one-sided exact conditional binomial $p$-value for the pooled home count (or road count for a downward test), under independent constant-share splits given the pair totals, rejecting at $p\le0.01$. I compare procedures by
+\[
+ \pi_j(k)=\Pr(T_j\le k,D_j=\text{reject}),\qquad
+ \pi_j(K_j),\qquad \mathbb E[T_j].
+\]
+These are unconditional measures over all trials. The objective is high early detection and low observation cost subject to error constraints, not a claim of optimality for this finite-horizon composite testing problem.
+
+\subsection{2025 results}
+Table~\ref{tab:replay} reports the five historically selected parks. Only Coors Field crossed the rejection boundary, on April 10 after six pairs. Its likelihood ratio was 141.70. Had I used the cutoff $22/0.05=440$ instead of $5/0.05=100$ on the same path, it would have crossed on April 19 after seven pairs (14 of the 19 eligible games played by then). The five-park cutoff therefore advanced the crossing by nine calendar days. This comparison holds the historical alternative and scores fixed; it does not compare the performance of two different portfolios of parks.
+
+\begin{table}[htbp]
+\centering\small
+\caption{2025 results. Final factors use all available pairs, even after stopping. Endpoint $p$-values are Bonferroni-adjusted across the five parks.}
+\label{tab:replay}
+\begin{tabular}{@{}lrrrll@{}}
+\toprule
+Park & Historical PF & Pairs & Final PF & SPRT decision & Adj. $p$\\
+\midrule
+Coors & 141.2 & 60 & 146.1 & Reject, Apr 10 & $2.50\times10^{-10}$\\
+Petco & 83.6 & 60 & 90.5 & Unresolved & 0.313\\
+Fenway & 114.7 & 59 & 98.2 & Futility, Jun 8 & 1.000\\
+Citi & 85.8 & 66 & 91.9 & Unresolved & 0.375\\
+Kauffman & 112.6 & 59 & 85.1 & Futility, Jun 5 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Detection, stopping costs, and model fit}
+\subsection{How much does early stopping cost?}
+I simulate 20,000 seasons per park, with independent road counts $\operatorname{Poisson}(9)$ and home counts $\operatorname{Poisson}(9F/100)$ at a specified true factor $F$. Each procedure uses the same counts within a trial and the park's actual number of 2025 pairs. To compare power at similar familywise error rates, I also calibrate thresholds using 20,000 independent five-park neutral families and validate on another 20,000. The resulting upper likelihood ratio cutoffs are 41.37 for the SPRT and 43.29 for the one-boundary test, with futility fixed at 0.20; the fixed-sample cutoff is raw $p\le0.01074$. Held-out familywise rejection rates are 4.85\%, 4.83\%, and 4.90\%, respectively. These empirical cutoffs are used only for simulated comparisons.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Coors simulated detection and mean pairs used at the theoretically specified cutoffs. The design alternative is 141.2 in both scenarios. The fixed-sample test is performed only at pair 60.}
+\label{tab:stopping}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+True PF & Procedure & Early detection$^*$ (\%) & Final (\%) & Mean pairs\\
+\midrule
+141.2 & SPRT & 83.97 & 87.70 & 13.44\\
+      & One-boundary & --- & 99.57 & 16.19\\
+      & Fixed-sample & 0 & 99.99 & 60\\
+\addlinespace
+120 & SPRT & 15.38 & 31.35 & 17.88\\
+    & One-boundary & 16.20 & 45.29 & 45.85\\
+    & Fixed-sample & 0 & 78.21 & 60\\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^*$Pair 30 for PF 141.2; pair 20 for PF 120. Dash: not reported here.}\\
+\end{tabular}
+\end{table}
+
+At Coors's historical factor, 2,448 of 20,000 SPRT trials stop for futility. Of these, 2,373 (96.94\%) would later cross the same upper boundary if monitoring continued. This accounts for the entire 11.865 percentage-point difference in final detection between the two sequential rules. The SPRT saves only 2.75 pairs on average relative to the one-boundary rule at this effect size. At a true factor of 120, futility is much more frequent (65.15\% of trials), and the SPRT saves 27.97 pairs on average but detects only 31.35\% of seasons. Reducing the multiplicity cutoff from 440 to 100 improves its detection from 23.72\% to 31.35\%. Even after separate Poisson calibration, the fixed-sample test has higher final power at this moderate factor (79.00\%, versus 36.40\% and 53.62\% for the sequential methods). Early monitoring is useful if an early answer matters, but a futility boundary is costly when weak initial evidence might later recover.
+
+\subsection{When does overdispersion invalidate the test?}
+To separate marginal overdispersion from misspecification of the conditional split, I simulate three equal-mean models: independent Poisson games with mean nine; Poisson games with a shared mean-one gamma multiplier within each pair; and Poisson games with independent gamma multipliers. In the latter two, each multiplier has shape 8 and scale $1/8$, so the marginal game variance is $9+81/8=19.125$. The shared multiplier cancels when conditioning on the pair total, preserving Equation~\eqref{eq:binom} at $q=1/2$.
+
+For independent multipliers $G_H,G_A$, the ratio $Q=G_H/(G_H+G_A)$ is $\operatorname{Beta}(8,8)$ and independent of their sum. Since the paired total $N$ has a Poisson law with rate $9(G_H+G_A)$ given the multipliers, conditioning on $N$ leaves the distribution of $Q$ unchanged. Integrating $H\mid N,Q\sim\operatorname{Binomial}(N,Q)$ over $Q$ gives a beta-binomial split with
+\begin{equation}
+ \operatorname{Var}(H\mid N=n)=\frac n4\frac{n+16}{17}.
+ \label{eq:betabin}
+\end{equation}
+Thus at $n=18$ the variance is twice the binomial variance, although the marginal game means and variances are identical to the shared-multiplier model.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Familywise rejection rates (\%) in 20,000 independently simulated five-park families per scoring model, using the theoretical thresholds. The independent-gamma model satisfies equal marginal means, not the stronger conditional binomial null.}
+\label{tab:gamma}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Generator & SPRT & One-boundary & Fixed-sample\\
+\midrule
+Independent Poisson & 1.70 & 1.77 & 4.63\\
+Shared gamma multiplier & 1.47 & 1.58 & 4.63\\
+Independent gamma multipliers & 19.66 & 23.14 & 24.21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The contrast in Table~\ref{tab:gamma} is large: the independent-gamma model produces at least one SPRT rejection in 19.66\% of families, rising to 32.64\% at the Poisson-calibrated cutoff. Marginal overdispersion alone is not the problem; validity depends on the distribution of the home--road split.
+
+I check that assumption on the actual 2025 pairs. With fitted share $\widehat q=\sum H_k/\sum N_k$, the Pearson dispersion estimate is
+\[
+ \widehat D=\frac{1}{K-1}\sum_{k=1}^{K}\frac{(H_k-N_k\widehat q)^2}{N_k\widehat q(1-\widehat q)},
+\]
+where $K$ counts nonempty pairs. Under independent constant-share binomial splits, conditioning on the pair totals and total home count gives a multivariate hypergeometric allocation. I simulate 20,000 allocations per park to compare dispersion with that reference distribution. Observed dispersion ranges from 1.88 to 2.32, with median 2.02. None of the simulated allocations reaches the observed dispersion, giving a plus-one Monte Carlo $p$-value of $1/20{,}001$ per park (about 0.00025 after Bonferroni adjustment). The stress model in Equation~\eqref{eq:betabin} predicts average inflation of 1.99 at the observed pair totals. This similarity supports the relevance of the stress test, but does not identify the real scoring law or the actual MLB false-positive rate. In particular, Coors's early crossing should not be presented as a validated 5\%-familywise inference.
+
+\subsection{Evidence across seasons}
+A separate analysis of runs allowed by the focal club uses the same selection method on 2012--2016 data and accumulates one-boundary likelihood ratios across 2017--2026. Four of five parks cross 100. Petco crosses the hypothetical futility boundary in May 2017, but reaches 100 in April 2018. This is an observed example of recovery after an unfavorable start.
+
+When the paths are continued descriptively after rejection, Oracle and Dodger Stadium finish with likelihood ratios 0.42 and 0.0026. A decline need not imply that the park has become neutral or changed. Given a pair total $n$, the expected log increment at actual share $q$ is
+\[
+ n\{q\log(2q_*)+(1-q)\log[2(1-q_*)]\}.
+\]
+Its zero is $q_0=-\log[2(1-q_*)]/\log[q_* /(1-q_*)]$. The corresponding factors are 90.56 for Oracle (target 82.00) and 92.16 for Dodger Stadium (target 84.92). A persistent factor between the zero-growth factor and 100 gives negative expected log growth despite being below neutral. Continued paths therefore do not identify change points. The opponent-runs model also shows excess dispersion (1.82--1.96); it is a separate testing family and a different outcome from combined runs.
+
+\section{Monitoring departures from historical forecasts}
+Baltimore moved part of Camden Yards' left-field wall closer before 2025, while the Athletics moved from Oakland to Sutter Health Park \cite{camden,sutter}. Such changes motivate forecasting home scoring instead of testing a neutral factor. In an initial exact-forecast detector, raising the Camden home-run forecasts by just 1\% removed its only alarm. I therefore ask how to permit moderate errors in predicted means without abandoning a false-alarm guarantee.
+
+\subsection{Series counts and forecasts}
+For each of 22 clubs, I monitor combined runs and home runs, giving 44 streams over 3,551 eligible home games in 2025--2026. Let $Y_t$ be the combined outcome count in completed home series $t$. The home-run counts come from Statcast Search exports \cite{statcastcsv}. Separate Poisson log-link regressions trained on 2022--2024 predict each batting side's count using batting club, pitching club, home batting status, venue, series opener month and season. Predictions use the 2024 season term and Oakland's venue term for Sutter (the Las Vegas homestand is excluded). I sum both side predictions and multiply each game forecast by
+\[
+ c_t=\frac{O_t+C}{E_t+C},
+\]
+where $O_t,E_t$ are observed and unadjusted predicted totals at other usual reference venues in the 28 calendar days before the series opener, within the same season; $C$ is 20 times the historical mean combined game count for that outcome. With no prior observations $c_t=1$. The sum of adjusted game forecasts in the series is $\mu_t$.
+
+Let $\mathcal G_{t-1}$ contain training data, earlier released series counts and all inputs available at the next opener. The working conditional law is
+\begin{equation}
+ Y_t\mid\mathcal G_{t-1}\sim\NB(\theta_t,\phi),\qquad
+ \operatorname{Var}(Y_t\mid\mathcal G_{t-1})=\theta_t+\phi\theta_t^2,
+ \label{eq:nb}
+\end{equation}
+with predictable positive $\mu_t$. The Poisson regression estimates a mean; the negative binomial accommodates excess variation around that mean. Dispersion is estimated using 2023--2024 series forecast from earlier years by the moment estimate
+\[
+ \widehat\phi=\max\left(0,\frac{\sum_i[(Y_i-\mu_i)^2-\mu_i]}{\sum_i\mu_i^2}\right).
+\]
+I hold the resulting values 0.05256 (runs) and 0.03738 (home runs) fixed in the replay.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out 2024 diagnostic (576 series per outcome). Forecasts use 2022--2023 fits and NB dispersion estimated from 2023 errors only. $Z=(Y-\mu)/\sqrt{\mu+\phi\mu^2}$, with $\phi=0$ for Poisson. Coverage is for discrete central nominal 95\% predictive intervals.}
+\label{tab:nbcheck}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Outcome & Model & Mean $Z$ & Variance $Z$ & Coverage (\%)\\
+\midrule
+Runs & Poisson & $-0.089$ & 2.414 & 80.56\\
+     & Negative binomial & $-0.051$ & 0.969 & 96.01\\
+Home runs & Poisson & $-0.029$ & 1.214 & 95.83\\
+          & Negative binomial & $-0.021$ & 0.915 & 98.09\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:nbcheck} supports the negative-binomial variance adjustment, especially for runs. However, club-level errors are substantial: Atlanta's total 2024 runs were 83.2\% of forecast, while San Diego's were 115.3\%. These are observed discrepancies, not estimates of the true conditional means. Good aggregate predictive coverage does not establish Equation~\eqref{eq:nb} or that each mean falls within a 5\% forecast band.
+
+The replay reconstructs series from completed records. The timing audit excludes same-day and later scores from the rolling adjustment, but the set of games in each series was not verified against opener-time schedule snapshots. Prospective validity requires a fixed rule for schedule changes, missing outcomes and update timing that makes the series forecast predictable in the stated filtration.
+
+\subsection{A forecast-tolerant likelihood ratio}
+For tolerance $0\le\delta<1$, I define the no-change null as
+\begin{equation}
+ H_0^\delta:\quad (1-\delta)\mu_t\le\theta_t\le(1+\delta)\mu_t\quad\text{for every }t,
+ \label{eq:band}
+\end{equation}
+under Equation~\eqref{eq:nb}. At $\delta=0$ this is the exact-forecast null. The alternative is a departure from the band, potentially starting at an unknown series. For a design multiplier $r$ strictly outside the band, define
+\[
+ b_r=\begin{cases}1+\delta,&r>1,\\1-\delta,&r<1,\end{cases}\qquad
+ L_t^\delta(r)=\frac{f(Y_t;r\mu_t,\phi)}{f(Y_t;b_r\mu_t,\phi)},
+\]
+where $f$ is the negative-binomial mass function. Instead of comparing a 25\% increase with the forecast itself, for example, at 5\% tolerance the upward component compares $1.25\mu_t$ with $1.05\mu_t$.
+
+\paragraph{Conditional validity.} Writing $\mu=\mu_t$ and $b=b_r$, cancellation in the negative-binomial mass gives
+\begin{equation}
+ \log L_t^\delta(r)=Y_t\log(r/b)-(Y_t+1/\phi)\log\frac{1+\phi r\mu}{1+\phi b\mu}.
+ \label{eq:lr}
+\end{equation}
+Its slope in $Y_t$ is $\log\{r(1+\phi b\mu)/[b(1+\phi r\mu)]\}$, which has the sign of $r-b$. At fixed dispersion, the NB distribution is stochastically increasing in its mean: using the same mean-one gamma multiplier in its Poisson representation, a larger mean can be generated by adding an independent conditional Poisson count. Hence the expected ratio is largest at the upper edge for an upward component and the lower edge for a downward component. At that least favorable null mean it equals one. Therefore $\mathbb E[L_t^\delta(r)\mid\mathcal G_{t-1}]\le1$ throughout the band.
+
+\paragraph{Optimality for one component.} Let $P_c=\NB(c\mu,\phi)$, conditional on the pre-series information. Any conditional e-factor valid throughout the band is also valid under $P_b$. The log-growth optimality theorem from Lecture 5 (Theorem 5.5) therefore bounds its expected log growth under $P_r$ by $\KL(P_r\|P_b)$. Our ratio attains this bound and is valid on the whole band, as shown above. This establishes conditional log-growth optimality for a matched alternative, not optimality of the mixture or of the unknown-change stopping rule.
+
+\paragraph{Information cost of tolerance.} If the actual mean is $a\mu$, Equation~\eqref{eq:lr} gives
+\begin{align*}
+ g(a,r,\delta)&=a\mu\log(r/b)-(a\mu+1/\phi)\log\frac{1+\phi r\mu}{1+\phi b\mu}\\
+ &=\KL(P_a\|P_b)-\KL(P_a\|P_r),\qquad
+ \frac{\partial g}{\partial b}=\frac{\mu(b-a)}{b(1+\phi b\mu)}.
+\end{align*}
+For a change outside the band in the component's direction, moving the edge toward the true mean reduces expected log growth. The second divergence also penalizes a poorly chosen design multiplier. On the actual 40 affected Kauffman forecasts in the experiment below, the best component for a 20\% increase is $r=1.25$. Its average expected log growth drops from 0.1984 to 0.1012 per series as tolerance increases from zero to 5\%. Thus tolerance roughly halves the information supplied to that component. This is not an exact detection-delay calculation: the forecasts vary by series and the detector combines multiple starts and alternatives.
+
+\subsection{Detector and error criterion}
+For the six fixed multipliers $\mathcal R=\{1.10,1.25,1.50,1/1.10,1/1.25,1/1.50\}$, I start a new likelihood ratio at every series using the e-Shiryaev--Roberts recurrence (Lecture 9, Proposition 9.3):
+\[
+ R_0(r)=0,\qquad R_t(r)=(1+R_{t-1}(r))L_t^\delta(r)
+     =\sum_{s=1}^{t}\prod_{i=s}^{t}L_i^\delta(r),\qquad
+ M_t^\delta=\tfrac16\sum_{r\in\mathcal R} R_t(r).
+\]
+Each product represents a change starting at series $s$. The conditional validity proved above and the fixed mixture imply that $M_t^\delta$ is an e-detector. For $T=\inf\{t:M_t^\delta\ge B\}$ (no alarm if no crossing occurs within the observed horizon), Lecture 9, Proposition 9.2 gives $\Pr_0(T\le J)\le J/B$. I use the finite-horizon probability rather than the average run length as the main error criterion. A union bound over 44 streams with at most $J=64$ updates each gives
+\[
+ \Pr(\text{any false alarm by the cap})\le\frac{44J}{B},\qquad B=\frac{44\cdot64}{0.05}=56{,}320.
+\]
+This bound applies separately to each detector under its corresponding null, not to selecting the best detector after observing the results. The cap is fixed in code and the replay contains 50--53 updates per stream, but the cap and schedule rules were not verified as prospectively specified. The model-based guarantee describes a deployment with these conditions in place.
+
+If $\nu$ denotes the first affected series and $K$ the last update, I measure power by $\Pr_\nu(\nu\le T\le\min(\nu+d-1,K))$, over all trials, including pre-change alarms and failures to detect. The aim is to detect a sustained change early while bounding the familywise false-alarm probability.
+
+\section{How much forecast tolerance is useful?}
+\subsection{Simulation design}
+An earlier experiment with a sustained 20\% run increase at Kauffman compared the exact-forecast detector with a detector restricted to a change at the first series and with a final-only test. Under separately calibrated correct-forecast thresholds, final detection was 60.8\% for the every-series detector, 39.8\% for fixed start and 68.4\% for final-only testing. I now keep the every-series rule fixed and vary its tolerance.
+
+I vary $\delta\in\{0,0.01,0.025,0.05,0.075\}$; all six design multipliers remain outside these bands. I generate independent negative-binomial series counts at the archived forecasts, keeping dispersion and forecasts fixed and sharing counts across detectors. Simulated clubs and outcomes are independent, unlike the actual game data. Family alarm probabilities use 5,000 validation families per profile. Power uses 10,000 trials per scoring shift at Kauffman Stadium, with the change beginning at its 13th home series of 2025 and persisting through 40 affected series.
+
+First I compare all tolerances at the theoretical threshold 56,320. Then I fit a separate cutoff for each detector to a common operational goal: limiting alarms under exact forecasts, constant $-5\%$ and $+5\%$ deviations, and linear drift from $-5\%$ to $+5\%$. For each profile I estimate a 95th-percentile family maximum on 5,000 calibration families, excluding ties at the selected order statistic, and take the largest of the four cutoffs. Validation uses independent families. An alarm under a 5\% deviation is a Type I error for $\delta\ge0.05$ but not for the exact-forecast detector. The empirical calibration is a comparison at similar operational alarm rates, not a uniform error guarantee.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{final_revision_support/forecast_tolerance_sensitivity.pdf}
+\caption{Family alarm probabilities under four forecast-error profiles (top; 5,000 validation families per profile) and final detection of sustained Kauffman run increases (bottom; 10,000 trials per shift). Left: common theoretical cutoff. Right: separately calibrated cutoffs. Shading represents marginal Wilson Monte Carlo intervals. Alarms under $\pm5\%$ deviations are false alarms only when the tolerance includes them.}
+\label{fig:tolerance}
+\end{figure}
+
+\subsection{The threshold changes the power comparison}
+Figure~\ref{fig:tolerance} shows that at 56,320, a 5\% band reduces alarms under a sustained $+5\%$ deviation from 6.56\% to 0.34\%. Final detection of a genuine 20\% increase falls from 42.22\% to 10.04\%. However, the separately calibrated 5\% detector uses a much lower cutoff, about 3,898 instead of 74,733 for the exact detector. Both have held-out operational alarm rates near 5\% in the most demanding calibration profiles. Final detection then differs by 10.03 percentage points (39.79\% versus 29.76\%; paired 95\% Monte Carlo interval for the difference, exact minus tolerant, 9.43--10.63 points), compared with 32.18 points at the common threshold.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Detection of a 20\% increase at Kauffman, in percent of all trials, by 20 and 40 affected series. Calibrated thresholds use the four shared forecast-error profiles.}
+\label{tab:tolpower}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Common cutoff} & \multicolumn{3}{c}{Separately calibrated}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Tolerance & By 20 & By 40 & Cutoff & By 20 & By 40\\
+\midrule
+0\% & 7.58 & 42.22 & 74,733 & 6.75 & 39.79\\
+1\% & 5.63 & 34.30 & 37,352 & 6.77 & 37.91\\
+2.5\% & 3.27 & 23.29 & 14,462 & 6.77 & 35.17\\
+5\% & 1.22 & 10.04 & 3,898 & 6.39 & 29.76\\
+7.5\% & 0.46 & 3.20 & 1,354 & 5.75 & 24.43\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The benefit of calibration is not a proof of validity. For instance, a $+7.5\%$ deviation is inside the 7.5\% detector's null but outside the four calibration profiles. The calibrated detector alarms in 14.60\% of these validation families, compared with 0.18\% at the theoretical cutoff. Even the 5\% detector's largest held-out rate among the four calibration profiles is 5.16\%. At the common cutoff, the 5\% detector rarely detects a 10\% sustained increase (0.08\%), but detects 66.17\% of 30\% increases. The corresponding calibrated rates are 1.23\% and 87.25\%. Large effects are much easier to detect; no single tolerance is best independent of the scientific question and the required error guarantee.
+
+\subsection{Camden Yards and Sutter Health Park}
+\begin{table}[htbp]
+\centering\small
+\caption{First home-run alarms in the retrospective replay. All cutoffs are from the tolerance-sweep experiment. A dash indicates no crossing.}
+\label{tab:cases}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Common cutoff} & \multicolumn{2}{c}{Calibrated cutoff}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Park & 0\% & 5\% & 0\% & 5\%\\
+\midrule
+Camden & Jul 30, 2025 & --- & Jul 30, 2025 & May 18, 2025\\
+Sutter & Sep 14, 2025 & May 17, 2026 & Sep 14, 2025 & Sep 14, 2025\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The threshold choice also changes the retrospective conclusions (Table~\ref{tab:cases}). At 56,320, 5\% tolerance removes Camden's alarm and delays Sutter's by nine series. At the calibrated cutoffs, both detectors alarm at both venues and the 5\% detector alarms earlier at Camden. Its peak statistic is only 7,778, below the common threshold but above its tuned cutoff. This reversal shows why the likelihood ratio and threshold must be evaluated together. None of these alarms identifies how much of the change was caused by a renovation or relocation.
+
+\section{Discussion}
+The home--road results favor continued monitoring over an aggressive futility boundary when the goal is to detect a persistent scoring difference and collecting more observations is inexpensive. Coors's simulated loss of power from futility is particularly large relative to the number of pairs saved at its historical factor. More importantly, the gamma experiment shows why a model-based stopping rule cannot compensate for an incorrect conditional distribution. A test of equal average scoring that allows extra-binomial variation is a natural next step.
+
+For forecast monitoring, the band-edge likelihood ratio provides a way to specify which deviations should count as changes. Its information cost is real, but comparing procedures at a common cutoff overstates the power difference relative to calibration against the four tested profiles. The 7.5\% calibration failure demonstrates why a tuned rule cannot replace the theoretical guarantee when uniform control over a composite null is required. Historical validation supports the negative-binomial variance model but also reveals club-specific forecast errors well beyond the proposed band. Before live deployment, I would prioritize better venue-level forecasts and a prospectively specified update rule over further tuning of the cutoff. The two analysis families and detector variants have separate error budgets; none establishes an observed MLB false-alarm rate or a causal venue effect.
+
+\appendix
+\section{Supplementary analysis details}
+\paragraph{SPRT calibration and additional results.} For each simulated null family I take the maximum of the five park statistics: the largest log likelihood ratio strictly before futility (SPRT), its full-path maximum (one-boundary), or $-\log p_{\rm final}$ (fixed-sample). The cutoff is just above the 19,001st ascending family maximum in 20,000 trials. Empty pre-futility maxima are $-\infty$. The analogous rank for the e-detector calibration is 4,751 of 5,000, using the maximum across 44 streams and all available updates. The original 2024--2026 pooled combined-runs SPRT rejected at Citi in 2024; Coors stopped for futility in 2024 but crossed in 2025 without that boundary. Annual-reset testing across 15 hypotheses with cutoff 300 rejected only Coors in 2025. These are separate designs.
+
+\paragraph{Matchup-adjusted benchmark.} I fit a ridge-penalized Poisson log-mean model to 403,412 retained Statcast plate-appearance records from 2021--2023 \cite{statcastcsv}. The response is the increase in batting-side score since its previous retained record. Predictors are batter, pitcher, handedness matchup, venue, season and home batting; ridge weights are 25 for batter/pitcher, 1 for other predictors and 0 for the intercept. Venue and season coefficients are set to zero in prediction; unseen player levels contribute zero. I sum predictions over the opponent's actual batting opportunities in each 2025 game. With $O_H,O_A$ observed opponent-run totals and $E_H,E_A$ corresponding expected totals, the adjusted factor is $100(O_H/E_H)/(O_A/E_A)$, the single-season multiplier from an exposure-offset Poisson model. Coors's raw opponent factor of 131.4 falls to 122.2; its series-clustered, Bonferroni-adjusted interval is 93.3--159.9. All five intervals contain 100. The benchmark uses opponent runs on identical raw/adjusted samples including unmatched games and conditions on the first-stage fit and observed batting opportunities; it does not test the same estimand as the combined-runs SPRT.
+
+\paragraph{Forecast feedback.} In additional 5,000-family simulations, I reconstruct rolling forecasts using earlier generated scores. When the true mean stays fixed at the unadjusted prediction, the rolling update moves the true mean outside the 5\% band for 19.98\% of evaluated series/trial combinations. The tuned 5\% detector's family alarm rate increases from 0.90\% to 1.28\%; these are operational rates, since some means lie outside its null. In a different generator where the predictable rolling forecast is itself the true conditional mean, the common-cutoff 5\% detector produces zero observed alarms. Predictable updating is therefore permitted by the theory; the essential requirement is validity of the conditional distribution and mean band, not a fixed forecast path.
+
+\paragraph{Reproducibility.} The historical game and Statcast inputs are cached; exact retrieval dates are undocumented. The simulation, calibration and diagnostic outputs are documented in the project repository's \texttt{final\_revision\_support} directory and earlier archived output tables. The tolerance figure in this manuscript reproduces the tabulated estimates rather than rerunning simulations.
+
+\begin{thebibliography}{8}
+\bibitem{savant}
+Baseball Savant. \emph{Statcast Park Factors}.
+\href{https://baseballsavant.mlb.com/leaderboard/statcast-park-factors?type=year\&year=2025\&rolling=1\&condition=All\&parks=all\&stat=index_runs}{2025 one-year leaderboard and methodology}.
+
+\bibitem{wald}
+A. Wald. Sequential Tests of Statistical Hypotheses.
+\emph{The Annals of Mathematical Statistics}, 16(2):117--186, 1945.
+\href{https://doi.org/10.1214/aoms/1177731118}{Journal article}.
+
+\bibitem{schedule}
+Major League Baseball. \emph{MLB Stats API regular-season schedules, 2012--2026, venue field metadata, and 2026 linescores}.
+\href{https://statsapi.mlb.com/api/v1/schedule?sportId=1\&season=2026\&gameType=R\&hydrate=linescore}{Example 2026 linescore feed}. Cached endpoints and inputs are recorded in the project data audits.
+
+\bibitem{retrosheet}
+Retrosheet. \emph{Regular-season box-score files, 2012--2025}.
+\href{https://www.retrosheet.org/game.htm}{Seasonal box-score files}.
+
+\bibitem{statcastcsv}
+Major League Baseball. \emph{Baseball Savant Statcast Search CSV, 2021--2026}.
+\href{https://baseballsavant.mlb.com/csv-docs}{CSV documentation}.
+
+\bibitem{camden}
+Baltimore Orioles. \emph{Orioles announce new features at Oriole Park for the 2025 season}. 2025.
+\href{https://www.mlb.com/amp/press-release/press-release-orioles-announce-new-features-at-oriole-park-for-the-2025-season.html}{MLB press release}.
+
+\bibitem{sutter}
+MLB. \emph{Sacramento-bound: A's set for debut at new-look Sutter Health Park}. 2025.
+\href{https://www.mlb.com/athletics/news/a-s-ready-for-home-opener-at-sutter-health-park}{MLB.com}.
+
+\bibitem{edetectors}
+J. Shin, A. Ramdas, and A. Rinaldo.
+E-detectors: A Nonparametric Framework for Sequential Change Detection.
+\emph{New England Journal of Statistics in Data Science}, 2(2):229--260, 2024.
+\href{https://doi.org/10.51387/23-NEJSDS51}{Journal article}.
+
+\end{thebibliography}
+
+\end{document}
